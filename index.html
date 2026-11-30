@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-11-30T03:09:22Z";window.__APP_NOTE="체크리스트: 'in' 항목을 한 번 누르면 창이 닫히고 바로 추가돼요. 푸어링은 콜드브루·디카페인·오시, 메라키는 밀크티·우롱티가 나와요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-11-30T04:44:53Z";window.__APP_NOTE="체크리스트: 'in'을 누르면 입력칸 아래에 시간과 항목이 펼쳐지고, 항목을 한 번 누르면 바로 추가돼요. 앱이 더 가볍게 움직이도록 다듬었어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -351,7 +351,7 @@ span.pwbox{position:relative;display:block;flex:1;min-width:0}span.pwbox input{w
 .mv-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:calc(50px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px))}
 .mv-ov img,.mv-ov video{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:transparent} /* 크게 보기: 화면 가득 (비율 유지) */
 .mv-x{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font:inherit;font-size:24px;line-height:1;cursor:pointer}
-.mm-ov{z-index:310;background:rgba(0,0,0,.2)}.mm-box{position:fixed;width:220px;padding:6px 0}.mm-box .np-mi{font-size:16px;padding:10px 16px}.in-menu{width:180px}.in-time{display:block;box-sizing:border-box;width:calc(100% - 16px);margin:4px 8px 6px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:400}
+.mm-ov{z-index:310;background:rgba(0,0,0,.2)}.mm-box{position:fixed;width:220px;padding:6px 0}.mm-box .np-mi{font-size:16px;padding:10px 16px}.in-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px;padding:2px 0 4px}.in-row[hidden],.add.nadd:not(.open) .in-row{display:none}.in-time{box-sizing:border-box;min-width:8.5em;margin-right:6px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:400}.xs-btn[aria-pressed="true"]{color:var(--accent)}
 .edt{cursor:text;white-space:pre-wrap;outline:none}
 .list li{cursor:text}
 .blend{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-left:auto}.bl-box{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 8px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;color:var(--ink)}.bl-box.bl-empty{color:var(--muted)}button.bl-box{font:inherit;font-size:13px;font-weight:400;background:none;cursor:pointer}.bl-n{color:var(--ink)} /* 체크리스트 오른쪽 끝 블렌드 제조일 */
@@ -1198,6 +1198,7 @@ function pickDoc(q,onPick){
   ov.addEventListener("pointerdown",e=>{if(e.target===ov)ov.remove()});document.body.append(ov)}
 /* 자동 연결: 체크 항목 글(띄어쓰기 무시)에 kw가 있고, make면 '만들기·제조'도 함께 있을 때 → doc(메모) 또는 cat(폴더)을 여는 작은 아이콘 */
 const AUTO_DOC=[{kw:"티라미수",make:true,doc:"note0328"},{kw:"바나나브레드",make:true,doc:"note0316"},{kw:"밀크티in",doc:"note0005"},{kw:"오시in",doc:"note0337"},{kw:"우롱차in",doc:"mwa3p7whjfabt"},{kw:"우롱티in",doc:"mwa3p7whjfabt"},...["콜드브루in","콜드브루out","디카페인in","디카페인out"].map(kw=>({kw,cat:"음료/콜드브루/대형 토디 일지"}))];
+const IN_OPEN=new Map(); // 펼친 in 줄: 쓰는 칸 키 → 시간 (다시 그려져도 유지)
 const IN_ITEMS={pouring:["콜드브루","디카페인","오시"],meraki:["밀크티","우롱티"]}; // 체크리스트 "in" 버튼에서 고르는 항목(매장 칸별)
 /* 체크리스트 'in' 항목(예: 콜드브루in, 밀크티 in, 오시 in) → 다음 날 같은 매장에 'out' 체크 항목을 자동으로 만듦. in을 지우면 아직 안 한 out도 지움 */
 // 형식: '이름 in 시간 (몇 통)' → '이름 out 시간 (몇 통)'. 시간·통 수는 그대로, in이 붙어 있어도(밀크티in) '밀크티 out'처럼 띄움
@@ -1543,6 +1544,8 @@ function fastSave(c,ids,patch,msg){const st=optimisticPatch(c,ids,patch);let fai
     if(failed.length)throw rs.find(r=>r.status!=="fulfilled").reason},msg).then(ok=>{patchEnd(c,ids,ok?[]:failed,st);return ok})}
 const doneP=on=>({done:on,doneBy:on?me:"",doneAt:on?now():""});
 const noteOpen=()=>!!$("sheetRoot").querySelector(".notepage:not(.np-leaving)"); // 메모가 화면을 덮고 있는 동안: 저장할 때마다 안 보이는 뒤 화면을 다시 그리지 않고, 닫을 때 한 번 그림
+// 받은 데이터로 다시 그리기: 같은 순간에 여러 종류가 와도 다음 프레임에 한 번만 그림
+let rsF=0;function renderSoon(){if(rsF)return;rsF=requestAnimationFrame(()=>{rsF=0;render()})}
 function render(){if(noteOpen()){pendingRender=true;return}if(busy()){const a=document.activeElement;const ad=a&&a.closest&&a.closest(".add[data-key]");
     if(ad&&addCont&&addCont.key===ad.dataset.key&&Date.now()<addCont.until&&!a.value&&!document.querySelector(".np-teambox")){contDraw(ad.dataset.key);return} // 참여 인원 고르는 중엔 다시 그리지 않음 (고른 인원 유지)
     pendingRender=true;return}pendingRender=false;draw()}
@@ -1720,24 +1723,25 @@ const webErr=e=>{const m=(e&&e.message)||String(e||"");return{code:(e&&e.code===
 const jcp=x=>JSON.parse(JSON.stringify(x==null?{}:x));
 function makeWebDb(){
   const live={}; // 종류별로 지금 보고 있는 목록: 이 기기에서 지우면 바로 빼도록
+  const resets={},dirty=c=>(resets[c]||[]).forEach(f=>f()); // 이 기기에서 쓰면 다음 전체 받기를 꼭 화면에 넘기게
   const snapOf=rows=>({docs:rows.map(r=>({id:r.id,exists:true,data:()=>jcp(r.data)})),empty:!rows.length,size:rows.length});
   async function rowsOf(c,o){let q=sb.from("store").select("id,data").eq("col",c);
     if(o.order)q=q.order("data->>"+o.order[0],{ascending:o.order[1]!=="desc",nullsFirst:false});
     q=q.limit(Math.min(o.limit||1000,1000));const {data,error}=await q;if(error)throw webErr(error);return data||[]}
   const docRef=(c,id)=>({id,path:c+"/"+id,
     async get(){const {data,error}=await sb.from("store").select("data").eq("col",c).eq("id",id).maybeSingle();if(error)throw webErr(error);return{exists:!!data,id,data:()=>data?jcp(data.data):undefined}},
-    async set(d){const {error}=await sb.from("store").upsert({col:c,id,data:jcp(d),updated_at:new Date().toISOString()});if(error)throw webErr(error)},
-    async create(d){const {error}=await sb.from("store").insert({col:c,id,data:jcp(d),updated_at:new Date().toISOString()});if(error)throw error&&error.code==="23505"?{code:"exists",message:"already exists"}:webErr(error)}, // 이미 있으면 덮어쓰지 않음
-    async update(d){const {data,error}=await sb.from("store").select("data").eq("col",c).eq("id",id).maybeSingle();if(error)throw webErr(error);if(!data)throw{code:"not_found",message:"no document"};
+    async set(d){dirty(c);const {error}=await sb.from("store").upsert({col:c,id,data:jcp(d),updated_at:new Date().toISOString()});if(error)throw webErr(error)},
+    async create(d){dirty(c);const {error}=await sb.from("store").insert({col:c,id,data:jcp(d),updated_at:new Date().toISOString()});if(error)throw error&&error.code==="23505"?{code:"exists",message:"already exists"}:webErr(error)}, // 이미 있으면 덮어쓰지 않음
+    async update(d){dirty(c);const {data,error}=await sb.from("store").select("data").eq("col",c).eq("id",id).maybeSingle();if(error)throw webErr(error);if(!data)throw{code:"not_found",message:"no document"};
       const r=await sb.from("store").update({data:{...(data.data||{}),...jcp(d)},updated_at:new Date().toISOString()}).eq("col",c).eq("id",id);if(r.error)throw webErr(r.error)},
-    async delete(){const {error}=await sb.from("store").delete().eq("col",c).eq("id",id);if(error)throw webErr(error);(live[c]||[]).forEach(h=>h(id))}}); // 지운 건 화면에서 바로 뺌 (실시간 DELETE 알림이 안 올 수 있음)
+    async delete(){dirty(c);const {error}=await sb.from("store").delete().eq("col",c).eq("id",id);if(error)throw webErr(error);(live[c]||[]).forEach(h=>h(id))}}); // 지운 건 화면에서 바로 뺌 (실시간 DELETE 알림이 안 올 수 있음)
   const query=(c,o={})=>({orderBy:(f,d)=>query(c,{...o,order:[f,d]}),limit:n=>query(c,{...o,limit:n}),where:()=>query(c,o),doc:id=>docRef(c,id),
     async get(){return snapOf(await rowsOf(c,o))},
     /* 실시간 반영: 바뀐 한 건(payload)만 목록에 고쳐 넣음. 예전에는 한 건만 바뀌어도 그 종류 전체(최대 1000건, 메모는 본문까지)를 다시 받았음.
        payload가 없거나 이상하면 예전처럼 전체를 다시 받고, 조용해지면 20초 뒤 한 번 전체를 맞춰 봄(빠진 변경 대비). 앱을 다시 볼 때도 전체를 맞춤 */
-    onSnapshot(cb,errCb){let alive=true,t=null,et=null,st=null,rows=null,hidAt=0,seq=0,gen=0;
+    onSnapshot(cb,errCb){let alive=true,t=null,et=null,st=null,rows=null,hidAt=0,seq=0,gen=0,sig=null; // sig: 마지막으로 전체를 받아 넘긴 내용(같으면 다시 안 넘김)
       // 늦게 도착한 예전 응답이 최신 변경을 덮지 않게: 마지막 요청만 쓰고, 받는 사이에 변경이 반영됐으면 다시 받음
-      const run=async()=>{const my=++seq,g0=gen;try{const r=await rowsOf(c,o);if(!alive||my!==seq)return;if(gen!==g0){clearTimeout(t);t=setTimeout(run,200);return}rows=r;cb(snapOf(rows))}catch(e){if(alive&&my===seq&&errCb)errCb(e)}};run();
+      const run=async()=>{const my=++seq,g0=gen;try{const r=await rowsOf(c,o);if(!alive||my!==seq)return;if(gen!==g0){clearTimeout(t);t=setTimeout(run,200);return}rows=r;const s2=JSON.stringify(r);if(s2===sig)return;sig=s2;cb(snapOf(rows))}catch(e){if(alive&&my===seq&&errCb)errCb(e)}};run();
       const lim=Math.min(o.limit||1000,1000),f=o.order&&o.order[0],asc=!!(o.order&&o.order[1]!=="desc");
       const sortRows=()=>{if(f)rows.sort((a,b)=>{const x=a.data&&a.data[f],y=b.data&&b.data[f];if(x==null||y==null)return x==null&&y==null?0:x==null?1:-1;const sx=String(x),sy=String(y);return sx===sy?0:(sx<sy)===asc?-1:1});if(f&&rows.length>lim)rows.length=lim}; // 순서 없는 목록은 자르지 않음(새로 생긴 것이 바로 잘리지 않게)
       const patch=p=>{if(!rows||!p||p.errors)return false;const ty=p.eventType,nw=p.new,ol=p.old||{};
@@ -1750,17 +1754,17 @@ function makeWebDb(){
       const drop=id=>{if(!alive)return;gen++; // 받는 중인 조회가 있으면 지운 걸 반영해 다시 받게
         if(!rows)return;const atLim=rows.length>=lim;const i=rows.findIndex(r=>r.id===id);if(i>=0)rows.splice(i,1);
         if(atLim)full(); // 개수 한도에 찼던 목록: 범위 밖 다음 항목을 채우려고 다시 받음
-        if(i<0)return;clearTimeout(et);et=setTimeout(()=>{if(alive&&rows)cb(snapOf(rows))},80)};
-      (live[c]=live[c]||new Set).add(drop);
+        if(i<0)return;clearTimeout(et);et=setTimeout(()=>{if(alive&&rows){sig=null;cb(snapOf(rows))}},80)};
+      (live[c]=live[c]||new Set).add(drop);const unsig=()=>{sig=null};(resets[c]=resets[c]||new Set).add(unsig);
       // 걸러 받는(col=…) 구독에는 DELETE 알림이 오지 않음 → 다른 기기에서 지운 것은 거르지 않은 DELETE 알림으로 따로 받음
       const ch=sb.channel("st-"+c+"-"+Math.random().toString(36).slice(2)).on("postgres_changes",{event:"DELETE",schema:"public",table:"store"},p=>{const ol=p&&p.old||{};if(ol.col===c&&ol.id)drop(ol.id)}).on("postgres_changes",{event:"*",schema:"public",table:"store",filter:"col=eq."+c},p=>{
         let ok=false;try{ok=patchGen(p)}catch(e){ok=false}
         if(!ok){full();return}
-        clearTimeout(et);et=setTimeout(()=>{if(alive&&rows)cb(snapOf(rows))},80); // 몰려온 변경은 한 번에 그림
+        clearTimeout(et);et=setTimeout(()=>{if(alive&&rows){sig=null;cb(snapOf(rows))}},80); // 몰려온 변경은 한 번에 그림
         if(!st)st=setTimeout(()=>{st=null;run()},20000)}).subscribe(); // 계속 바뀌어도 20초마다 한 번은 전체 맞춤
       const vis=()=>{if(document.visibilityState==="hidden"){hidAt=Date.now();return}if(hidAt)full();hidAt=0}; // 앱을 다시 보면 그동안 놓친 변경이 있을 수 있어 전체 맞춤
       document.addEventListener("visibilitychange",vis);
-      return()=>{alive=false;if(live[c])live[c].delete(drop);clearTimeout(t);clearTimeout(et);clearTimeout(st);document.removeEventListener("visibilitychange",vis);try{sb.removeChannel(ch)}catch(e){}}}});
+      return()=>{alive=false;if(live[c])live[c].delete(drop);if(resets[c])resets[c].delete(unsig);clearTimeout(t);clearTimeout(et);clearTimeout(st);document.removeEventListener("visibilitychange",vis);try{sb.removeChannel(ch)}catch(e){}}}});
   return{collection:c=>query(c)}}
 /* 올리기: 진행률을 알 수 있는 방식(XHR)으로 보냄. 한 번에 3개까지, 45초 동안 멈추면 끊고 같은 이름으로 다시(모두 3번). 파일 이름이 매번 새로 생겨 내용이 바뀌지 않으므로 휴대폰이 오래 기억해 둠(1년) */
 let upRun=0;const upWait=[];
@@ -1980,14 +1984,14 @@ function enhanceAdds(root){const seen={};
     {const bs=[...a.querySelectorAll("button")];const g=bs.find(x=>x.textContent.trim()==="추가");if(g)g.classList.add("addgo")}
     const lab=inp.getAttribute("aria-label")||inp.placeholder||"추가";
     const b=el("button",{class:"plusbtn",type:"button","aria-label":lab,title:lab},"+");
-    a.before(b);a.classList.add("collapsed");card.classList.add("has-plus");
+    a.before(b);if(a.dataset.keepOpen)b.hidden=true;else a.classList.add("collapsed");card.classList.add("has-plus"); // keepOpen: 다시 그려도 펼친 채로(in 줄)
     b.onclick=()=>{a.classList.remove("collapsed");b.hidden=true;inp.focus()};
-    const close=()=>{a.classList.add("collapsed");b.hidden=false;if(document.activeElement===inp)inp.blur()};
+    const close=()=>{a.classList.add("collapsed");b.hidden=false;if(document.activeElement===inp)inp.blur();if(a._onClose)a._onClose()};
     a._out=()=>{if(a.classList.contains("collapsed")||a._busy||document.querySelector(".np-teambox"))return; // 참여 인원 고르는 중엔 닫거나 올리지 않음
-      if(inp.value.trim()){const btns=[...a.querySelectorAll("button")];const go=btns.find(x=>x.textContent.trim()==="추가")||btns[btns.length-1];
+      if(inp.value.replace(/^\s*(메라키|푸어링)\s*›[\s\u00a0]*$/,"").trim()){const btns=[...a.querySelectorAll("button")]; /* "메라키 ›"만 있으면 저장할 글이 없으니 그냥 닫음 */const go=btns.find(x=>x.textContent.trim()==="추가")||btns[btns.length-1];
         if(go){a._busy=true;go.click();setTimeout(()=>{a._busy=false;if(!inp.value.trim())close()},600)}return}
       close()};
-    a.addEventListener("focusout",()=>setTimeout(()=>{if(!a.contains(document.activeElement))a._out()},200));
+    a.addEventListener("focusout",()=>setTimeout(()=>{if(!a.contains(document.activeElement)&&!a.dataset.keepOpen)a._out()},200)); // keepOpen(in 줄 펼침)은 바깥을 누를 때만 닫음
   });
 }
 try{matchMedia("(max-width:600px)").addEventListener("change",()=>{if(me)draw()})}catch(e){}
@@ -2465,8 +2469,9 @@ function enableDrag(ul,colOf,ordKey="ord"){
 function armX(x){if(x.classList.contains("arm")){clearTimeout(x._armT);x.classList.remove("arm");x.setAttribute("aria-label","삭제");return true}
   x.classList.add("arm");x.setAttribute("aria-label","한 번 더 누르면 삭제");clearTimeout(x._armT);x._armT=setTimeout(()=>{x.classList.remove("arm");x.setAttribute("aria-label","삭제")},3000);return false}
 function noticeCard(store,emptyText,placeholder,opt={}){
-  const hasAutoOutForDay=n=>S.notices.some(o=>o.date===dayDate&&(o.autoFrom===n.id||!!n.autoOut&&o.id===n.autoOut)&&(o.store||"")===(n.store||""));
-  const nsN=S.notices.filter(n=>visN(n)&&n.date<=dayDate&&!(n.date<dayDate&&hasAutoOutForDay(n))&&!(!store&&n.date!==dayDate&&!(n.check&&(!n.done||n.doneAt&&iso(new Date(n.doneAt))>=dayDate)))&&(!n.past||n.date===dayDate)&&(n.store||"")===store&&!(n.check&&n.done&&n.doneAt&&iso(new Date(n.doneAt))<dayDate)).map(n=>({...n,...(opt.alwaysCheck&&!n.html?{check:true}:{}),_col:"notices"})); // 다음 날 out이 있는 in은 중복 표시하지 않음
+  const outFrom=new Set(),outIds=new Set();S.notices.forEach(o=>{if(o.date!==dayDate)return;const st=o.store||"";if(o.autoFrom)outFrom.add(o.autoFrom+"|"+st);outIds.add(o.id+"|"+st)});
+  const hasAutoOutForDay=n=>{const st=n.store||"";return outFrom.has(n.id+"|"+st)||!!n.autoOut&&outIds.has(n.autoOut+"|"+st)};
+  const nsN=S.notices.filter(n=>(n.store||"")===store&&visN(n)&&n.date<=dayDate&&!(n.date<dayDate&&hasAutoOutForDay(n))&&!(!store&&n.date!==dayDate&&!(n.check&&(!n.done||n.doneAt&&iso(new Date(n.doneAt))>=dayDate)))&&(!n.past||n.date===dayDate)&&(n.store||"")===store&&!(n.check&&n.done&&n.doneAt&&iso(new Date(n.doneAt))<dayDate)).map(n=>({...n,...(opt.alwaysCheck&&!n.html?{check:true}:{}),_col:"notices"})); // 다음 날 out이 있는 in은 중복 표시하지 않음
   const nsC=(opt.checks||[]).filter(visN).filter(c=>!c.done||!c.doneAt||iso(new Date(c.doneAt))>=dayDate).map(c=>({...c,check:true,date:"",_col:"checks"}));
   const ns=[...nsN,...nsC].sort((a,b)=>((!!a.check)-(!!b.check))||doneFirst(a,b));
   if(opt.defaultCheck&&noticeCheckMode[store||"all"]===undefined)noticeCheckMode[store||"all"]=true;
@@ -2543,7 +2548,7 @@ function noticeCard(store,emptyText,placeholder,opt={}){
   const fitInput=()=>{if(!opt.longText)return;inp.style.height="auto";inp.style.height=Math.min(inp.scrollHeight,Math.round(window.innerHeight*.35))+"px"};
   inp.oninput=()=>{if(inp.value)noticeDrafts.set(draftKey,inp.value);else noticeDrafts.delete(draftKey);fitInput()};
   // 엔터: 서버를 기다리지 않고 바로 목록에 보여줌 (저장 실패하면 다시 뺌)
-  const go=()=>{const t=inp.value.replace(/\u00a0/g," ").trim();if(!t||/^(메라키|푸어링) ›$/.test(t))return;inp.value="";noticeDrafts.delete(draftKey);fitInput();const c=!!noticeCheckMode[key];
+  const go=()=>{const t=inp.value.replace(/\u00a0/g," ").trim();if(!t||/^(메라키|푸어링) ›$/.test(t))return;IN_OPEN.delete(draftKey);if(box)delete box.dataset.keepOpen;inp.value=""; /* 저장하면 in 줄은 닫힌 것으로(다시 그려도 펼치지 않게) */noticeDrafts.delete(draftKey);fitInput();const c=!!noticeCheckMode[key];
     const id=newId(),data={date:dayDate,store,text:t,by:me,createdAt:now(),...noticeRelease(dayDate),...(c?{check:true,done:false}:{})};
     let outDoc=null;const outT=c?outWithTime(inToOut(t),data.createdAt):null;if(outT){const oid=newId(),nd=addDays(dayDate,1);data.autoOut=oid; // in 체크 → 다음 날 같은 매장 체크리스트에 out 자동
       const ra=remindFor(nd,outT);outDoc={id:oid,data:{date:nd,store,text:outT,by:me,createdAt:now(),autoFrom:id,check:true,done:false,...(ra?{remindAt:ra}:{}),...(nd>TODAY?{showAt:dayStartFor(nd)}:{})}}}
@@ -2580,34 +2585,32 @@ function noticeCard(store,emptyText,placeholder,opt={}){
     b.onclick=()=>{const rest=inp.value.replace(/^\s*(메라키|푸어링)\s*›[\s\u00a0]*/,"").replace(/^[\s\u00a0]+/,"");inp.value=lab+"\u00a0"+rest;noticeDrafts.set(draftKey,inp.value);
       if(!noticeCheckMode[key]){noticeCheckMode[key]=true;if(tog)tog.setAttribute("aria-pressed","true");box.classList.add("chkmode")}
       inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}};return b})():null;
-  // 매장 체크리스트: "메라키 ›/푸어링 ›" 옆 "in" — 누르면 시간(지금 시각)과 밀크티·우롱티·오시·콜드브루·디카페인 중 고르고, 고르는 즉시 "밀크티 in 14:20" 체크 항목이 추가됨 (앞의 "메라키 › "는 그대로, 다음 날 out은 기존대로 자동)
-  const inBtn=store==="pouring"||store==="meraki"?(()=>{const b=el("button",{class:"xs-btn",type:"button","aria-label":"in 항목 쓰기"},"in");
-    b.addEventListener("pointerdown",e=>e.preventDefault());b.addEventListener("mousedown",e=>e.preventDefault());
-    // 메뉴가 열린 사이 화면이 다시 그려졌으면(다른 사람 변경) 지금 화면의 쓰는 칸에 넣음
-    const pick=(name,tm)=>{const x=document.contains(inp)?inp:([...document.querySelectorAll("[data-dk]")].find(e=>e.dataset.dk===draftKey)||inp);
-      const v0=document.contains(x)?x.value:(noticeDrafts.get(draftKey)||x.value||""),m=v0.match(/^\s*(메라키|푸어링)\s*›[\s ]*/),pre=m?m[0]:"";
-      const rest=v0.slice(pre.length).replace(/^[\s ]*(?:밀크티|우롱티|우롱차|오시|콜드브루|디카페인)\s*in(?![a-z])[\s ]*(?:\d{1,2}\s*:\s*\d{2}(?!\d)[\s ]*)?/i,"").replace(/^[\s ]+/,"");
-      x.value=pre+name+" in"+(tm?" "+tm:"")+" "+rest;noticeDrafts.set(draftKey,x.value);
-      noticeCheckMode[key]=true;const bx=x.closest(".nadd");if(bx){bx.classList.add("chkmode");const tg=bx.querySelector("[aria-pressed]");if(tg)tg.setAttribute("aria-pressed","true")}
-      // 고르면 바로 체크 항목으로 추가 (그 칸의 추가 버튼과 같음 → 다음 날 out도 자동)
-      (x._go||go)()};
-    b.onclick=()=>{const r=b.getBoundingClientRect();
-      // 맨 위 시간 칸: 누른 순간의 시각이 미리 들어가 있고, 눌러서 바꿀 수 있음(비우면 시간 없이)
-      const d=new Date(),ti=el("input",{type:"time",class:"in-time","aria-label":"in 시간",value:pad(d.getHours())+":"+pad(d.getMinutes())});
-      // 아이폰에서 한 번 눌러도 바로 되게: 손을 뗄 때(pointerup) 처리, click은 예비(두 번 안 되게 한 번만)
-      let done=false;const act=n=>{if(done)return;done=true;const tm=ti.value;if(document.activeElement===ti)ti.blur();ov.style.opacity="0";ov.style.background="none";setTimeout(()=>ov.remove(),400);pick(n,tm)}; // 바로 숨기고 잠깐 뒤 지움(뒤따르는 click이 아래 글을 누르지 않게)
-      const box2=el("div",{class:"np-menu mm-box in-menu"},ti,...(IN_ITEMS[store]||[]).map(n=>{const it=el("button",{class:"np-mi",type:"button"},n);
-        it.addEventListener("pointerup",e=>{if(e.button>0)return;it._pu=1;const u=document.elementFromPoint(e.clientX,e.clientY);if(!u||!it.contains(u))return;e.preventDefault();act(n)}); /* 밖으로 밀어 떼면 취소 */it.addEventListener("click",()=>{if(it._pu){it._pu=0;return}act(n)});return it})); /* 손가락으로 누른 건 pointerup에서만 처리(click은 키보드 등 예비) */
-      const ov=el("div",{class:"np-ov mm-ov"},box2);
-      // 메뉴를 눌러도 쓰는 칸 포커스(키보드)가 그대로 있게
-      ov.addEventListener("pointerdown",e=>{if(e.target===ti)return;e.preventDefault();if(e.target===ov)ov.remove()});ov.addEventListener("mousedown",e=>{if(e.target!==ti)e.preventDefault()});
-      document.body.append(ov);const w=box2.offsetWidth,h=box2.offsetHeight;
-      box2.style.left=Math.max(10,Math.min(r.left+r.width/2-w/2,innerWidth-w-10))+"px";
-      box2.style.top=(r.top-h-6>=10?r.top-h-6:Math.min(r.bottom+6,innerHeight-h-10))+"px"};return b})():null;
-  const box=el("div",{class:"add nadd"+(noticeCheckMode[key]?(opt.alwaysCheck?" chkmode":" open chkmode"):""),style:ns.length||emptyText?"":"border-top:0"},el("div",{class:"nrow"},el("span",{class:"pre-chk","aria-hidden":"true"}),inp),el("div",{class:"nadd-bar"},el("span",{class:"nadd-tools"},tog,photoBtn,xsBtn,inBtn),el("button",{class:"btn ghost",onclick:go},"추가")));
+  // 매장 체크리스트: "메라키 ›/푸어링 ›" 옆 "in" — 누르면 쓰는 칸 바로 아래 줄에 시간(누른 시각)과 그 매장 항목이 펼쳐지고, 항목을 누르면 즉시 "콜드브루 in 14:20" 체크 항목이 추가됨
+  // (떠 있는 창은 아이폰에서 키보드가 올라와 있을 때 누른 위치가 어긋나 가끔 안 눌렸음 → 칸 안의 줄로 바꿈. 앞의 "메라키 › "는 그대로, 다음 날 out은 기존대로 자동)
+  const inItems=IN_ITEMS[store]||null;
+  const inTime=inItems?el("input",{type:"time",class:"in-time","aria-label":"in 시간"}):null;
+  const inBtn=inItems?el("button",{class:"xs-btn",type:"button","aria-label":"in 항목 쓰기","aria-pressed":"false"},"in"):null;
+  const inPick=name=>{const tm=inTime.value,v0=inp.value,m=v0.match(/^\s*(메라키|푸어링)\s*›[\s ]*/),pre=m?m[0]:"";
+    const rest=v0.slice(pre.length).replace(/^[\s ]*(?:밀크티|우롱티|우롱차|오시|콜드브루|디카페인)\s*in(?![a-z])[\s ]*(?:\d{1,2}\s*:\s*\d{2}(?!\d)[\s ]*)?/i,"").replace(/^[\s ]+/,"");
+    inp.value=pre+name+" in"+(tm?" "+tm:"")+" "+rest;noticeDrafts.set(draftKey,inp.value);
+    noticeCheckMode[key]=true;box.classList.add("chkmode");if(tog)tog.setAttribute("aria-pressed","true");
+    inRow.hidden=true;inBtn.setAttribute("aria-pressed","false");IN_OPEN.delete(draftKey);delete box.dataset.keepOpen;
+    const a=document.activeElement;if(a&&box.contains(a))a.blur(); // 키보드를 닫고 추가 (이어 쓰기 모드로 남지 않게)
+    go()};
+  const inRow=inItems?el("div",{class:"in-row"},inTime,...inItems.map(n=>el("button",{class:"xs-btn in-chip",type:"button",onclick:()=>inPick(n)},n))):null;
+  if(inRow){inRow.hidden=true;
+    const setOpen=(open,t)=>{inRow.hidden=!open;inBtn.setAttribute("aria-pressed",String(open));if(open){inTime.value=t;IN_OPEN.set(draftKey,t);box.dataset.keepOpen="1"}else{IN_OPEN.delete(draftKey);delete box.dataset.keepOpen}}; // keepOpen: 시간 휠을 닫아 포커스가 빠져도 칸을 접지 않음(바깥을 누르면 닫힘)
+    inRow._open=t=>setOpen(true,t);
+    inBtn.onclick=()=>{if(inRow.hidden){const d=new Date();setOpen(true,pad(d.getHours())+":"+pad(d.getMinutes()))}else setOpen(false)};
+    inTime.addEventListener("input",()=>{if(!inRow.hidden)IN_OPEN.set(draftKey,inTime.value)});
+    // 항목·in을 눌러도 쓰는 칸 포커스(키보드)가 그대로 있어 화면이 움직이지 않게 (시간 칸은 눌러서 고칠 수 있게 제외)
+    [inBtn,...inRow.querySelectorAll("button")].forEach(x=>{x.addEventListener("pointerdown",e=>e.preventDefault());x.addEventListener("mousedown",e=>e.preventDefault())})}
+  const box=el("div",{class:"add nadd"+(noticeCheckMode[key]?(opt.alwaysCheck?" chkmode":" open chkmode"):""),style:ns.length||emptyText?"":"border-top:0"},el("div",{class:"nrow"},el("span",{class:"pre-chk","aria-hidden":"true"}),inp),el("div",{class:"nadd-bar"},el("span",{class:"nadd-tools"},tog,photoBtn,xsBtn,inBtn),el("button",{class:"btn ghost",onclick:go},"추가")),inRow);
   box.querySelectorAll("button").forEach(b=>b.addEventListener("mousedown",e=>e.preventDefault()));
   inp.addEventListener("focus",()=>box.classList.add("open"));
-  inp.addEventListener("blur",()=>setTimeout(()=>{if(!box.contains(document.activeElement)&&!inp.value.trim()&&(opt.alwaysCheck||!noticeCheckMode[key]))box.classList.remove("open")},250));
+  if(inRow){if(IN_OPEN.has(draftKey)){inRow._open(IN_OPEN.get(draftKey));box.classList.add("open")} // 다시 그려도 + 뒤로 접지 않고 펼친 채로
+    box._onClose=()=>{IN_OPEN.delete(draftKey);delete box.dataset.keepOpen;inRow.hidden=true;inBtn.setAttribute("aria-pressed","false")}} // 바깥을 눌러 칸이 접히면 in 줄도 닫음
+  inp.addEventListener("blur",()=>setTimeout(()=>{if(!box.contains(document.activeElement)&&!box.dataset.keepOpen&&!inp.value.trim()&&(opt.alwaysCheck||!noticeCheckMode[key]))box.classList.remove("open")},250));
   card.append(box);fitInput();
   return card;
 }
@@ -4902,7 +4905,7 @@ function subAll(){
       saveCacheSoon();
       // 새 주소에서 저장해 둔 데이터 없이 처음 받을 때는, 근무·전달사항 등이 하나씩 튀어나오지 않게 다 받은 뒤 한 번에 그림
       if(WEB&&!loaded&&!cacheShown)return;
-      render();
+      renderSoon();
     },err=>{if(err.code==="unavailable"){setStatus("연결이 끊겼어요. 다시 연결 중…",true);setTimeout(()=>go(name),3000)}else setStatus("일부 내용을 불러오지 못했어요",true)});
   };
   Object.keys(specs).forEach(go);
