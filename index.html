@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-11-30T03:04:29Z";window.__APP_NOTE="체크리스트: 'in'에서 항목을 고르면 바로 추가돼요. 콜드브루·디카페인도 고를 수 있어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-11-30T03:09:22Z";window.__APP_NOTE="체크리스트: 'in' 항목을 한 번 누르면 창이 닫히고 바로 추가돼요. 푸어링은 콜드브루·디카페인·오시, 메라키는 밀크티·우롱티가 나와요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -1198,7 +1198,7 @@ function pickDoc(q,onPick){
   ov.addEventListener("pointerdown",e=>{if(e.target===ov)ov.remove()});document.body.append(ov)}
 /* 자동 연결: 체크 항목 글(띄어쓰기 무시)에 kw가 있고, make면 '만들기·제조'도 함께 있을 때 → doc(메모) 또는 cat(폴더)을 여는 작은 아이콘 */
 const AUTO_DOC=[{kw:"티라미수",make:true,doc:"note0328"},{kw:"바나나브레드",make:true,doc:"note0316"},{kw:"밀크티in",doc:"note0005"},{kw:"오시in",doc:"note0337"},{kw:"우롱차in",doc:"mwa3p7whjfabt"},{kw:"우롱티in",doc:"mwa3p7whjfabt"},...["콜드브루in","콜드브루out","디카페인in","디카페인out"].map(kw=>({kw,cat:"음료/콜드브루/대형 토디 일지"}))];
-const IN_ITEMS=["밀크티","우롱티","오시","콜드브루","디카페인"]; // 체크리스트 "in" 버튼에서 고르는 항목
+const IN_ITEMS={pouring:["콜드브루","디카페인","오시"],meraki:["밀크티","우롱티"]}; // 체크리스트 "in" 버튼에서 고르는 항목(매장 칸별)
 /* 체크리스트 'in' 항목(예: 콜드브루in, 밀크티 in, 오시 in) → 다음 날 같은 매장에 'out' 체크 항목을 자동으로 만듦. in을 지우면 아직 안 한 out도 지움 */
 // 형식: '이름 in 시간 (몇 통)' → '이름 out 시간 (몇 통)'. 시간·통 수는 그대로, in이 붙어 있어도(밀크티in) '밀크티 out'처럼 띄움
 const inToOut=t=>{const re=/(^|[^a-z])in(?![a-z])/i;const m=t.match(re);if(!m||/(^|[^a-z])out(?![a-z])/i.test(t))return null;
@@ -2594,7 +2594,10 @@ function noticeCard(store,emptyText,placeholder,opt={}){
     b.onclick=()=>{const r=b.getBoundingClientRect();
       // 맨 위 시간 칸: 누른 순간의 시각이 미리 들어가 있고, 눌러서 바꿀 수 있음(비우면 시간 없이)
       const d=new Date(),ti=el("input",{type:"time",class:"in-time","aria-label":"in 시간",value:pad(d.getHours())+":"+pad(d.getMinutes())});
-      const box2=el("div",{class:"np-menu mm-box in-menu"},ti,...IN_ITEMS.map(n=>el("button",{class:"np-mi",type:"button",onclick:()=>{ov.remove();pick(n,ti.value)}},n)));
+      // 아이폰에서 한 번 눌러도 바로 되게: 손을 뗄 때(pointerup) 처리, click은 예비(두 번 안 되게 한 번만)
+      let done=false;const act=n=>{if(done)return;done=true;const tm=ti.value;if(document.activeElement===ti)ti.blur();ov.style.opacity="0";ov.style.background="none";setTimeout(()=>ov.remove(),400);pick(n,tm)}; // 바로 숨기고 잠깐 뒤 지움(뒤따르는 click이 아래 글을 누르지 않게)
+      const box2=el("div",{class:"np-menu mm-box in-menu"},ti,...(IN_ITEMS[store]||[]).map(n=>{const it=el("button",{class:"np-mi",type:"button"},n);
+        it.addEventListener("pointerup",e=>{if(e.button>0)return;it._pu=1;const u=document.elementFromPoint(e.clientX,e.clientY);if(!u||!it.contains(u))return;e.preventDefault();act(n)}); /* 밖으로 밀어 떼면 취소 */it.addEventListener("click",()=>{if(it._pu){it._pu=0;return}act(n)});return it})); /* 손가락으로 누른 건 pointerup에서만 처리(click은 키보드 등 예비) */
       const ov=el("div",{class:"np-ov mm-ov"},box2);
       // 메뉴를 눌러도 쓰는 칸 포커스(키보드)가 그대로 있게
       ov.addEventListener("pointerdown",e=>{if(e.target===ti)return;e.preventDefault();if(e.target===ov)ov.remove()});ov.addEventListener("mousedown",e=>{if(e.target!==ti)e.preventDefault()});
