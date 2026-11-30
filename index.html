@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-11-27T00:22:19Z";window.__APP_NOTE="전달사항: 글을 눌러 '메모 연결'로 자료실 메모를 연결할 수 있어요. 연결하면 오른쪽 작은 아이콘으로 메모가 바로 열려요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-11-30T02:54:20Z";window.__APP_NOTE="체크리스트: '메라키 ›/푸어링 ›' 옆 'in'을 누르면 밀크티·우롱티·오시를 골라 바로 쓸 수 있어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -351,7 +351,7 @@ span.pwbox{position:relative;display:block;flex:1;min-width:0}span.pwbox input{w
 .mv-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:calc(50px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px))}
 .mv-ov img,.mv-ov video{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:transparent} /* 크게 보기: 화면 가득 (비율 유지) */
 .mv-x{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font:inherit;font-size:24px;line-height:1;cursor:pointer}
-.mm-ov{z-index:310;background:rgba(0,0,0,.2)}.mm-box{position:fixed;width:220px;padding:6px 0}.mm-box .np-mi{font-size:16px;padding:10px 16px}
+.mm-ov{z-index:310;background:rgba(0,0,0,.2)}.mm-box{position:fixed;width:220px;padding:6px 0}.mm-box .np-mi{font-size:16px;padding:10px 16px}.in-menu{width:140px}
 .edt{cursor:text;white-space:pre-wrap;outline:none}
 .list li{cursor:text}
 .blend{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-left:auto}.bl-box{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 8px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;color:var(--ink)}.bl-box.bl-empty{color:var(--muted)}button.bl-box{font:inherit;font-size:13px;font-weight:400;background:none;cursor:pointer}.bl-n{color:var(--ink)} /* 체크리스트 오른쪽 끝 블렌드 제조일 */
@@ -1197,7 +1197,8 @@ function pickDoc(q,onPick){
   inp.oninput=draw;draw();
   ov.addEventListener("pointerdown",e=>{if(e.target===ov)ov.remove()});document.body.append(ov)}
 /* 자동 연결: 체크 항목 글(띄어쓰기 무시)에 kw가 있고, make면 '만들기·제조'도 함께 있을 때 → doc(메모) 또는 cat(폴더)을 여는 작은 아이콘 */
-const AUTO_DOC=[{kw:"티라미수",make:true,doc:"note0328"},{kw:"바나나브레드",make:true,doc:"note0316"},{kw:"밀크티in",doc:"note0005"},{kw:"오시in",doc:"note0337"},{kw:"우롱차in",doc:"mwa3p7whjfabt"},...["콜드브루in","콜드브루out","디카페인in","디카페인out"].map(kw=>({kw,cat:"음료/콜드브루/대형 토디 일지"}))];
+const AUTO_DOC=[{kw:"티라미수",make:true,doc:"note0328"},{kw:"바나나브레드",make:true,doc:"note0316"},{kw:"밀크티in",doc:"note0005"},{kw:"오시in",doc:"note0337"},{kw:"우롱차in",doc:"mwa3p7whjfabt"},{kw:"우롱티in",doc:"mwa3p7whjfabt"},...["콜드브루in","콜드브루out","디카페인in","디카페인out"].map(kw=>({kw,cat:"음료/콜드브루/대형 토디 일지"}))];
+const IN_ITEMS=["밀크티","우롱티","오시"]; // 체크리스트 "in" 버튼에서 고르는 항목
 /* 체크리스트 'in' 항목(예: 콜드브루in, 밀크티 in, 오시 in) → 다음 날 같은 매장에 'out' 체크 항목을 자동으로 만듦. in을 지우면 아직 안 한 out도 지움 */
 // 형식: '이름 in 시간 (몇 통)' → '이름 out 시간 (몇 통)'. 시간·통 수는 그대로, in이 붙어 있어도(밀크티in) '밀크티 out'처럼 띄움
 const inToOut=t=>{const re=/(^|[^a-z])in(?![a-z])/i;const m=t.match(re);if(!m||/(^|[^a-z])out(?![a-z])/i.test(t))return null;
@@ -2578,7 +2579,23 @@ function noticeCard(store,emptyText,placeholder,opt={}){
     b.onclick=()=>{const rest=inp.value.replace(/^\s*(메라키|푸어링)\s*›[\s\u00a0]*/,"").replace(/^[\s\u00a0]+/,"");inp.value=lab+"\u00a0"+rest;
       if(!noticeCheckMode[key]){noticeCheckMode[key]=true;if(tog)tog.setAttribute("aria-pressed","true");box.classList.add("chkmode")}
       inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}};return b})():null;
-  const box=el("div",{class:"add nadd"+(noticeCheckMode[key]?(opt.alwaysCheck?" chkmode":" open chkmode"):""),style:ns.length||emptyText?"":"border-top:0"},el("div",{class:"nrow"},el("span",{class:"pre-chk","aria-hidden":"true"}),inp),el("div",{class:"nadd-bar"},el("span",{class:"nadd-tools"},tog,photoBtn,xsBtn),el("button",{class:"btn ghost",onclick:go},"추가")));
+  // 매장 체크리스트: "메라키 ›/푸어링 ›" 옆 "in" — 누르면 밀크티·우롱티·오시 중 고르고, 쓰는 칸에 "밀크티 in "이 들어감 (앞의 "메라키 › "는 그대로, 다음 날 out은 기존대로 자동)
+  const inBtn=store==="pouring"||store==="meraki"?(()=>{const b=el("button",{class:"xs-btn",type:"button","aria-label":"in 항목 쓰기"},"in");
+    b.addEventListener("pointerdown",e=>e.preventDefault());b.addEventListener("mousedown",e=>e.preventDefault());
+    const pick=name=>{const m=inp.value.match(/^\s*(메라키|푸어링)\s*›[\s ]*/),pre=m?m[0]:"";
+      const rest=inp.value.slice(pre.length).replace(/^[\s ]*(?:밀크티|우롱티|우롱차|오시)\s*in(?![a-z])[\s ]*/i,"").replace(/^[\s ]+/,"");
+      inp.value=pre+name+" in "+rest;noticeDrafts.set(draftKey,inp.value);
+      if(!noticeCheckMode[key]){noticeCheckMode[key]=true;if(tog)tog.setAttribute("aria-pressed","true");box.classList.add("chkmode")}
+      inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}};
+    b.onclick=()=>{const r=b.getBoundingClientRect();
+      const box2=el("div",{class:"np-menu mm-box in-menu"},...IN_ITEMS.map(n=>el("button",{class:"np-mi",type:"button",onclick:()=>{ov.remove();pick(n)}},n)));
+      const ov=el("div",{class:"np-ov mm-ov"},box2);
+      // 메뉴를 눌러도 쓰는 칸 포커스(키보드)가 그대로 있게
+      ov.addEventListener("pointerdown",e=>{e.preventDefault();if(e.target===ov)ov.remove()});ov.addEventListener("mousedown",e=>e.preventDefault());
+      document.body.append(ov);const w=box2.offsetWidth,h=box2.offsetHeight;
+      box2.style.left=Math.max(10,Math.min(r.left+r.width/2-w/2,innerWidth-w-10))+"px";
+      box2.style.top=(r.top-h-6>=10?r.top-h-6:Math.min(r.bottom+6,innerHeight-h-10))+"px"};return b})():null;
+  const box=el("div",{class:"add nadd"+(noticeCheckMode[key]?(opt.alwaysCheck?" chkmode":" open chkmode"):""),style:ns.length||emptyText?"":"border-top:0"},el("div",{class:"nrow"},el("span",{class:"pre-chk","aria-hidden":"true"}),inp),el("div",{class:"nadd-bar"},el("span",{class:"nadd-tools"},tog,photoBtn,xsBtn,inBtn),el("button",{class:"btn ghost",onclick:go},"추가")));
   box.querySelectorAll("button").forEach(b=>b.addEventListener("mousedown",e=>e.preventDefault()));
   inp.addEventListener("focus",()=>box.classList.add("open"));
   inp.addEventListener("blur",()=>setTimeout(()=>{if(!box.contains(document.activeElement)&&!inp.value.trim()&&(opt.alwaysCheck||!noticeCheckMode[key]))box.classList.remove("open")},250));
