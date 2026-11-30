@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-11-30T02:54:20Z";window.__APP_NOTE="체크리스트: '메라키 ›/푸어링 ›' 옆 'in'을 누르면 밀크티·우롱티·오시를 골라 바로 쓸 수 있어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-11-30T02:59:36Z";window.__APP_NOTE="체크리스트: 'in'을 누르면 지금 시각이 미리 들어가 있어요. 시간을 바꾸고 밀크티·우롱티·오시를 고르면 '밀크티 in 14:20'처럼 들어가요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -351,7 +351,7 @@ span.pwbox{position:relative;display:block;flex:1;min-width:0}span.pwbox input{w
 .mv-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:calc(50px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px))}
 .mv-ov img,.mv-ov video{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:transparent} /* 크게 보기: 화면 가득 (비율 유지) */
 .mv-x{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font:inherit;font-size:24px;line-height:1;cursor:pointer}
-.mm-ov{z-index:310;background:rgba(0,0,0,.2)}.mm-box{position:fixed;width:220px;padding:6px 0}.mm-box .np-mi{font-size:16px;padding:10px 16px}.in-menu{width:140px}
+.mm-ov{z-index:310;background:rgba(0,0,0,.2)}.mm-box{position:fixed;width:220px;padding:6px 0}.mm-box .np-mi{font-size:16px;padding:10px 16px}.in-menu{width:180px}.in-time{display:block;box-sizing:border-box;width:calc(100% - 16px);margin:4px 8px 6px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:400}
 .edt{cursor:text;white-space:pre-wrap;outline:none}
 .list li{cursor:text}
 .blend{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-left:auto}.bl-box{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 8px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;color:var(--ink)}.bl-box.bl-empty{color:var(--muted)}button.bl-box{font:inherit;font-size:13px;font-weight:400;background:none;cursor:pointer}.bl-n{color:var(--ink)} /* 체크리스트 오른쪽 끝 블렌드 제조일 */
@@ -2576,22 +2576,26 @@ function noticeCard(store,emptyText,placeholder,opt={}){
   const xsBtn=store==="pouring"||store==="meraki"?(()=>{const lab=(store==="pouring"?"메라키":"푸어링")+" ›";
     const b=el("button",{class:"xs-btn",type:"button","aria-label":lab+" 쓰기"},lab);b.addEventListener("pointerdown",e=>e.preventDefault());b.addEventListener("mousedown",e=>e.preventDefault());
     // "메라키 › " 처럼 › 앞뒤를 같은 한 칸으로 띄우고, 커서는 그 띄운 칸 뒤 (뒤 칸은 안 붙는 공백으로 넣어 지워지지 않게)
-    b.onclick=()=>{const rest=inp.value.replace(/^\s*(메라키|푸어링)\s*›[\s\u00a0]*/,"").replace(/^[\s\u00a0]+/,"");inp.value=lab+"\u00a0"+rest;
+    b.onclick=()=>{const rest=inp.value.replace(/^\s*(메라키|푸어링)\s*›[\s\u00a0]*/,"").replace(/^[\s\u00a0]+/,"");inp.value=lab+"\u00a0"+rest;noticeDrafts.set(draftKey,inp.value);
       if(!noticeCheckMode[key]){noticeCheckMode[key]=true;if(tog)tog.setAttribute("aria-pressed","true");box.classList.add("chkmode")}
       inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}};return b})():null;
   // 매장 체크리스트: "메라키 ›/푸어링 ›" 옆 "in" — 누르면 밀크티·우롱티·오시 중 고르고, 쓰는 칸에 "밀크티 in "이 들어감 (앞의 "메라키 › "는 그대로, 다음 날 out은 기존대로 자동)
   const inBtn=store==="pouring"||store==="meraki"?(()=>{const b=el("button",{class:"xs-btn",type:"button","aria-label":"in 항목 쓰기"},"in");
     b.addEventListener("pointerdown",e=>e.preventDefault());b.addEventListener("mousedown",e=>e.preventDefault());
-    const pick=name=>{const m=inp.value.match(/^\s*(메라키|푸어링)\s*›[\s ]*/),pre=m?m[0]:"";
-      const rest=inp.value.slice(pre.length).replace(/^[\s ]*(?:밀크티|우롱티|우롱차|오시)\s*in(?![a-z])[\s ]*/i,"").replace(/^[\s ]+/,"");
-      inp.value=pre+name+" in "+rest;noticeDrafts.set(draftKey,inp.value);
-      if(!noticeCheckMode[key]){noticeCheckMode[key]=true;if(tog)tog.setAttribute("aria-pressed","true");box.classList.add("chkmode")}
-      inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}};
+    // 메뉴가 열린 사이 화면이 다시 그려졌으면(다른 사람 변경) 지금 화면의 쓰는 칸에 넣음
+    const pick=(name,tm)=>{const x=document.contains(inp)?inp:([...document.querySelectorAll("[data-dk]")].find(e=>e.dataset.dk===draftKey)||inp);
+      const v0=document.contains(x)?x.value:(noticeDrafts.get(draftKey)||x.value||""),m=v0.match(/^\s*(메라키|푸어링)\s*›[\s ]*/),pre=m?m[0]:"";
+      const rest=v0.slice(pre.length).replace(/^[\s ]*(?:밀크티|우롱티|우롱차|오시)\s*in(?![a-z])[\s ]*(?:\d{1,2}\s*:\s*\d{2}(?!\d)[\s ]*)?/i,"").replace(/^[\s ]+/,"");
+      x.value=pre+name+" in"+(tm?" "+tm:"")+" "+rest;noticeDrafts.set(draftKey,x.value);
+      noticeCheckMode[key]=true;const bx=x.closest(".nadd");if(bx){bx.classList.add("chkmode","open");const tg=bx.querySelector("[aria-pressed]");if(tg)tg.setAttribute("aria-pressed","true")}
+      x.focus();try{x.setSelectionRange(x.value.length,x.value.length)}catch(e){}};
     b.onclick=()=>{const r=b.getBoundingClientRect();
-      const box2=el("div",{class:"np-menu mm-box in-menu"},...IN_ITEMS.map(n=>el("button",{class:"np-mi",type:"button",onclick:()=>{ov.remove();pick(n)}},n)));
+      // 맨 위 시간 칸: 누른 순간의 시각이 미리 들어가 있고, 눌러서 바꿀 수 있음(비우면 시간 없이)
+      const d=new Date(),ti=el("input",{type:"time",class:"in-time","aria-label":"in 시간",value:pad(d.getHours())+":"+pad(d.getMinutes())});
+      const box2=el("div",{class:"np-menu mm-box in-menu"},ti,...IN_ITEMS.map(n=>el("button",{class:"np-mi",type:"button",onclick:()=>{ov.remove();pick(n,ti.value)}},n)));
       const ov=el("div",{class:"np-ov mm-ov"},box2);
       // 메뉴를 눌러도 쓰는 칸 포커스(키보드)가 그대로 있게
-      ov.addEventListener("pointerdown",e=>{e.preventDefault();if(e.target===ov)ov.remove()});ov.addEventListener("mousedown",e=>e.preventDefault());
+      ov.addEventListener("pointerdown",e=>{if(e.target===ti)return;e.preventDefault();if(e.target===ov)ov.remove()});ov.addEventListener("mousedown",e=>{if(e.target!==ti)e.preventDefault()});
       document.body.append(ov);const w=box2.offsetWidth,h=box2.offsetHeight;
       box2.style.left=Math.max(10,Math.min(r.left+r.width/2-w/2,innerWidth-w-10))+"px";
       box2.style.top=(r.top-h-6>=10?r.top-h-6:Math.min(r.bottom+6,innerHeight-h-10))+"px"};return b})():null;
