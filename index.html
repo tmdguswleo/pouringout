@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-03T23:43:24Z";window.__APP_NOTE="월간 청소 오른쪽에 '‹ 지난달'을 넣었어요. 누르면 지난달 청소 기록을 볼 수 있어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-03T23:54:18Z";window.__APP_NOTE="체크리스트의 '메라키 ›'·'푸어링 ›'·'in' 버튼을 기록·매뉴얼 버튼처럼 둥근 네모로 바꿨어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -351,7 +351,7 @@ span.pwbox{position:relative;display:block;flex:1;min-width:0}span.pwbox input{w
 .mv-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:calc(50px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px))}
 .mv-ov img,.mv-ov video{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:transparent} /* 크게 보기: 화면 가득 (비율 유지) */
 .mv-x{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font:inherit;font-size:24px;line-height:1;cursor:pointer}
-.mm-ov{z-index:310;background:rgba(0,0,0,.2)}.mm-box{position:fixed;width:220px;padding:6px 0}.mm-box .np-mi{font-size:16px;padding:10px 16px}.in-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px;padding:2px 0 4px}.in-row[hidden],.add.nadd:not(.open) .in-row{display:none}.in-time{box-sizing:border-box;min-width:8.5em;margin-right:6px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:400}.xs-btn[aria-pressed="true"]{color:var(--accent)}.add.nadd .in-row input.in-time{width:8.5em;flex:none} /* 항목 수와 상관없이 두 매장 같은 크기 */
+.mm-ov{z-index:310;background:rgba(0,0,0,.2)}.mm-box{position:fixed;width:220px;padding:6px 0}.mm-box .np-mi{font-size:16px;padding:10px 16px}.in-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px;padding:2px 0 4px}.in-row[hidden],.add.nadd:not(.open) .in-row{display:none}.in-time{box-sizing:border-box;min-width:8.5em;margin-right:6px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:400}.xs-btn[aria-pressed="true"]{color:var(--accent)}.xs-btn.xs-box{background:var(--soft);border-radius:8px;padding:3px 10px;font-size:12px;margin-left:4px} /* 월간 청소 기록·매뉴얼 버튼처럼 둥근 네모 */.add.nadd .in-row input.in-time{width:8.5em;flex:none} /* 항목 수와 상관없이 두 매장 같은 크기 */
 .edt{cursor:text;white-space:pre-wrap;outline:none}
 .list li{cursor:text}
 .blend{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-left:auto}.bl-box{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;padding:0 8px;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;color:var(--ink)}.bl-box.bl-empty{color:var(--muted)}button.bl-box{font:inherit;font-size:13px;font-weight:400;background:none;cursor:pointer}.bl-n{color:var(--ink)} /* 체크리스트 오른쪽 끝 블렌드 제조일 */
@@ -613,6 +613,7 @@ button{-webkit-tap-highlight-color:transparent}
   .add input,.add select{padding:9px 12px}
   .btn{font-size:15px;padding:9px 16px;border-radius:10px}
   .btn.sm{font-size:14px;padding:6px 12px}
+  .xs-btn.xs-box{font-size:14px;padding:6px 12px;border-radius:10px}
   .chktog{font-size:13px}
   .pill{font-size:12px;padding:1px 7px}
   .datebar{flex-wrap:wrap;row-gap:6px}
@@ -2580,7 +2581,7 @@ function noticeCard(store,emptyText,placeholder,opt={}){
   }
   // 매장 체크리스트: 📎 옆 "메라키 ›"(푸어링 칸) / "푸어링 ›"(메라키 칸) — 누르면 쓰는 칸 맨 앞에 그 글이 들어가고 체크 항목으로 바뀜
   const xsBtn=store==="pouring"||store==="meraki"?(()=>{const lab=(store==="pouring"?"메라키":"푸어링")+" ›";
-    const b=el("button",{class:"xs-btn",type:"button","aria-label":lab+" 쓰기"},lab);b.addEventListener("pointerdown",e=>e.preventDefault());b.addEventListener("mousedown",e=>e.preventDefault());
+    const b=el("button",{class:"xs-btn xs-box",type:"button","aria-label":lab+" 쓰기"},lab);b.addEventListener("pointerdown",e=>e.preventDefault());b.addEventListener("mousedown",e=>e.preventDefault());
     // "메라키 › " 처럼 › 앞뒤를 같은 한 칸으로 띄우고, 커서는 그 띄운 칸 뒤 (뒤 칸은 안 붙는 공백으로 넣어 지워지지 않게)
     b.onclick=()=>{const rest=inp.value.replace(/^\s*(메라키|푸어링)\s*›[\s\u00a0]*/,"").replace(/^[\s\u00a0]+/,"");inp.value=lab+"\u00a0"+rest;noticeDrafts.set(draftKey,inp.value);
       if(!noticeCheckMode[key]){noticeCheckMode[key]=true;if(tog)tog.setAttribute("aria-pressed","true");box.classList.add("chkmode")}
@@ -2589,7 +2590,7 @@ function noticeCard(store,emptyText,placeholder,opt={}){
   // (떠 있는 창은 아이폰에서 키보드가 올라와 있을 때 누른 위치가 어긋나 가끔 안 눌렸음 → 칸 안의 줄로 바꿈. 앞의 "메라키 › "는 그대로, 다음 날 out은 기존대로 자동)
   const inItems=IN_ITEMS[store]||null;
   const inTime=inItems?el("input",{type:"time",class:"in-time","aria-label":"in 시간"}):null;
-  const inBtn=inItems?el("button",{class:"xs-btn",type:"button","aria-label":"in 항목 쓰기","aria-pressed":"false"},"in"):null;
+  const inBtn=inItems?el("button",{class:"xs-btn xs-box",type:"button","aria-label":"in 항목 쓰기","aria-pressed":"false"},"in"):null;
   const inPick=name=>{const tm=inTime.value,v0=inp.value,m=v0.match(/^\s*(메라키|푸어링)\s*›[\s ]*/),pre=m?m[0]:"";
     const rest=v0.slice(pre.length).replace(/^[\s ]*(?:밀크티|우롱티|우롱차|오시|콜드브루|디카페인)\s*in(?![a-z])[\s ]*(?:\d{1,2}\s*:\s*\d{2}(?!\d)[\s ]*)?/i,"").replace(/^[\s ]+/,"");
     inp.value=pre+name+" in"+(tm?" "+tm:"")+" "+rest;noticeDrafts.set(draftKey,inp.value);
