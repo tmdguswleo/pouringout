@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-11-30T05:18:55Z";window.__APP_NOTE="체크리스트: 메라키 'in' 시간 칸을 푸어링과 같은 크기로 맞췄어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-03T23:43:24Z";window.__APP_NOTE="월간 청소 오른쪽에 '‹ 지난달'을 넣었어요. 누르면 지난달 청소 기록을 볼 수 있어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -2410,7 +2410,7 @@ function vToday(root){setTimeout(sweepToday,800);
   v.append(el("section",{},el("h2",{},"재고",el("button",{class:"ystk-btn",type:"button","aria-label":"어제 재고 보기",onclick:()=>yStockSheet(addDays(dayDate,-1))},"‹ 어제")),sc));}
 
   const cw=el("div",{});vClean(cw);
-  if(can("today:clean"))v.append(el("section",{class:"clean-in-today"},el("h2",{},"월간 청소"),cw));
+  if(can("today:clean"))v.append(el("section",{class:"clean-in-today"},el("h2",{},"월간 청소",el("button",{class:"ystk-btn",type:"button","aria-label":"지난달 청소 기록 보기",onclick:()=>prevCleanSheet()},"‹ 지난달")),cw));
 }
 let noticeCheckMode={},noticeDrafts=new Map();
 /* 사진 줄이기: 긴 쪽 1280px, JPEG 품질 0.72 → 보통 150~350KB. 글씨(레시피·메모 사진)도 읽힐 정도. 이미 작은 사진은 그대로 */
@@ -3553,6 +3553,29 @@ function vClean(v){
     cnt.textContent=`${doneN}/${items.length} 완료`;two.append(card);
   });
   v.append(two);
+}
+/* 지난달 청소: 재고 '‹ 어제'처럼 창 하나에 읽기만 (항목별 그달 기록 날짜·사람) */
+function prevCleanSheet(){
+  const y=+TODAY.slice(0,4),m=+TODAY.slice(5,7);const pym=m===1?`${y-1}-12`:`${y}-${String(m-1).padStart(2,"0")}`;
+  const two=el("div",{class:"card cl-one"});
+  ["pouring","meraki"].forEach(st=>{
+    const card=el("div",{class:"cl-col"});let doneN=0;const cnt=el("span",{class:"meta"});
+    card.append(el("div",{class:"cl-head"},el("span",{class:"pill "+st},STORES[st]),cnt));
+    const custom=S.cleaning.filter(x=>x.custom&&x.store===st).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+    const items=[...EQUIP[st].map(eq=>({eq,id:`${st}-${EQKEY[eq]}`})),...custom.map(c=>({eq:c.equip,id:c.id}))];
+    items.forEach(({eq,id})=>{
+      const r=S.cleaning.find(x=>x.id===id)||{};
+      let H=(r.history||[]).filter(h=>h&&h.date&&h.date.slice(0,7)===pym);
+      if(!(r.history||[]).length&&r.lastDate&&r.lastDate.slice(0,7)===pym)H=[{date:r.lastDate,by:r.by||[]}]; // 기록 목록이 없는 예전 항목
+      H=[...H].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);if(H.length)doneN++;
+      const info=el("div",{class:"info"},H.length?el("span",{class:"st-ok"},"완료"):el("span",{class:"st-due"},"기록 없음"));
+      H.forEach(h=>info.append(el("br"),md(h.date)+" · ",names(h.by)));
+      card.append(el("div",{class:"eq"},el("div",{class:"eq-nm"},el("span",{class:"nmq"},eq)),info));
+    });
+    cnt.textContent=`${doneN}/${items.length} 완료`;two.append(card);
+  });
+  openSheet(`${+pym.slice(5)}월 청소`,[two],async()=>true,"닫기",null,{autosave:true,tapClose:true});
+  const h3=document.querySelector("#sheetRoot .panel h3");if(h3)h3.append(" ",el("span",{style:"color:var(--accent)"},"(지난달)"));
 }
 function linkKind(u){u=String(u||"").toLowerCase();
   if(/youtu\.?be|vimeo|tiktok|instagram\.com\/(reel|tv)|\.(mp4|mov|m4v)(\?|$)/.test(u))return "영상";
