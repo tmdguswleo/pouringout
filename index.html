@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-03T23:54:18Z";window.__APP_NOTE="체크리스트의 '메라키 ›'·'푸어링 ›'·'in' 버튼을 기록·매뉴얼 버튼처럼 둥근 네모로 바꿨어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-06T23:39:21Z";window.__APP_NOTE="재고: 로만밀을 기본 항목으로 바꾸고(× 없음) 휘낭시에 아래로 옮겼어요. 메라키 재고에 바나나 브레드를 추가했어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -1330,12 +1330,12 @@ const STAFF_FROM="2026-11-01"; const FULL_FROM="2026-11-07"; // 오늘 화면 �
 const SLOTS=[
   {k:"m1",store:"meraki",t:"8:00-10:30",n:1},{k:"m2",store:"meraki",t:"10:30-19:30",n:2},
   {k:"b1",store:"pouring",t:"10:30-13:30",n:1},{k:"b2",store:"pouring",t:"13:30-22:30",n:2}];
-// 휘낭시에: 예전에 '재고 항목 추가'로 넣은 항목 → 기본 항목(× 없음). 기록이 이어지게 그 추가 항목의 키를 그대로 씀(아래 stockBase)
-const CLOSE_ITEMS=[["banana","바나나 브레드",false],["fin","휘낭시에",false],["vin","뱅쇼","보틀"],["c_mw6emxg48xges","매실",false],["greentea","녹차 아이스크림",true],["vanilla","바닐라 아이스크림",true]];
+// 휘낭시에·로만밀(2026-12-07): 예전에 '재고 항목 추가'로 넣은 항목 → 기본 항목(× 없음). 기록이 이어지게 그 추가 항목의 키를 그대로 씀(아래 stockBase)
+const CLOSE_ITEMS=[["banana","바나나 브레드",false],["fin","휘낭시에",false],["romanmil","로만밀",false],["vin","뱅쇼","보틀"],["c_mw6emxg48xges","매실",false],["greentea","녹차 아이스크림",true],["vanilla","바닐라 아이스크림",true]];
 // 시즌 메뉴(2026-11-21 재고 창에서 뺌). 내년에 다시 만들 때 이 양식 그대로 CLOSE_ITEMS의 매실 뒤에 넣으면 예전 기록(키 lemon·mango)도 이어짐
 const SEASON_SORBET=[["lemon","레몬 소르베",true],["mango","망고 소르베",true]];
 const STOCK_HINT={fin:"여유가 많으면 적지 않아도 괜찮아요",vin:"여유가 많으면 적지 않아도 괜찮아요",c_mw6emxg48xges:"여유가 많으면 적지 않아도 괜찮아요",coldbrew:"여유가 많으면 적지 않아도 괜찮아요",decaf:"여유가 많으면 적지 않아도 괜찮아요"}; // 기본 항목 옆 안내 (티라미수 안내와 같은 자리)
-const CLOSE_ITEMS_MERAKI=[["tiramisu","티라미수",["통","조각","조각은 총 1통 미만일\n경우에만 적어주세요"]],["vin","뱅쇼","보틀"],["coldbrew","콜드브루","보틀"],["decaf","디카페인","보틀"]];
+const CLOSE_ITEMS_MERAKI=[["banana","바나나 브레드",false],["tiramisu","티라미수",["통","조각","조각은 총 1통 미만일\n경우에만 적어주세요"]],["vin","뱅쇼","보틀"],["coldbrew","콜드브루","보틀"],["decaf","디카페인","보틀"]];
 const EQUIP={pouring:["미토스원","EK43","제빙기","냉장고","하수구"],meraki:["미토스원","EK43","제빙기","냉장고","하수구","뒷수구"]};
 const EQKEY={"제빙기":"ice","하수구":"drain","EK43":"ek43","냉장고":"fridge","미토스원":"mythos","뒷수구":"backdrain"};
 const DOC_CATS_DEFAULT=["메라키 매뉴얼","회의록 & 전달사항","레시피","콜드브루","디저트","식품 제조 방법","행사","캔시머 준비","기타"];
@@ -2644,7 +2644,7 @@ function closingCard(date,store="pouring",ro=false,recs={}){
   const vals={...(rec.values||{})};
   const save=()=>W(()=>col("closing").doc(did).set({date,store,values:vals,by:me,updatedAt:now()}),"재고 기록 저장됨");
   const tb=el("tbody");
-  const cdoc=S.monthnotes.find(x=>x.id==="stockitems_"+store)||{};const base=store==="pouring"?CLOSE_ITEMS:CLOSE_ITEMS_MERAKI;const citems=cdoc.items||[];const promo=b=>citems.find(c=>c.label===b[1]&&!base.some(x=>x[0]===c.k));
+  const cdoc=S.monthnotes.find(x=>x.id==="stockitems_"+store)||{};const base=store==="pouring"?CLOSE_ITEMS:CLOSE_ITEMS_MERAKI;const citems=cdoc.items||[];const nm=s=>String(s||"").replace(/\s+/g,"");const promo=b=>citems.find(c=>nm(c.label)===nm(b[1])&&!base.some(x=>x[0]===c.k)); // 이름은 띄어쓰기 무시하고 비교
   const stockBase=base.map(b=>{const c=promo(b);return c?[c.k,...b.slice(1)]:b}); // 기본 항목이 된 추가 항목(이름 같음)은 그 키로 기록 이어 씀
   const custom=citems.filter(c=>!stockBase.some(b=>b[0]===c.k)); // 기본 항목이 된 추가 항목은 한 번만
   [...stockBase,...custom.map(c=>[c.k,c.label,false,c])].forEach(([k,label,cup,cx])=>{
@@ -2658,7 +2658,7 @@ function closingCard(date,store="pouring",ro=false,recs={}){
   const ai=el("input",{type:"text",placeholder:"재고 항목 추가","aria-label":`${STORES[store]} 재고 항목 추가`});
   const addIt=()=>{const t=ai.value.trim();if(!t)return;
     const all=[...(store==="pouring"?CLOSE_ITEMS:CLOSE_ITEMS_MERAKI).map(x=>x[1]),...custom.map(c=>c.label)];
-    if(all.includes(t)){flash("이미 있는 항목이에요",true);return}
+    if(all.some(x=>nm(x)===nm(t))){flash("이미 있는 항목이에요",true);return} // 띄어쓰기만 다른 이름도 같은 항목
     W(()=>col("monthnotes").doc("stockitems_"+store).set({items:[...citems,{k:"c_"+newId(),label:t,addedBy:me,createdAt:now()}],updatedAt:now()}),`${t} 추가됨`).then(ok=>{if(ok)ai.value=""})};
   ai.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)addIt()};
   if(!ro)card.append(el("div",{class:"add"},ai,el("button",{class:"btn ghost",onclick:addIt},"추가")));
