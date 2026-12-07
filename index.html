@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-06T23:44:31Z";window.__APP_NOTE="재고 순서: 푸어링은 매실을 뱅쇼 위로, 메라키는 뱅쇼를 콜드브루·디카페인 아래로 옮겼어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-07T00:01:26Z";window.__APP_NOTE="근무표: 희망휴무 ★ 표시가 공개된 뒤에도, 지난 날에도 남아요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -2924,14 +2924,15 @@ function schedBoard(start,edit){const B=edit&&isBoss();
   for(let i=0;i<28;i++){
     const k=addDays(start,i);const d=parse(k);
     const s=S.schedule.find(x=>x.id===k)||{};
-    const hope=!B&&k<STAFF_FROM?[]:S.dayoffs.filter(x=>x.date===k&&(B||!halfShown(x.date))).map(x=>x.staff); // 직원 화면: 11월 전 희망휴무는 안 보임
+    const hope=!B&&k<STAFF_FROM?[]:S.dayoffs.filter(x=>x.date===k).map(x=>x.staff); // 직원 화면: 11월 전 희망휴무는 안 보임. ★는 근무표가 공개된 뒤·지난 날에도 남김(2026-12-07)
+    const working=new Set(SLOTS.flatMap(sl=>s[sl.k]||[])); // 희망휴무를 냈어도 그날 근무로 배정된 사람은 휴무 줄에 넣지 않음
     const wed=d.getDay()===3;
     const half=st=>{const h=el("div",{class:"fw-half"});
       if(st==="pouring"&&wed){h.append(el("div",{class:"fw-closed"},"휴무"));return h}
       if(s["note_"+st]){h.append(el("div",{class:"fw-closed",style:"color:var(--ink)"},s["note_"+st]));return h}
       SLOTS.filter(x=>x.store===st).forEach(sl=>h.append(el("div",{class:"fw-slot"},el("div",{class:"fw-t"},sl.t),el("div",{class:"fw-n"},(s[sl.k]||[]).length?names(s[sl.k],s.starWork):" "))));
       if(s["note_"+st])h.append(el("div",{class:"fw-snote"},s["note_"+st]));return h};
-    const off=[...new Set([...(s.off||[]),...hope])].sort((a,b)=>STAFF.findIndex(x=>x.key===a)-STAFF.findIndex(x=>x.key===b));
+    const off=[...new Set([...(s.off||[]),...hope.filter(x=>!working.has(x))])].sort((a,b)=>STAFF.findIndex(x=>x.key===a)-STAFF.findIndex(x=>x.key===b));
     if(!B&&!halfShown(k)){ /* 공개하지 않은 2주는 사장만 봄 */
       grid.append(el("div",{class:"fw-day ro"+(k===TODAY?" today":"")+(k<TODAY?" past":"")},
         el("div",{class:"fw-date"+(HOLIDAYS[k]?" sun holbg":"")},HOLIDAYS[k]?el("span",{class:"fw-hol"},HOLIDAYS[k]):null,d.getDate()===1||i===0?md(k):String(d.getDate())),
