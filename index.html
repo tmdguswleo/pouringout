@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-11T03:26:35Z";window.__APP_NOTE="글을 누르면 나오는 '메모 연결' 버튼을 오른쪽 끝 × 선에 맞췄어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-11T03:36:23Z";window.__APP_NOTE="'첨부 빼기' 글자 대신, 첨부 사진·영상 오른쪽 위 ×를 누르면 뺄지 물어봐요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -344,6 +344,9 @@ span.pwbox{position:relative;display:block;flex:1;min-width:0}span.pwbox input{w
 .nimg.big,.note-body img[data-size="l"]{max-width:100%!important;max-height:none!important;width:auto}
 .nvid.big,.note-body video[data-size="l"]{max-width:100%!important;max-height:60vh!important}
 .nimg,.nvid,.note-body img,.note-body video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.mwrap{position:relative;display:block;width:fit-content;max-width:100%;line-height:0;margin-top:6px}.mwrap>.nimg{margin-top:0!important}
+.m-x{position:absolute;top:5px;right:5px;z-index:2;width:24px;height:24px;display:grid;place-items:center;padding:0 0 1px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font:inherit;font-size:15px;line-height:1;font-weight:400;cursor:pointer}
+.frow{display:flex;align-items:center;gap:4px}.f-x{font-size:15px}
 .vthumb{position:relative;display:inline-block;vertical-align:top;line-height:0;margin:6px 6px 6px 0}.vthumb>video{margin:0!important}
 .nvt{display:inline-block;margin-top:6px}.nvt>video{margin-top:0}
 .vthumb:not(.big)::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.9) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M9 7l8 5-8 5z%27 fill=%27%23222%27/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 1px 6px rgba(0,0,0,.35)}
@@ -1302,7 +1305,7 @@ function inlineEdit(li,span,it,colName,opt={}){
   if(opt.media&&assets){const cb=iconBtn(ICON_CLIP,hasM?"첨부 바꾸기":"사진·영상·파일 첨부");
     cb.onclick=async()=>{const m=await upMedia(true);if(!m)return;const tx=span.innerText.replace(/\u00a0/g," ").replace(/\n{3,}/g,"\n\n").trim();commit(true); // 고치던 글도 첨부와 같이 한 번 더 저장 (글 저장만 실패해도 남게)
       W(()=>col(colName).doc(it.id).update({...mediaUp(m),...(tx&&tx!==orig.trim()?{text:tx}:{}),editedBy:me,editedAt:now()}),"첨부됨");afterPoster(m,pid=>{const cur=(S[colName]||[]).find(x=>x.id===it.id);if(cur&&cur.video===m.id)W(()=>col(colName).doc(it.id).update({posterId:pid}))})};bar.append(cb);
-    if(hasM)bar.append(el("button",{class:"chktog",type:"button",onclick:()=>{commit(true);W(()=>col(colName).doc(it.id).update({image:"",video:"",fileId:"",fileName:"",editedBy:me,editedAt:now()}),"첨부 뺐어요")}},"첨부 빼기"))}
+    } // 첨부 빼기: 사진·영상·파일 오른쪽 위 × (itemMedia·fileRow)
   // 할 일 참여: 누르면 첨부 옆에 참여 인원 + '+ 참여' (더 넣거나 빼기)
   if(opt.join&&canWrite){const Wn=(Array.isArray(it.with)?it.with:[]).filter(k=>byKey[k]);
     bar.append(el("span",{class:"todo-team nadd-join"},...Wn.map(k=>el("span",{class:"chip on nr-chip",style:`--c:var(--c-${k})`},byKey[k].name)),
@@ -2303,7 +2306,7 @@ function checkList(items,{colName,emptyText,placeholder,base,showBy=true,showReq
     const txt=el("div",{class:"txt"},tag,sp,isNew(it)?newB(it):null);
     if(it.image||it.video)txt.append(itemMedia(it,colName));
     
-    if(it.fileId)txt.append(el("div",{},fileChip(it)));
+    if(it.fileId)txt.append(fileRow(it,colName));
     const at=attrib(it,{createdWord:showReq?"요청":"작성"});
     if(showBy&&it.done&&fwho(it.doneBy)){const d=el("span",{},` · ${fwho(it.doneBy)} ${doneWord}${it.doneAt?" "+hm(it.doneAt):""}`);if(at)at.append(d);else txt.append(el("div",{class:"by attr"},d))}
     if(at) txt.append(at);
@@ -2586,7 +2589,7 @@ function noticeCard(store,emptyText,placeholder,opt={}){
     const txt=el("div",{class:"txt"},sp,dayDate===TODAY&&isNew(n)?newB(n):null,pend?el("span",{class:"by pendtag"},`${md(n.date)} ${SHOW_LABEL} 공개`):null,n.date&&n.date<dayDate?el("span",{class:"by since",style:"margin-left:6px"},`${md(n.date)}부터`):null);
     if(img) txt.append(img);
     if(vid) txt.append(vid);
-    if(n.fileId) txt.append(el("div",{},fileChip(n)));
+    if(n.fileId) txt.append(fileRow(n,C));
     const at=attrib(n);
     if(n.check&&n.done&&fwho(n.doneBy)){const d=el("span",{},` · ${fwho(n.doneBy)} 완료 ${hm(n.doneAt)}`);if(at)at.append(d);else txt.append(el("div",{class:"by attr"},d))}
     if(at) txt.append(at);
@@ -4121,8 +4124,17 @@ function itemMedia(it,colName){
   const m=isV?el("video",{class:"nvid"+(big?" big":""),src:BLOB+id+"#t=0.1",playsinline:"",muted:"",preload:"metadata",...(it.posterId?{poster:BLOB+it.posterId}:{}),...(big?{controls:""}:{})})
     :el("img",{class:"nimg"+(big?" big":""),src:BLOB+id,alt:"첨부 사진",loading:"lazy"});
   mediaPress(m,{big:()=>big,src:()=>BLOB+id,isV,onSize:canWrite?(b=>W(()=>col(colName).doc(it.id).update({mediaSize:b?"l":""}))):null});
-  if(isV){const w=el("span",{class:"vthumb nvt"+(big?" big":"")},m);return w}
-  return m}
+  const xb=mediaX(it,colName,isV?"영상":"사진",{image:"",video:"",posterId:"",mediaSize:""});
+  if(isV){const w=el("span",{class:"vthumb nvt"+(big?" big":"")},m,xb);return w}
+  return xb?el("span",{class:"mwrap"+(big?" big":"")},m,xb):m}
+// 첨부 오른쪽 위 ×: 누르면 뺄지 물어봄 (쓸 수 있는 계정만)
+function mediaX(it,colName,what,up){if(!canWrite||!db)return null;
+  const b=el("button",{class:"m-x",type:"button","aria-label":what+" 빼기"},"×");
+  ["pointerdown","mousedown"].forEach(ev=>b.addEventListener(ev,e=>e.stopPropagation()));
+  b.onclick=e=>{e.preventDefault();e.stopPropagation();confirmBox(`${what}을 뺄까요?`,"빼기",()=>W(()=>col(colName).doc(it.id).update({...up,editedBy:me,editedAt:now()}),what+" 뺐어요"))};
+  return b}
+// 파일 첨부 줄: 📎 파일 이름 + ×
+function fileRow(it,colName){const xb=mediaX(it,colName,"파일",{fileId:"",fileName:""});if(xb)xb.className="x f-x";return el("div",{class:"frow"},fileChip(it),xb)}
 /* 목록 줄을 오른쪽→왼쪽으로 밀면 공유·이동·삭제 버튼 (아이폰 메모처럼) */
 let swipeOpen=null;
 function swipeActions(row,acts){
