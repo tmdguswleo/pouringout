@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-11T03:36:23Z";window.__APP_NOTE="'첨부 빼기' 글자 대신, 첨부 사진·영상 오른쪽 위 ×를 누르면 뺄지 물어봐요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-11T04:01:17Z";window.__APP_NOTE="첨부 × 확인 창을 '사진을 삭제할까요?'로 바꿨어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -4129,9 +4129,9 @@ function itemMedia(it,colName){
   return xb?el("span",{class:"mwrap"+(big?" big":"")},m,xb):m}
 // 첨부 오른쪽 위 ×: 누르면 뺄지 물어봄 (쓸 수 있는 계정만)
 function mediaX(it,colName,what,up){if(!canWrite||!db)return null;
-  const b=el("button",{class:"m-x",type:"button","aria-label":what+" 빼기"},"×");
+  const b=el("button",{class:"m-x",type:"button","aria-label":what+" 삭제"},"×");
   ["pointerdown","mousedown"].forEach(ev=>b.addEventListener(ev,e=>e.stopPropagation()));
-  b.onclick=e=>{e.preventDefault();e.stopPropagation();confirmBox(`${what}을 뺄까요?`,"빼기",()=>W(()=>col(colName).doc(it.id).update({...up,editedBy:me,editedAt:now()}),what+" 뺐어요"))};
+  b.onclick=e=>{e.preventDefault();e.stopPropagation();confirmBox(`${what}을 삭제할까요?`,"삭제",()=>W(()=>col(colName).doc(it.id).update({...up,editedBy:me,editedAt:now()}),what+" 삭제했어요"))};
   return b}
 // 파일 첨부 줄: 📎 파일 이름 + ×
 function fileRow(it,colName){const xb=mediaX(it,colName,"파일",{fileId:"",fileName:""});if(xb)xb.className="x f-x";return el("div",{class:"frow"},fileChip(it),xb)}
