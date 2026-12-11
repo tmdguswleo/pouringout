@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-11T03:22:24Z";window.__APP_NOTE="댓글 버튼을 말풍선 아이콘으로 바꿨어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-11T03:26:35Z";window.__APP_NOTE="글을 누르면 나오는 '메모 연결' 버튼을 오른쪽 끝 × 선에 맞췄어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -365,7 +365,7 @@ section.notice-s>.card>.list .txt,.stores .card>.list .txt{font-size:15px} /* �
 html[data-theme="dark"] .edt:empty::before{color:#474747}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .edt:empty::before{color:#474747}}
 .edt:not([contenteditable]):empty::before{content:""}
-.iedit-bar{display:none;gap:4px;align-items:center;margin-top:4px}
+.iedit-bar{display:none;gap:4px;align-items:center;margin-top:4px}.iedit-bar .doc-ln{margin-left:auto}
 /* 댓글: 글 바로 아래 왼쪽 선 + 작은 글씨. 이름은 직원 색 */
 .cmts{font-size:13.5px;line-height:1.45;font-weight:400}
 .cmts.has,.cmts:has(.cmt-inp){margin-top:6px;padding-left:9px;border-left:2px solid var(--line)}
@@ -1308,10 +1308,13 @@ function inlineEdit(li,span,it,colName,opt={}){
     bar.append(el("span",{class:"todo-team nadd-join"},...Wn.map(k=>el("span",{class:"chip on nr-chip",style:`--c:var(--c-${k})`},byKey[k].name)),
       el("button",{class:"np-teambtn",type:"button",onclick:()=>{commit(true);teamPicker(Wn,nx=>W(()=>col(colName).doc(it.id).update({with:nx,editedBy:me,editedAt:now()}),"참여 인원 저장됨"))}},"+ 참여")))}
   if(opt.cmt&&canWrite)bar.append(iconBtn(ICON_CMT,"댓글 쓰기",{class:"ibtn cmt-ib",onclick:()=>{commit(true);opt.cmt.open()}}));
-  if(opt.doc&&S.docs.length){const dl=el("button",{class:"chktog",type:"button",onclick:()=>{const q=span.innerText||orig;commit(true);pickDoc(q,d=>W(()=>col(colName).doc(it.id).update({docId:d.id,editedBy:me,editedAt:now()}),"메모 연결됨"))}},it.docId?"메모 바꾸기":"메모 연결");bar.append(dl);
+  if(opt.doc&&S.docs.length){const dl=el("button",{class:"chktog doc-ln",type:"button",onclick:()=>{const q=span.innerText||orig;commit(true);pickDoc(q,d=>W(()=>col(colName).doc(it.id).update({docId:d.id,editedBy:me,editedAt:now()}),"메모 연결됨"))}},it.docId?"메모 바꾸기":"메모 연결");bar.append(dl);
     if(it.docId)bar.append(el("button",{class:"chktog",type:"button",onclick:()=>{commit(true);W(()=>col(colName).doc(it.id).update({docId:"",editedBy:me,editedAt:now()}),"연결 뺐어요")}},"연결 빼기"))}
   bar.querySelectorAll("button").forEach(b=>{b.addEventListener("mousedown",e=>e.preventDefault());b.addEventListener("pointerdown",e=>e.preventDefault())});
   if(bar.childNodes.length)span.after(bar);
+  // 메모 연결 버튼은 오른쪽 끝을 × 오른쪽 끝 선에 맞춤 (편집 줄을 × 끝까지 넓힘)
+  const alignDocLn=()=>{if(!bar.querySelector(".doc-ln"))return;const xb=[...li.children].find(c=>c.classList&&c.classList.contains("x"));bar.style.marginRight="";if(!xb||!bar.isConnected)return;
+    const d=xb.getBoundingClientRect().right-(parseFloat(getComputedStyle(xb).paddingRight)||0)-bar.getBoundingClientRect().right; /* × 글자 끝(안쪽 여백 뺌) */if(d>0)bar.style.marginRight=-d+"px"};
   let done=false;
   const commit=(skipBlur)=>{if(done)return;done=true;
     span.removeAttribute("contenteditable");li.classList.remove("editing","ie-chk","ie-nochk");
@@ -1327,7 +1330,7 @@ function inlineEdit(li,span,it,colName,opt={}){
     done=false;chk=!!it.check;if(tog)tog.setAttribute("aria-pressed",String(chk));span.textContent=orig;
     try{span.contentEditable="plaintext-only"}catch(_){}
     if(span.contentEditable!=="plaintext-only")span.contentEditable="true";
-    li.classList.add("editing");span.focus();
+    li.classList.add("editing");alignDocLn();span.focus();
     const sel=getSelection();let r=null;
     if(span.contains(e.target)&&document.caretRangeFromPoint){r=document.caretRangeFromPoint(e.clientX,e.clientY);if(r&&!span.contains(r.startContainer))r=null}
     if(!r){r=document.createRange();r.selectNodeContents(span);r.collapse(false)}
