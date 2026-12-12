@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-12T02:06:59Z";window.__APP_NOTE="오픈일수: 공개한 2주는 숫자 표시"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-12T02:09:27Z";window.__APP_NOTE="오픈일수: 11/29~12/12 · 12/13~12/26 (화면 4주 근무표 기준)"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -3049,9 +3049,9 @@ function vSchedule(v){
   const openCnt=st=>{const sv=savedCnt(st);const c={};WSTAFF.forEach(x=>c[x.key]=0);for(let i=0;i<14;i++){const r=S.schedule.find(x=>x.id===addDays(st,i));(r&&r.m2||[]).forEach(p=>{if(c[p]!=null)c[p]++})}
     return sv?{...c,...sv}:c}; // 따로 정해 둔 사람만 그 숫자로 바꾸고, 나머지는 근무표에서 센 값
   const OS=WSTAFF.filter(x=>x.key!=="seunghyun");
-  const curP=periodStart,prevStart=addDays(curP,-14); // 오픈 일수: 바로 앞 2주 · 화면 위 2주 (화면과 같이 2주씩 밀림)
+  const curP=periodStart,nextStart=addDays(curP,14); // 오픈 일수: 화면 4주 근무표의 앞 2주 · 뒤 2주 (화면과 같이 2주씩 밀림)
   const tb=el("tbody");
-  [[prevStart,"이전"],[curP,"이번"]].forEach(([st,lab])=>{ // 오픈일수는 직원에게도 이전·이번 둘 다 보임
+  [[curP,"이전"],[nextStart,"이번"]].forEach(([st,lab])=>{ // 오픈일수는 직원에게도 이전·이번 둘 다 보임
     // 직원 화면: 11월 전 4주(9/6~10/3, 10/4~10/31) 근무표를 볼 때는 오픈일수를 모두 0으로
     const c=!isBoss()&&curP<STAFF_FROM?{}:openCnt(st);
     // 아직 안 지난 2주는 다 짜기 전에 숫자 대신 '–'. 지난 2주는 칸이 덜 찼어도 그대로 셈
