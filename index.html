@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-12T02:09:27Z";window.__APP_NOTE="오픈일수: 11/29~12/12 · 12/13~12/26 (화면 4주 근무표 기준)"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-15T02:06:55Z";window.__APP_NOTE="댓글: 시간 빼고, 말풍선을 마지막 댓글 × 앞에, ×는 글의 ×와 끝선 맞춤"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -376,12 +376,11 @@ html[data-theme="dark"] .edt:empty::before{color:#474747}
 .cmt-who{flex:0 0 auto;white-space:nowrap}
 .cmt-t{flex:1 1 auto;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
 .list li.done .cmt-t{color:var(--muted)}
-.cmt-at{flex:0 0 auto;font-size:11px!important;white-space:nowrap}
 .cmt-x{font-size:14px;padding:0 3px;align-self:center}
 .cmt-add{display:flex;align-items:center;gap:6px}.cmt-add:empty{display:none}
 .cmt-inp:focus{outline:none;box-shadow:none;border-color:var(--muted)}
 .cmt-inp{flex:1;min-width:0;font:inherit;font-size:16px;padding:3px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);outline:none;border-radius:0}
-.cmt-plus{display:block;border:0;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;padding:2px 6px 2px 0;cursor:pointer;font-weight:400}
+.cmt-plus{flex:0 0 auto;display:block;border:0;background:none;color:var(--muted);line-height:0;padding:2px 2px;cursor:pointer;align-self:center}.cmt-plus svg{width:16px;height:16px}.cmt-plus[hidden]{display:none}.cmts>.cmt-plus{padding-left:0}
 .cmts-note{margin-top:28px!important;padding:12px 0 0!important;border-left:0!important;border-top:1px solid var(--line)}
 .cmt-h{color:var(--muted);margin-bottom:4px;line-height:0}.cmt-h svg{width:18px;height:18px}
 .ibtn.cmt-ib svg{width:22px;height:22px}
@@ -1109,7 +1108,6 @@ function setLinked(span,text){span.textContent="";String(text||"").split(/(https
 /* ---------- 댓글: 전달사항·체크리스트·메모 아래에 짧은 답글. comments {pc:원래 컬렉션, pid:원래 항목 id, text, by, createdAt} ---------- */
 const CMT_HOOKS=new Set(); // 화면이 다시 그려지지 않는 동안(쓰는 중·메모 열림)에도 댓글 목록은 바로 바뀌게
 const cmtsOf=(pc,pid)=>(S.comments||[]).filter(c=>c.pid===pid&&c.pc===pc).sort((a,b)=>tsOf(a.createdAt)-tsOf(b.createdAt));
-const cmtTime=t=>{const h=hm(t);return h&&iso(new Date(t))===TODAY?h.split(" ")[1]:h}; // 오늘 단 댓글은 시각만
 function cmtChanged(){CMT_HOOKS.forEach(f=>{try{f()}catch(e){}});render()}
 function addComment(pc,pid,t){if(!db||!canWrite||!me){flash("보기 전용 계정이에요",true);return Promise.resolve(false)}
   const id=newId(),data={pc,pid,text:t,by:me,createdAt:now()};
@@ -1119,15 +1117,21 @@ async function delCommentsOf(pc,pid){for(const c of cmtsOf(pc,pid))await col("co
 // 댓글 칸: 목록 + (열면) 쓰는 줄. opt.always: 댓글이 없어도 + 를 보여 줌(메모 화면)
 function cmtBox(pc,pid,opt={}){
   const box=el("div",{class:"cmts"+(opt.always?" cmts-note":"")}),list=el("div",{class:"cmt-list"}),wrap=el("div",{class:"cmt-add"});let inp=null;
-  const plus=el("button",{class:"cmt-plus",type:"button","aria-label":"댓글 쓰기"},"+");
-  if(opt.always)box.append(el("div",{class:"cmt-h","aria-label":"댓글"},svgI(ICON_CMT)));box.append(list,wrap,plus);
+  const plus=el("button",{class:"cmt-plus",type:"button","aria-label":"댓글 쓰기"});plus.innerHTML=ICON_CMT; // 댓글 더 쓰기: 마지막 댓글 줄 × 앞의 말풍선
+  const hd=opt.always?el("div",{class:"cmt-h","aria-label":"댓글"},svgI(ICON_CMT)):null;if(hd)box.append(hd);box.append(list,wrap,plus);
+  // 댓글 줄의 ×를 원래 글의 × 글자 끝선에 맞춤 (댓글 칸 오른쪽을 그만큼 넓힘)
+  const align=()=>{const li=box.closest("li"),xb=li&&[...li.children].find(c=>c.classList&&c.classList.contains("x"));box.style.marginRight="";if(!xb||!box.isConnected||!box.offsetParent)return;
+    const cx=list.querySelector(".cmt-x"),pr=e=>parseFloat(getComputedStyle(e).paddingRight)||0;
+    const d=xb.getBoundingClientRect().right-pr(xb)+(cx?pr(cx):0)-box.getBoundingClientRect().right;if(Math.abs(d)>.5)box.style.marginRight=-d+"px"};
   box.addEventListener("click",e=>e.stopPropagation()); // 댓글을 눌러도 원래 글 고치기로 넘어가지 않게
   const drawList=()=>{list.textContent="";const cs=cmtsOf(pc,pid);box.classList.toggle("has",cs.length>0);
     cs.forEach(c=>{const x=canWrite&&(c.by===me||isBoss())?el("button",{class:"x cmt-x",type:"button","aria-label":"댓글 삭제"},"×"):null;
       if(x)x.onclick=()=>{if(armX(x))W(()=>col("comments").doc(c.id).delete(),"댓글 지웠어요").then(ok=>{if(ok){S.comments=S.comments.filter(y=>y.id!==c.id);cmtChanged()}})};
       const t=el("span",{class:"cmt-t"});setLinked(t,c.text||"");
-      list.append(el("div",{class:"cmt"},el("span",{class:"cmt-who",style:`color:var(--c-${c.by})`},who(c.by)||"?"),t,el("span",{class:"by cmt-at"},cmtTime(c.createdAt)),x))});
-    plus.hidden=!canWrite||!!inp||!(opt.always||cs.length)};
+      list.append(el("div",{class:"cmt"},el("span",{class:"cmt-who",style:`color:var(--c-${c.by})`},who(c.by)||"?"),t,x))});
+    plus.hidden=!canWrite||!!inp||!(opt.always||cs.length);
+    const last=list.lastElementChild;if(last){const lx=last.querySelector(".cmt-x");last.insertBefore(plus,lx)}else box.append(plus); // 말풍선: 마지막 댓글의 × 앞 (댓글이 없으면 맨 아래)
+    if(hd)hd.hidden=!cs.length;requestAnimationFrame(align)};
   const open=()=>{if(!canWrite||!db){flash("보기 전용 계정이에요",true);return}if(inp){inp.focus();return}
     inp=el("input",{type:"text",class:"cmt-inp","aria-label":"댓글 쓰기",enterkeyhint:"send"});const me0=inp;
     const send=()=>{const t=me0.value.replace(/\u00a0/g," ").trim();if(!t)return;me0.value="";addComment(pc,pid,t).then(ok=>{if(ok)return;if(inp===me0&&!me0.value)me0.value=t;else{open();if(inp&&!inp.value)inp.value=t}})}; // 저장 실패: 쓴 글을 다시 입력칸에
