@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-15T04:20:22Z";window.__APP_NOTE="댓글: 기록 보기로 쓴 시간·수정 시간, 내 댓글 눌러서 고치기"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-15T04:58:37Z";window.__APP_NOTE="근무표: 회식 (참여·장소·사다리), 공개 전에는 사장만"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -978,6 +978,18 @@ html.np-lock,html.np-lock body{overflow:hidden;height:100%;overscroll-behavior:n
 section.koha,section.mini{margin-top:-10px}
 section.koha h2{font-size:13px;margin-bottom:4px;color:var(--muted)}
 section.mini h2{font-size:15px;margin-bottom:6px}
+.hs{padding:12px 14px}.hs-lab{font-size:12px;color:var(--muted);margin:14px 0 6px}.hs-lab:first-child{margin-top:0}
+.hs-t td,.hs-t th{text-align:center}.hs-t td:first-child{text-align:left}.hs-t .hs-sum td{color:var(--muted)}.hs-no{color:var(--muted)}
+.hs-vs{display:inline-flex;gap:4px}.hs-v{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:7px;padding:2px 7px;cursor:pointer;font-weight:400}
+.hs-v.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.hs-v.no.on{background:var(--muted);border-color:var(--muted)}
+.hs-date{width:64px;font:inherit;font-size:13px;text-align:center;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:2px 0;border-radius:0}
+.hs-row{display:flex;align-items:center;gap:10px;padding:3px 0}.hs-row .hs-nm{flex:0 0 36px}
+.hs-in{flex:1;min-width:0;font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:3px 0;border-radius:0;outline:none}.hs-pt{flex:1;min-width:0;overflow-wrap:anywhere}
+.hs-svg{width:100%;height:auto;display:block}.hs-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 12px;margin-top:6px;font-size:13.5px}
+.hs-bot{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.hs-bot .hs-in{font-size:14px;text-align:center}
+@media (max-width:600px){.hs-bot .hs-in{font-size:16px}}
+.hs-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hs-acts .chktog{padding:4px 10px}.hs-strong{color:var(--accent);border-color:var(--accent)}
+.hs-sec h2{display:flex;align-items:center;justify-content:space-between;gap:8px}.hs-sec h2 .chktog{padding:3px 10px}
 @media (max-width:600px){section.mini h2{font-size:16px}}
 section.koha .card,section.mini .card{border-radius:10px}
 section.mini .oc{font-size:12.5px}
@@ -1488,7 +1500,7 @@ let periodStart=(()=>{const diff=Math.floor((parse(TODAY)-parse(ANCHOR))/864e5);
 let hopeMonth=new Date(t0.getFullYear(),t0.getMonth()+(t0.getDate()>=15?1:0),1);
 let docCat="all";
 
-const S={comments:[],pins:[],cleanman:[],notices:[],checks:[],todos:[],schedule:[],dayoffs:[],closing:[],cleaning:[],docs:[],extra:[],monthnotes:[],opencounts:[],orders:[]};
+const S={hoesik:[],comments:[],pins:[],cleanman:[],notices:[],checks:[],todos:[],schedule:[],dayoffs:[],closing:[],cleaning:[],docs:[],extra:[],monthnotes:[],opencounts:[],orders:[]};
 let db=null, assets=null, canWrite=true, loaded=false, ownerFlag=false;
 const isBoss=()=>me==="seunghyun"; // 사장 기능은 '승현'으로 로그인했을 때만 (사장 계정 기기에서 직원 이름으로 들어와도 직원 화면)
 
@@ -3093,6 +3105,72 @@ function vSchedule(v){
     memo.append(view,ta);if(mby)memo.append(mby);
   }else{memo.append(el("div",{class:"empty prebody",style:"color:var(--ink)"},mn&&mn.text?mn.text:"메모가 없어요"));if(mby)memo.append(mby)}
   v.append(el("section",{class:"mini"},el("h2",{},el("span",{},"메모",mn&&mn.id==="current"&&isNew(mn)?newB(mn):null)),memo));
+  const hsS=hoesikSection();if(hsS)v.append(hsS); // 회식: 근무표 맨 아래 (공개 전에는 사장만)
+}
+/* ---------- 회식: hoesik/main {dates:[..], published, ladder:{rows,rungs:[[행,칸]],bottom:[5], revealed}} · hoesik/<직원키> {votes:{날짜번호:"yes"|"no"}, place}
+   사장만 보이다가 '공개'를 누르면 직원에게도 보임. 직원은 자기 줄만 고침(사장은 모두). 사다리 가운데는 '사다리 공개' 전까지 아무에게도 안 보임 */
+const HS_STAFF=["daseul","junhyung","jeonghan","wonseok","woojun"];
+const hsDoc=id=>(S.hoesik||[]).find(x=>x.id===id)||{};
+const hsSave=(id,d,msg)=>{const v={...d,editedBy:me,editedAt:now(),updatedAt:now()};delete v.id;localPut("hoesik",id,v);render();return W(()=>col("hoesik").doc(id).set(v),msg)};
+const hsMain=()=>{const m=hsDoc("main");return {dates:["12/30","12/6"],...m}};
+function hsLadderMake(n,rows=8){const r=[];for(let y=0;y<rows;y++){let prev=-2;for(let c=0;c<n-1;c++)if(c!==prev+1&&Math.random()<.45){r.push([y,c]);prev=c}}
+  for(let c=0;c<n-1;c++)if(!r.some(x=>x[1]===c)){const ys=[...Array(rows).keys()].filter(y=>!r.some(x=>x[0]===y&&Math.abs(x[1]-c)<=1));if(ys.length)r.push([ys[Math.floor(Math.random()*ys.length)],c])} // 칸마다 가로줄 하나는 꼭
+  return r}
+const hsTrace=(rungs,rows,i)=>{let p=i;for(let y=0;y<rows;y++){if(rungs.some(x=>x[0]===y&&x[1]===p))p++;else if(rungs.some(x=>x[0]===y&&x[1]===p-1))p--}return p};
+function hoesikSection(){
+  const m=hsMain();if(!isBoss()&&!m.published)return null;
+  const boss=isBoss(),mine=k=>canWrite&&(k===me||boss);
+  const card=el("div",{class:"card hs"});
+  // 1) 날짜별 참여
+  const tb=el("tbody");
+  HS_STAFF.forEach(k=>{const d=hsDoc(k),vs=d.votes||{};
+    tb.append(el("tr",{},el("td",{class:"hs-nm"},el("span",{style:`color:var(--c-${k})`},byKey[k]?byKey[k].name:k)),...m.dates.map((_,i)=>{const cur=vs[i];
+      if(!mine(k))return el("td",{},cur==="yes"?"참여":cur==="no"?el("span",{class:"hs-no"},"미참여"):"");
+      const b=(val,lab)=>el("button",{class:"hs-v"+(cur===val?" on":"")+(val==="no"?" no":""),type:"button","aria-pressed":String(cur===val),onclick:()=>{const d1=hsDoc(k),nv={...(d1.votes||{})};if(nv[i]===val)delete nv[i];else nv[i]=val;hsSave(k,{...d1,votes:nv},"회식 참여 저장됨")}},lab);
+      return el("td",{},el("span",{class:"hs-vs"},b("yes","참여"),b("no","미참여")))})))});
+  const cnt=i=>HS_STAFF.filter(k=>(hsDoc(k).votes||{})[i]==="yes").length;
+  tb.append(el("tr",{class:"hs-sum"},el("td",{},"참여"),...m.dates.map((_,i)=>el("td",{},cnt(i)+"명"))));
+  const dateTh=i=>{if(!boss)return el("th",{},m.dates[i]);const inp=el("input",{type:"text",class:"hs-date","aria-label":`회식 날짜 ${i+1}`});inp.value=m.dates[i];
+    inp.onchange=()=>{const v=inp.value.trim();if(!v||v===m.dates[i])return;const m1=hsMain(),ds=[...m1.dates];ds[i]=v;hsSave("main",{...m1,dates:ds},"회식 날짜 저장됨")};return el("th",{},inp)};
+  card.append(el("div",{class:"hs-lab"},"날짜별 참여"),el("table",{class:"oc hs-t"},el("thead",{},el("tr",{},el("th",{}),...m.dates.map((_,i)=>dateTh(i)))),tb));
+  // 2) 회식 장소 (다슬·준형·정한·원석·우준 순)
+  const pl=el("div",{class:"hs-pl"});
+  HS_STAFF.forEach(k=>{const d=hsDoc(k);let f;
+    if(mine(k)){f=el("input",{type:"text",class:"hs-in",placeholder:"가고 싶은 곳","aria-label":`${byKey[k]?byKey[k].name:k} 회식 장소`});f.value=d.place||"";
+      f.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)f.blur()};f.onblur=()=>{const v=f.value.trim(),d1=hsDoc(k);if(v===(d1.place||""))return;hsSave(k,{...d1,place:v},"회식 장소 저장됨")}}
+    else{f=el("span",{class:"hs-pt"});setLinked(f,d.place||"")}
+    pl.append(el("div",{class:"hs-row"},el("span",{class:"hs-nm",style:`color:var(--c-${k})`},byKey[k]?byKey[k].name:k),f))});
+  card.append(el("div",{class:"hs-lab"},"회식 장소"),pl);
+  // 3) 사다리
+  const L=m.ladder||null,n=HS_STAFF.length;
+  const lbox=el("div",{class:"hs-lad"});
+  const setL=(patch,msg)=>{const m1=hsMain();return hsSave("main",{...m1,ladder:{rows:8,rungs:[],bottom:Array(n).fill(""),revealed:false,...(m1.ladder||{}),...patch}},msg)}; // 저장 직전 값에 덧붙임
+  if(!L||!(L.rungs||[]).length){lbox.append(el("div",{class:"empty"},boss?"아직 사다리가 없어요":"아직 사다리가 없어요"))}
+  else{
+    const rows=L.rows||8,W0=500,H0=270,top=34,bot=H0-34,xs=i=>50+i*100,ys=y=>top+16+(y+.5)*((bot-top-32)/rows),NS="http://www.w3.org/2000/svg";
+    const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox",`0 0 ${W0} ${H0}`);svg.setAttribute("class","hs-svg");
+    const mk=(t,a,txt)=>{const e=document.createElementNS(NS,t);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));if(txt!=null)e.textContent=txt;svg.append(e);return e};
+    HS_STAFF.forEach((k,i)=>{mk("text",{x:xs(i),y:20,"text-anchor":"middle",style:`fill:var(--c-${k})`,"font-size":15},byKey[k]?byKey[k].name:k);
+      mk("line",{x1:xs(i),y1:top,x2:xs(i),y2:bot,stroke:"var(--muted)","stroke-width":2});
+      mk("text",{x:xs(i),y:H0-12,"text-anchor":"middle",fill:"var(--ink)","font-size":13},((L.bottom||[])[i]||"").slice(0,8))});
+    if(L.revealed)(L.rungs||[]).forEach(([y,c])=>mk("line",{x1:xs(c),y1:ys(y),x2:xs(c+1),y2:ys(y),stroke:"var(--muted)","stroke-width":2}));
+    else{mk("rect",{x:20,y:top+12,width:W0-40,height:bot-top-24,rx:10,fill:"var(--line)"});mk("text",{x:W0/2,y:(top+bot)/2+6,"text-anchor":"middle",fill:"var(--muted)","font-size":15},"사다리 공개 전이에요")}
+    lbox.append(svg);
+    if(L.revealed){const res=el("div",{class:"hs-res"});HS_STAFF.forEach((k,i)=>{const j=hsTrace(L.rungs,rows,i);res.append(el("div",{},el("span",{style:`color:var(--c-${k})`},byKey[k]?byKey[k].name:k)," → ",(L.bottom||[])[j]||`${j+1}번`))});lbox.append(res)}
+  }
+  if(boss){ // 아래 칸(결과)·만들기·공개
+    const bt=el("div",{class:"hs-bot"});const cur=(L&&L.bottom)||Array(n).fill("");
+    cur.forEach((v0,i)=>{const f=el("input",{type:"text",class:"hs-in","aria-label":`사다리 아래 ${i+1}번`,placeholder:`${i+1}번`});f.value=v0||"";
+      f.onchange=()=>{const b=[...((hsMain().ladder||{}).bottom||Array(n).fill(""))];b[i]=f.value.trim();setL({bottom:b},"사다리 아래 칸 저장됨")};bt.append(f)});
+    const fill=el("button",{class:"chktog",type:"button",onclick:()=>setL({bottom:HS_STAFF.map(k=>hsDoc(k).place||"")},"장소로 채웠어요")},"장소로 채우기");
+    const make=el("button",{class:"chktog",type:"button",onclick:()=>{const go=()=>setL({rungs:hsLadderMake(n),rows:8,revealed:false},"사다리 만들었어요");if(L&&(L.rungs||[]).length)confirmBox("사다리를 새로 만들까요?","새로 만들기",go);else go()}},L&&(L.rungs||[]).length?"다시 만들기":"사다리 만들기");
+    const rev=L&&(L.rungs||[]).length?el("button",{class:"chktog"+(L.revealed?"":" hs-strong"),type:"button",onclick:()=>setL({revealed:!L.revealed},L.revealed?"사다리 가렸어요":"사다리 공개했어요")},L.revealed?"사다리 가리기":"사다리 공개"):null;
+    lbox.append(el("div",{class:"hs-lab",style:"margin-top:10px"},"아래 칸 (결과)"),bt,el("div",{class:"hs-acts"},fill,make,rev));
+  }
+  card.append(el("div",{class:"hs-lab"},"사다리 게임"),lbox);
+  const pub=boss?el("button",{class:"chktog",type:"button","aria-pressed":String(!!m.published),onclick:()=>{const go=()=>hsSave("main",{...hsMain(),published:!m.published},m.published?"회식을 다시 나만 보이게 했어요":"회식을 직원에게 공개했어요");if(!m.published)confirmBox("회식을 직원들에게 공개할까요?","공개",go);else go()}},m.published?"숨기기":"공개"):null;
+  const tag=boss?el("span",{class:"meta",style:"font-size:11.5px"},m.published?"직원에게 공개됨":"나만 보여요"):null;
+  return el("section",{class:"mini hs-sec"},el("h2",{},el("span",{},"회식 ",tag),pub),card);
 }
 /* ---------- koha 스케줄: monthnotes/koha {entries:[{date,store,start,end}]} ---------- */
 const kohaDoc=()=>S.monthnotes.find(x=>x.id==="koha")||{};
@@ -5002,14 +5080,14 @@ function closeSheet(){
 
 /* ---------- data ---------- */
 /* 새 주소: 받은 데이터를 휴대폰에 저장해 두고, 다음에 열거나 로그인할 때 그걸로 화면부터 바로 보여 줌 (그다음 서버 값으로 바뀜) */
-const CACHE_COLS=["comments","notices","checks","todos","schedule","dayoffs","closing","cleaning","cleanman","docs","extra","monthnotes","opencounts","orders"];
+const CACHE_COLS=["hoesik","comments","notices","checks","todos","schedule","dayoffs","closing","cleaning","cleanman","docs","extra","monthnotes","opencounts","orders"];
 let cacheT=null,cacheShown=false;
 function saveCacheSoon(){if(!WEB||!myUid||!("caches" in window))return;clearTimeout(cacheT);cacheT=setTimeout(()=>{try{const o={};CACHE_COLS.forEach(c=>o[c]=S[c]||[]);
   caches.open("po-data").then(c=>c.put("/s-"+myUid,new Response(JSON.stringify(o),{headers:{"Content-Type":"application/json"}}))).catch(()=>{})}catch(e){}},1500)}
 async function loadCache(uid){if(!WEB||!uid||!("caches" in window))return false;try{const c=await caches.open("po-data");const r=await c.match("/s-"+uid);if(!r)return false;const o=await r.json();
   let any=false;CACHE_COLS.forEach(k=>{if(Array.isArray(o[k])&&!(S[k]||[]).length){S[k]=o[k];any=true}});if(any)cacheShown=true;return any}catch(e){return false}}
 function subAll(){
-  const specs={notices:["createdAt",1000],checks:["createdAt",400],todos:["createdAt",600],schedule:["date",500],dayoffs:["date",800],closing:["date",240],cleaning:[null,100],cleanman:[null,200],pins:[null,20],docs:["updatedAt",1000],extra:[null,60],monthnotes:[null,60],opencounts:[null,200],orders:["createdAt",400],comments:["createdAt",2000]};
+  const specs={notices:["createdAt",1000],checks:["createdAt",400],todos:["createdAt",600],schedule:["date",500],dayoffs:["date",800],closing:["date",240],cleaning:[null,100],cleanman:[null,200],pins:[null,20],docs:["updatedAt",1000],extra:[null,60],monthnotes:[null,60],opencounts:[null,200],orders:["createdAt",400],comments:["createdAt",2000],hoesik:[null,20]};
   let ready=0;const total=Object.keys(specs).length;
   const timer=setTimeout(()=>{if(!loaded)setStatus("연결이 느려요. 잠시만 기다려주세요",true)},10000);
   if(WEB)setTimeout(()=>{if(!loaded&&!cacheShown){cacheShown=true;render()}},3000); // 너무 오래 걸리면 받은 것부터 보여 줌
