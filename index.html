@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-15T02:06:55Z";window.__APP_NOTE="댓글: 시간 빼고, 말풍선을 마지막 댓글 × 앞에, ×는 글의 ×와 끝선 맞춤"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-15T04:20:22Z";window.__APP_NOTE="댓글: 기록 보기로 쓴 시간·수정 시간, 내 댓글 눌러서 고치기"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -377,6 +377,7 @@ html[data-theme="dark"] .edt:empty::before{color:#474747}
 .cmt-t{flex:1 1 auto;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
 .list li.done .cmt-t{color:var(--muted)}
 .cmt-x{font-size:14px;padding:0 3px;align-self:center}
+.cmt-at{flex:0 0 auto;font-size:11px!important;white-space:nowrap}.cmt-t[contenteditable=true],.cmt-t[contenteditable=plaintext-only]{outline:none;border-bottom:1px solid var(--muted)}
 .cmt-add{display:flex;align-items:center;gap:6px}.cmt-add:empty{display:none}
 .cmt-inp:focus{outline:none;box-shadow:none;border-color:var(--muted)}
 .cmt-inp{flex:1;min-width:0;font:inherit;font-size:16px;padding:3px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);outline:none;border-radius:0}
@@ -1124,11 +1125,23 @@ function cmtBox(pc,pid,opt={}){
     const cx=list.querySelector(".cmt-x"),pr=e=>parseFloat(getComputedStyle(e).paddingRight)||0;
     const d=xb.getBoundingClientRect().right-pr(xb)+(cx?pr(cx):0)-box.getBoundingClientRect().right;if(Math.abs(d)>.5)box.style.marginRight=-d+"px"};
   box.addEventListener("click",e=>e.stopPropagation()); // 댓글을 눌러도 원래 글 고치기로 넘어가지 않게
-  const drawList=()=>{list.textContent="";const cs=cmtsOf(pc,pid);box.classList.toggle("has",cs.length>0);
+  let editing=false;
+  const editCmt=(c,t)=>{if(editing)return;editing=true;const old=c.text||"";t.textContent=old;t.contentEditable="plaintext-only";if(t.contentEditable!=="plaintext-only")t.contentEditable="true";t.classList.add("cmt-ed");t.focus();
+    const r=document.createRange();r.selectNodeContents(t);r.collapse(false);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+    t.onkeydown=e=>{if(e.isComposing)return;if(e.key==="Enter"){e.preventDefault();t.blur()}else if(e.key==="Escape"){t.textContent=old;t.blur()}};
+    t.onblur=()=>{t.onblur=t.onkeydown=null;t.contentEditable="false";t.classList.remove("cmt-ed");editing=false;const v=t.textContent.replace(/\u00a0/g," ").trim();
+      if(!v||v===old){drawList();return} // 비우면 그대로 (지우기는 ×)
+      const prev={...c},upd={text:v,editedBy:me,editedAt:now()};Object.assign(c,upd);drawList();
+      W(()=>col("comments").doc(c.id).update(upd),"댓글 고쳤어요").then(ok=>{if(!ok){Object.keys(upd).forEach(k=>{if(k in prev)c[k]=prev[k];else delete c[k]});cmtChanged()}})}};
+  const drawList=()=>{if(editing)return;list.textContent="";const cs=cmtsOf(pc,pid);box.classList.toggle("has",cs.length>0);
     cs.forEach(c=>{const x=canWrite&&(c.by===me||isBoss())?el("button",{class:"x cmt-x",type:"button","aria-label":"댓글 삭제"},"×"):null;
       if(x)x.onclick=()=>{if(armX(x))W(()=>col("comments").doc(c.id).delete(),"댓글 지웠어요").then(ok=>{if(ok){S.comments=S.comments.filter(y=>y.id!==c.id);cmtChanged()}})};
       const t=el("span",{class:"cmt-t"});setLinked(t,c.text||"");
-      list.append(el("div",{class:"cmt"},el("span",{class:"cmt-who",style:`color:var(--c-${c.by})`},who(c.by)||"?"),t,x))});
+      if(x)t.onclick=e=>{if(e.target.closest("a"))return;editCmt(c,t)}; // 내 댓글(사장은 모두): 글을 누르면 그 자리에서 고침
+      // 기록 보기(눈)를 켜면: 쓴 시간 · 수정 시간 (남이 고쳤으면 그 이름도)
+      const ed=c.editedAt?` · ${c.editedBy&&c.editedBy!==c.by&&fwho(c.editedBy)?fwho(c.editedBy)+" ":""}수정 ${hm(c.editedAt)}`:"";
+      const at=el("span",{class:"by attr cmt-at"},hm(c.createdAt)+ed);
+      list.append(el("div",{class:"cmt"},el("span",{class:"cmt-who",style:`color:var(--c-${c.by})`},who(c.by)||"?"),t,at,x))});
     plus.hidden=!canWrite||!!inp||!(opt.always||cs.length);
     const last=list.lastElementChild;if(last){const lx=last.querySelector(".cmt-x");last.insertBefore(plus,lx)}else box.append(plus); // 말풍선: 마지막 댓글의 × 앞 (댓글이 없으면 맨 아래)
     if(hd)hd.hidden=!cs.length;requestAnimationFrame(align)};
