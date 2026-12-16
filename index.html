@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-16T02:06:20Z";window.__APP_NOTE="회식: 두 날짜 모두 가능한 사람만 사다리·회식장소, 필참 아님 안내"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-16T02:07:20Z";window.__APP_NOTE="회식: 한 날짜라도 가능하면 사다리에"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -3132,9 +3132,9 @@ function hoesikSection(){
   const dateTh=i=>{if(!boss)return el("th",{},m.dates[i]);const inp=el("input",{type:"text",class:"hs-date","aria-label":`회식 날짜 ${i+1}`});inp.value=m.dates[i];
     inp.onchange=()=>{const v=inp.value.trim();if(!v||v===m.dates[i])return;const m1=hsMain(),ds=[...m1.dates];ds[i]=v;hsSave("main",{...m1,dates:ds},"회식 날짜 저장됨")};return el("th",{},inp)};
   card.append(el("p",{class:"hint hs-free"},"필참이 아니에요. 자유롭게 참여해 주세요."),el("div",{class:"hs-lab"},"날짜별 가능 여부"),el("table",{class:"oc hs-t"},el("thead",{},el("tr",{},el("th",{}),...m.dates.map((_,i)=>dateTh(i)))),tb));
-  // 2) 회식장소 사다리: 두 날짜 모두 '가능'인 사람만. 아래 칸은 당첨 1개 + 나머지 '다음기회에'. 가운데는 공개 전까지 가림
+  // 2) 회식장소 사다리: 한 날짜라도 '가능'인 사람. 아래 칸은 당첨 1개 + 나머지 '다음기회에'. 가운데는 공개 전까지 가림
   //    공개 전에는 가능한 사람이 바뀌면 사다리를 새로 만들고, 공개한 뒤에는 그때 사람 그대로
-  const L=m.ladder||null,both=k=>{const v=hsDoc(k).votes||{};return m.dates.every((_,i)=>v[i]==="yes")};
+  const L=m.ladder||null,both=k=>{const v=hsDoc(k).votes||{};return m.dates.some((_,i)=>v[i]==="yes")};
   const K=L&&L.revealed&&L.keys?L.keys:HS_VOTE.filter(both),n=K.length;
   const ready=!!(L&&L.keys&&L.keys.join()===K.join()&&(L.rungs||[]).length&&L.win!=null);
   if(canWrite&&n>=2&&!ready&&hsAutoKey!==K.join()){hsAutoKey=K.join();setTimeout(()=>{const m1=hsMain(),L1=m1.ladder||{};if(L1.revealed)return;
@@ -3143,7 +3143,7 @@ function hoesikSection(){
   const nm=k=>byKey[k]?byKey[k].name:k;
   const lbox=el("div",{class:"hs-lad"});
   const setL=(patch,msg)=>{const m1=hsMain();return hsSave("main",{...m1,ladder:{rows:8,rungs:[],revealed:false,...(m1.ladder||{}),...patch}},msg)}; // 저장 직전 값에 덧붙임
-  if(n<2)lbox.append(el("div",{class:"empty"},n?`두 날짜 모두 가능한 사람이 2명 이상이면 사다리가 생겨요 (지금 ${nm(K[0])})`:"두 날짜 모두 가능한 사람이 2명 이상이면 사다리가 생겨요"));
+  if(n<2)lbox.append(el("div",{class:"empty"},n?`가능한 사람이 2명 이상이면 사다리가 생겨요 (지금 ${nm(K[0])})`:"가능한 사람이 2명 이상이면 사다리가 생겨요"));
   else{
     // 사다리 위: 이름, 그 아래 회식장소 (본인 이름 칸에만 적음)
     const head=el("div",{class:"hs-head",style:`grid-template-columns:repeat(${n},minmax(0,1fr))`});
