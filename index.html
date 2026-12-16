@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-16T02:40:19Z";window.__APP_NOTE="회식: 안내 문구·저녁식사 날짜별 가능 여부"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-16T02:45:04Z";window.__APP_NOTE="회식: 누르거나 적으면 그 칸만 바로 바뀜 (깜빡임·알림 없음)"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -3111,7 +3111,13 @@ function vSchedule(v){
    사장만 보이다가 '공개'를 누르면 직원에게도 보임. 직원은 자기 줄만 고침(사장은 모두). 사다리 가운데는 '사다리 공개' 전까지 아무에게도 안 보임 */
 const HS_STAFF=["daseul","junhyung","jeonghan","wonseok","woojun"],HS_VOTE=[...HS_STAFF,"koha"]; // 가능/불가능은 koha도
 const hsDoc=id=>(S.hoesik||[]).find(x=>x.id===id)||{};
-const hsSave=(id,d,msg)=>{const v={...d,editedBy:me,editedAt:now(),updatedAt:now()};delete v.id;localPut("hoesik",id,v);render();return W(()=>col("hoesik").doc(id).set(v),msg)};
+// 회식 칸만 바로 다시 그림 (화면 전체를 다시 그리지 않아 깜빡임·잔상이 없게). 회식 칸 안에서 적는 중이면 다 적은 뒤에
+let hsPending=false;
+function hsRedraw(){const old=document.querySelector(".hs-sec");
+  if(!old){if(tab==="schedule"&&(isBoss()||hsMain().published))renderSoon();return}
+  const a=document.activeElement;if(a&&old.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)){if(!hsPending){hsPending=true;a.addEventListener("blur",()=>setTimeout(()=>{hsPending=false;hsRedraw()},0),{once:true})}return}
+  const nw=hoesikSection();if(nw)old.replaceWith(nw);else old.remove()}
+const hsSave=(id,d)=>{const v={...d,editedBy:me,editedAt:now(),updatedAt:now()};delete v.id;localPut("hoesik",id,v);hsRedraw();return W(()=>col("hoesik").doc(id).set(v))}; // 저장 알림 문구 없이 (실패할 때만 알림)
 let hsAutoKey=""; // 사다리 사람 목록이 바뀌면(공개 전) 처음 본 화면에서 한 번만 새로 만듦 (아래 당첨·다음기회에가 바로 보이게)
 const HS_DATES=["12/30(수)","1/6(수)"];
 const hsMain=()=>{const m={dates:HS_DATES,...hsDoc("main")};if(m.dates.join()==="12/30,12/6")m.dates=HS_DATES;return m}; // 처음에 넣었던 날짜(12/30·12/6)는 새 날짜로
@@ -5111,6 +5117,7 @@ function subAll(){
       if(loaded&&(name==="notices"||ready===total))setTimeout(healAutoOut,1500);
       if(loaded&&name==="monthnotes")setTimeout(hcCheck,1500); // 보건증 설정·갱신 기록이 바뀌면 바로 반영
       if(name==="comments")CMT_HOOKS.forEach(f=>{try{f()}catch(e){}});
+      if(name==="hoesik"&&loaded){saveCacheSoon();hsRedraw();return} // 회식은 그 칸만 다시 그림
       saveCacheSoon();
       // 새 주소에서 저장해 둔 데이터 없이 처음 받을 때는, 근무·전달사항 등이 하나씩 튀어나오지 않게 다 받은 뒤 한 번에 그림
       if(WEB&&!loaded&&!cacheShown)return;
