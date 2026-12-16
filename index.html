@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-16T02:00:40Z";window.__APP_NOTE="회식장소 사다리: 공개하면 당첨 길만 색으로"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-16T02:06:20Z";window.__APP_NOTE="회식: 두 날짜 모두 가능한 사람만 사다리·회식장소, 필참 아님 안내"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -984,7 +984,7 @@ section.mini h2{font-size:15px;margin-bottom:6px}
 .hs-v.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.hs-v.no.on{background:var(--muted);border-color:var(--muted)}
 .hs-date{width:84px;font:inherit;font-size:13px;text-align:center;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:2px 0;border-radius:0}
 .hs-in{flex:1;min-width:0;font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:3px 0;border-radius:0;outline:none}.hs-pt{flex:1;min-width:0;overflow-wrap:anywhere}
-.hs-svg{width:100%;height:auto;display:block}.hs-head{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;text-align:center;margin-bottom:2px}
+.hs-svg{width:100%;height:auto;display:block}.hs-free{margin:0 0 10px}.hs-head{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;text-align:center;margin-bottom:2px}
 .hs-col{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0;padding:0 3px}.hs-col .hs-nm{font-size:15px}.hs-col .hs-pt{font-size:13px;overflow-wrap:anywhere;min-height:20px}
 .hs-ta{flex:0 0 auto;resize:none;overflow:hidden;text-align:center;font-size:14px;line-height:1.35;display:block;width:100%}@media (max-width:600px){.hs-ta{font-size:16px}}
 .hs-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hs-acts .chktog{padding:4px 10px}.hs-strong{color:var(--accent);border-color:var(--accent)}
@@ -3111,7 +3111,7 @@ function vSchedule(v){
 const HS_STAFF=["daseul","junhyung","jeonghan","wonseok","woojun"],HS_VOTE=[...HS_STAFF,"koha"]; // 가능/불가능은 koha도
 const hsDoc=id=>(S.hoesik||[]).find(x=>x.id===id)||{};
 const hsSave=(id,d,msg)=>{const v={...d,editedBy:me,editedAt:now(),updatedAt:now()};delete v.id;localPut("hoesik",id,v);render();return W(()=>col("hoesik").doc(id).set(v),msg)};
-let hsAutoMade=false; // 사다리가 아직 없으면 처음 연 화면에서 한 번만 자동으로 만듦 (아래 당첨·다음기회에가 바로 보이게)
+let hsAutoKey=""; // 사다리 사람 목록이 바뀌면(공개 전) 처음 본 화면에서 한 번만 새로 만듦 (아래 당첨·다음기회에가 바로 보이게)
 const HS_DATES=["12/30(수)","1/6(수)"];
 const hsMain=()=>{const m={dates:HS_DATES,...hsDoc("main")};if(m.dates.join()==="12/30,12/6")m.dates=HS_DATES;return m}; // 처음에 넣었던 날짜(12/30·12/6)는 새 날짜로
 function hsLadderMake(n,rows=8){const r=[];for(let y=0;y<rows;y++){let prev=-2;for(let c=0;c<n-1;c++)if(c!==prev+1&&Math.random()<.45){r.push([y,c]);prev=c}}
@@ -3131,42 +3131,47 @@ function hoesikSection(){
       return el("td",{},el("span",{class:"hs-vs"},b("yes","가능"),b("no","불가능")))})))});
   const dateTh=i=>{if(!boss)return el("th",{},m.dates[i]);const inp=el("input",{type:"text",class:"hs-date","aria-label":`회식 날짜 ${i+1}`});inp.value=m.dates[i];
     inp.onchange=()=>{const v=inp.value.trim();if(!v||v===m.dates[i])return;const m1=hsMain(),ds=[...m1.dates];ds[i]=v;hsSave("main",{...m1,dates:ds},"회식 날짜 저장됨")};return el("th",{},inp)};
-  card.append(el("div",{class:"hs-lab"},"날짜별 가능 여부"),el("table",{class:"oc hs-t"},el("thead",{},el("tr",{},el("th",{}),...m.dates.map((_,i)=>dateTh(i)))),tb));
-  // 2) 회식장소 사다리: 아래 칸은 당첨 1개 + 나머지 '다음기회에'. 사다리는 처음부터 만들어 두고 가운데만 가림
-  const L=m.ladder||null,n=HS_STAFF.length,ready=L&&(L.rungs||[]).length&&L.win!=null;
-  if(canWrite&&!ready&&!hsAutoMade){hsAutoMade=true;setTimeout(()=>{const m1=hsMain(),L1=m1.ladder||{};if((L1.rungs||[]).length&&L1.win!=null)return;
-    hsSave("main",{...m1,ladder:{rows:8,revealed:false,...L1,rungs:(L1.rungs||[]).length?L1.rungs:hsLadderMake(n),win:Math.floor(Math.random()*n)}})},0)}
-  const lab=j=>L&&L.win!=null?(j===L.win?"당첨":"다음기회에"):"";
+  card.append(el("p",{class:"hint hs-free"},"필참이 아니에요. 자유롭게 참여해 주세요."),el("div",{class:"hs-lab"},"날짜별 가능 여부"),el("table",{class:"oc hs-t"},el("thead",{},el("tr",{},el("th",{}),...m.dates.map((_,i)=>dateTh(i)))),tb));
+  // 2) 회식장소 사다리: 두 날짜 모두 '가능'인 사람만. 아래 칸은 당첨 1개 + 나머지 '다음기회에'. 가운데는 공개 전까지 가림
+  //    공개 전에는 가능한 사람이 바뀌면 사다리를 새로 만들고, 공개한 뒤에는 그때 사람 그대로
+  const L=m.ladder||null,both=k=>{const v=hsDoc(k).votes||{};return m.dates.every((_,i)=>v[i]==="yes")};
+  const K=L&&L.revealed&&L.keys?L.keys:HS_VOTE.filter(both),n=K.length;
+  const ready=!!(L&&L.keys&&L.keys.join()===K.join()&&(L.rungs||[]).length&&L.win!=null);
+  if(canWrite&&n>=2&&!ready&&hsAutoKey!==K.join()){hsAutoKey=K.join();setTimeout(()=>{const m1=hsMain(),L1=m1.ladder||{};if(L1.revealed)return;
+    hsSave("main",{...m1,ladder:{rows:8,revealed:false,keys:K,rungs:hsLadderMake(n),win:Math.floor(Math.random()*n)}})},0)}
+  const lab=j=>ready?(j===L.win?"당첨":"다음기회에"):"";
+  const nm=k=>byKey[k]?byKey[k].name:k;
   const lbox=el("div",{class:"hs-lad"});
-  // 사다리 위: 이름, 그 아래 각자 적는 칸 (직원은 자기 칸만, 사장은 모두)
-  const head=el("div",{class:"hs-head"});
-  HS_STAFF.forEach(k=>{const d=hsDoc(k);let f;
-    if(mine(k)){f=el("textarea",{class:"hs-in hs-ta",rows:1,placeholder:"적기","aria-label":`${byKey[k]?byKey[k].name:k} 사다리 칸`});f.value=d.place||"";
-      const fit=()=>{if(!f.isConnected)return;f.style.height="auto";f.style.height=f.scrollHeight+"px"};f.oninput=fit;f.onfocus=fit;const fit2=(n=0)=>{if(f.isConnected&&f.offsetParent)fit();else if(n<20)setTimeout(()=>fit2(n+1),50)};requestAnimationFrame(()=>fit2());
-      f.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();f.blur()}};f.onblur=()=>{const v=f.value.trim(),d1=hsDoc(k);if(v===(d1.place||""))return;hsSave(k,{...d1,place:v},"저장됨")}}
-    else{f=el("span",{class:"hs-pt"});setLinked(f,d.place||"")}
-    head.append(el("div",{class:"hs-col"},el("span",{class:"hs-nm",style:`color:var(--c-${k})`},byKey[k]?byKey[k].name:k),f))});
-  lbox.append(head);
   const setL=(patch,msg)=>{const m1=hsMain();return hsSave("main",{...m1,ladder:{rows:8,rungs:[],revealed:false,...(m1.ladder||{}),...patch}},msg)}; // 저장 직전 값에 덧붙임
-  {
-    const rows=(L&&L.rows)||8,W0=500,H0=236,top=0,bot=H0-34,xs=i=>50+i*100,ys=y=>top+16+(y+.5)*((bot-top-32)/rows),NS="http://www.w3.org/2000/svg";
+  if(n<2)lbox.append(el("div",{class:"empty"},n?`두 날짜 모두 가능한 사람이 2명 이상이면 사다리가 생겨요 (지금 ${nm(K[0])})`:"두 날짜 모두 가능한 사람이 2명 이상이면 사다리가 생겨요"));
+  else{
+    // 사다리 위: 이름, 그 아래 회식장소 (본인 이름 칸에만 적음)
+    const head=el("div",{class:"hs-head",style:`grid-template-columns:repeat(${n},minmax(0,1fr))`});
+    K.forEach(k=>{const d=hsDoc(k);let f;
+      if(canWrite&&k===me&&!(L&&L.revealed)){f=el("textarea",{class:"hs-in hs-ta",rows:1,placeholder:"회식장소","aria-label":`${nm(k)} 회식장소`});f.value=d.place||"";
+        const fit=()=>{if(!f.isConnected)return;f.style.height="auto";f.style.height=f.scrollHeight+"px"};f.oninput=fit;f.onfocus=fit;const fit2=(c=0)=>{if(f.isConnected&&f.offsetParent)fit();else if(c<20)setTimeout(()=>fit2(c+1),50)};requestAnimationFrame(()=>fit2());
+        f.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();f.blur()}};f.onblur=()=>{const v=f.value.trim(),d1=hsDoc(k);if(v===(d1.place||""))return;hsSave(k,{...d1,place:v},"회식장소 저장됨")}}
+      else{f=el("span",{class:"hs-pt"});setLinked(f,d.place||"")}
+      head.append(el("div",{class:"hs-col"},el("span",{class:"hs-nm",style:`color:var(--c-${k})`},nm(k)),f))});
+    lbox.append(head);
+    const rows=(L&&L.rows)||8,W0=500,H0=236,top=0,bot=H0-34,xs=i=>W0/n*(i+.5),ys=y=>top+16+(y+.5)*((bot-top-32)/rows),NS="http://www.w3.org/2000/svg";
     const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox",`0 0 ${W0} ${H0}`);svg.setAttribute("class","hs-svg");
     const mk=(t,a,txt)=>{const e=document.createElementNS(NS,t);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));if(txt!=null)e.textContent=txt;svg.append(e);return e};
-    HS_STAFF.forEach((k,i)=>{mk("line",{x1:xs(i),y1:top,x2:xs(i),y2:bot,stroke:"var(--muted)","stroke-width":2});
+    K.forEach((k,i)=>{mk("line",{x1:xs(i),y1:top,x2:xs(i),y2:bot,stroke:"var(--muted)","stroke-width":2});
       mk("text",{x:xs(i),y:H0-12,"text-anchor":"middle",fill:lab(i)==="당첨"?"var(--accent)":"var(--muted)","font-size":lab(i)==="당첨"?15:13},lab(i))});
     if(ready&&L.revealed){(L.rungs||[]).forEach(([y,c])=>mk("line",{x1:xs(c),y1:ys(y),x2:xs(c+1),y2:ys(y),stroke:"var(--muted)","stroke-width":2}));
       // 당첨으로 가는 길만 그 사람 색으로 (이름·결과 글은 따로 띄우지 않음)
-      const wi=HS_STAFF.findIndex((_,i)=>hsTrace(L.rungs,rows,i)===L.win);
+      const wi=K.findIndex((_,i)=>hsTrace(L.rungs,rows,i)===L.win);
       if(wi>=0){let p=wi;const pts=[[xs(p),top]];for(let y=0;y<rows;y++){const r=L.rungs.some(x=>x[0]===y&&x[1]===p)?1:L.rungs.some(x=>x[0]===y&&x[1]===p-1)?-1:0;if(r){pts.push([xs(p),ys(y)]);p+=r;pts.push([xs(p),ys(y)])}}pts.push([xs(p),bot]);
-        const wc=`var(--c-${HS_STAFF[wi]})`;mk("polyline",{points:pts.map(q=>q.join(",")).join(" "),fill:"none",stroke:wc,"stroke-width":4,"stroke-linejoin":"round","stroke-linecap":"round"});
+        const wc=`var(--c-${K[wi]})`;mk("polyline",{points:pts.map(q=>q.join(",")).join(" "),fill:"none",stroke:wc,"stroke-width":4,"stroke-linejoin":"round","stroke-linecap":"round"});
         const wt=[...svg.querySelectorAll("text")].find(t=>t.textContent==="당첨");if(wt)wt.setAttribute("fill",wc)}}
-    else{mk("rect",{x:20,y:top+12,width:W0-40,height:bot-top-24,rx:10,fill:"var(--line)"});mk("text",{x:W0/2,y:(top+bot)/2+6,"text-anchor":"middle",fill:"var(--muted)","font-size":15},"사다리 공개 전이에요")}
+    else{mk("rect",{x:12,y:top+12,width:W0-24,height:bot-top-24,rx:10,fill:"var(--line)"});mk("text",{x:W0/2,y:(top+bot)/2+6,"text-anchor":"middle",fill:"var(--muted)","font-size":15},"사다리 공개 전이에요")}
     lbox.append(svg);
-  }
-  if(boss&&ready){ // 다시 만들기(공개 전만)·공개
-    const make=L.revealed?null:el("button",{class:"chktog",type:"button",onclick:()=>confirmBox("사다리를 새로 만들까요?","새로 만들기",()=>setL({rungs:hsLadderMake(n),win:Math.floor(Math.random()*n),rows:8,revealed:false},"사다리 새로 만들었어요"))},"다시 만들기");
-    const rev=el("button",{class:"chktog"+(L.revealed?"":" hs-strong"),type:"button",onclick:()=>setL({revealed:!L.revealed},L.revealed?"사다리 가렸어요":"사다리 공개했어요")},L.revealed?"사다리 가리기":"사다리 공개");
-    lbox.append(el("div",{class:"hs-acts"},make,rev));
+    if(boss&&ready){ // 다시 만들기(공개 전만)·공개
+      const make=L.revealed?null:el("button",{class:"chktog",type:"button",onclick:()=>confirmBox("사다리를 새로 만들까요?","새로 만들기",()=>setL({keys:K,rungs:hsLadderMake(n),win:Math.floor(Math.random()*n),rows:8,revealed:false},"사다리 새로 만들었어요"))},"다시 만들기");
+      const rev=el("button",{class:"chktog"+(L.revealed?"":" hs-strong"),type:"button",onclick:()=>setL({revealed:!L.revealed},L.revealed?"사다리 가렸어요":"사다리 공개했어요")},L.revealed?"사다리 가리기":"사다리 공개");
+      lbox.append(el("div",{class:"hs-acts"},make,rev));
+    }
   }
   card.append(el("div",{class:"hs-lab"},"회식장소"),lbox);
   const pub=boss?el("button",{class:"chktog",type:"button","aria-pressed":String(!!m.published),onclick:()=>{const go=()=>hsSave("main",{...hsMain(),published:!m.published},m.published?"회식을 다시 나만 보이게 했어요":"회식을 직원에게 공개했어요");if(!m.published)confirmBox("회식을 직원들에게 공개할까요?","공개",go);else go()}},m.published?"숨기기":"공개"):null;
