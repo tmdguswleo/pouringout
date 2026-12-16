@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-16T02:10:21Z";window.__APP_NOTE="회식: 사다리 이름 아래 회식장소 칸 표시"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-16T02:12:16Z";window.__APP_NOTE="회식: 날짜 옆 회식장소 추천 칸, 사다리 위에 회식장소"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -984,9 +984,9 @@ section.mini h2{font-size:15px;margin-bottom:6px}
 .hs-v.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.hs-v.no.on{background:var(--muted);border-color:var(--muted)}
 .hs-date{width:84px;font:inherit;font-size:13px;text-align:center;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:2px 0;border-radius:0}
 .hs-in{flex:1;min-width:0;font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:3px 0;border-radius:0;outline:none}.hs-pt{flex:1;min-width:0;overflow-wrap:anywhere}
-.hs-svg{width:100%;height:auto;display:block}.hs-free{margin:0 0 10px}.hs-pt.hs-empty{color:var(--muted);opacity:.6;border-bottom:1px dashed var(--line);padding-bottom:3px}.hs-head{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;text-align:center;margin-bottom:2px}
+.hs-svg{width:100%;height:auto;display:block}.hs-free{margin:0 0 10px}.hs-t .hs-ptd{text-align:left;overflow-wrap:anywhere;white-space:normal;min-width:70px}.hs-t .hs-pth{text-align:left}.hs-pin{width:100%;font-size:14px}@media (max-width:600px){.hs-pin{font-size:16px}}.hs-place{font-size:14px;line-height:1.3}.hs-head{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;text-align:center;margin-bottom:2px}
 .hs-col{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0;padding:0 3px}.hs-col .hs-nm{font-size:15px}.hs-col .hs-pt{font-size:13px;overflow-wrap:anywhere;min-height:20px}
-.hs-ta{flex:0 0 auto;resize:none;overflow:hidden;text-align:center;font-size:14px;line-height:1.35;display:block;width:100%}@media (max-width:600px){.hs-ta{font-size:16px}}
+
 .hs-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hs-acts .chktog{padding:4px 10px}.hs-strong{color:var(--accent);border-color:var(--accent)}
 .hs-sec h2{display:flex;align-items:center;justify-content:space-between;gap:8px}.hs-sec h2 .chktog{padding:3px 10px}
 @media (max-width:600px){section.mini h2{font-size:16px}}
@@ -3122,37 +3122,36 @@ function hoesikSection(){
   const m=hsMain();if(!isBoss()&&!m.published)return null;
   const boss=isBoss(),mine=k=>canWrite&&(k===me||boss);
   const card=el("div",{class:"card hs"});
-  // 1) 날짜별 참여
+  // 1) 날짜별 참여 + 회식장소 추천 (본인 줄만 적음, 공개 후에는 고정)
+  const hsPlaceTd=(k,d)=>{const lock=m.ladder&&m.ladder.revealed;
+    if(!(canWrite&&k===me&&!lock)){const t=el("td",{class:"hs-ptd"});setLinked(t,d.place||"");return t}
+    const f=el("input",{type:"text",class:"hs-in hs-pin",placeholder:"추천","aria-label":"회식장소 추천"});f.value=d.place||"";
+    f.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();f.blur()}};f.onblur=()=>{const v=f.value.trim(),d1=hsDoc(k);if(v===(d1.place||""))return;hsSave(k,{...d1,place:v},"회식장소 추천 저장됨")};
+    return el("td",{class:"hs-ptd"},f)};
   const tb=el("tbody");
   HS_VOTE.forEach(k=>{const d=hsDoc(k),vs=d.votes||{};
     tb.append(el("tr",{},el("td",{class:"hs-nm"},el("span",{style:`color:var(--c-${k})`},byKey[k]?byKey[k].name:k)),...m.dates.map((_,i)=>{const cur=vs[i];
       if(!mine(k))return el("td",{},cur==="yes"?"가능":cur==="no"?el("span",{class:"hs-no"},"불가능"):"");
       const b=(val,lab)=>el("button",{class:"hs-v"+(cur===val?" on":"")+(val==="no"?" no":""),type:"button","aria-pressed":String(cur===val),onclick:()=>{const d1=hsDoc(k),nv={...(d1.votes||{})};if(nv[i]===val)delete nv[i];else nv[i]=val;hsSave(k,{...d1,votes:nv},"회식 가능 여부 저장됨")}},lab);
-      return el("td",{},el("span",{class:"hs-vs"},b("yes","가능"),b("no","불가능")))})))});
+      return el("td",{},el("span",{class:"hs-vs"},b("yes","가능"),b("no","불가능")))}),hsPlaceTd(k,d)))});
   const dateTh=i=>{if(!boss)return el("th",{},m.dates[i]);const inp=el("input",{type:"text",class:"hs-date","aria-label":`회식 날짜 ${i+1}`});inp.value=m.dates[i];
     inp.onchange=()=>{const v=inp.value.trim();if(!v||v===m.dates[i])return;const m1=hsMain(),ds=[...m1.dates];ds[i]=v;hsSave("main",{...m1,dates:ds},"회식 날짜 저장됨")};return el("th",{},inp)};
-  card.append(el("p",{class:"hint hs-free"},"필참이 아니에요. 자유롭게 참여해 주세요."),el("div",{class:"hs-lab"},"날짜별 가능 여부"),el("table",{class:"oc hs-t"},el("thead",{},el("tr",{},el("th",{}),...m.dates.map((_,i)=>dateTh(i)))),tb));
+  card.append(el("p",{class:"hint hs-free"},"필참이 아니에요. 자유롭게 참여해 주세요."),el("div",{class:"hs-lab"},"날짜별 가능 여부"),el("table",{class:"oc hs-t"},el("thead",{},el("tr",{},el("th",{}),...m.dates.map((_,i)=>dateTh(i)),el("th",{class:"hs-pth"},"회식장소 추천"))),tb));
   // 2) 회식장소 사다리: 한 날짜라도 '가능'인 사람. 아래 칸은 당첨 1개 + 나머지 '다음기회에'. 가운데는 공개 전까지 가림
   //    공개 전에는 가능한 사람이 바뀌면 사다리를 새로 만들고, 공개한 뒤에는 그때 사람 그대로
   const L=m.ladder||null,both=k=>{const v=hsDoc(k).votes||{};return m.dates.some((_,i)=>v[i]==="yes")};
-  const K=L&&L.revealed&&L.keys?L.keys:HS_VOTE.filter(both),n=K.length;
+  const K=L&&L.revealed&&L.keys?L.keys:HS_VOTE.filter(k=>both(k)&&(hsDoc(k).place||"").trim()),n=K.length; // 가능 + 회식장소 추천을 적은 사람
   const ready=!!(L&&L.keys&&L.keys.join()===K.join()&&(L.rungs||[]).length&&L.win!=null);
   if(canWrite&&n>=2&&!ready&&hsAutoKey!==K.join()){hsAutoKey=K.join();setTimeout(()=>{const m1=hsMain(),L1=m1.ladder||{};if(L1.revealed)return;
     hsSave("main",{...m1,ladder:{rows:8,revealed:false,keys:K,rungs:hsLadderMake(n),win:Math.floor(Math.random()*n)}})},0)}
   const lab=j=>ready?(j===L.win?"당첨":"다음기회에"):"";
-  const nm=k=>byKey[k]?byKey[k].name:k;
   const lbox=el("div",{class:"hs-lad"});
   const setL=(patch,msg)=>{const m1=hsMain();return hsSave("main",{...m1,ladder:{rows:8,rungs:[],revealed:false,...(m1.ladder||{}),...patch}},msg)}; // 저장 직전 값에 덧붙임
-  if(n<2)lbox.append(el("div",{class:"empty"},n?`가능한 사람이 2명 이상이면 사다리가 생겨요 (지금 ${nm(K[0])})`:"가능한 사람이 2명 이상이면 사다리가 생겨요"));
+  if(n<2)lbox.append(el("div",{class:"empty"},"회식장소 추천이 2곳 이상 모이면 사다리가 생겨요"));
   else{
-    // 사다리 위: 이름, 그 아래 회식장소 (본인 이름 칸에만 적음)
+    // 사다리 위: 이름 대신 회식장소 (추천한 사람 색)
     const head=el("div",{class:"hs-head",style:`grid-template-columns:repeat(${n},minmax(0,1fr))`});
-    K.forEach(k=>{const d=hsDoc(k);let f;
-      if(canWrite&&k===me&&!(L&&L.revealed)){f=el("textarea",{class:"hs-in hs-ta",rows:1,placeholder:"회식장소","aria-label":`${nm(k)} 회식장소`});f.value=d.place||"";
-        const fit=()=>{if(!f.isConnected)return;f.style.height="auto";f.style.height=f.scrollHeight+"px"};f.oninput=fit;f.onfocus=fit;const fit2=(c=0)=>{if(f.isConnected&&f.offsetParent)fit();else if(c<20)setTimeout(()=>fit2(c+1),50)};requestAnimationFrame(()=>fit2());
-        f.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();f.blur()}};f.onblur=()=>{const v=f.value.trim(),d1=hsDoc(k);if(v===(d1.place||""))return;hsSave(k,{...d1,place:v},"회식장소 저장됨")}}
-      else{f=el("span",{class:"hs-pt"+(d.place?"":" hs-empty")});if(d.place)setLinked(f,d.place);else f.textContent="회식장소"} // 남의 빈 칸도 자리를 보여 줌 (적기는 본인만)
-      head.append(el("div",{class:"hs-col"},el("span",{class:"hs-nm",style:`color:var(--c-${k})`},nm(k)),f))});
+    K.forEach(k=>{const f=el("span",{class:"hs-pt hs-place",style:`color:var(--c-${k})`});setLinked(f,hsDoc(k).place||"");head.append(el("div",{class:"hs-col"},f))});
     lbox.append(head);
     const rows=(L&&L.rows)||8,W0=500,H0=236,top=0,bot=H0-34,xs=i=>W0/n*(i+.5),ys=y=>top+16+(y+.5)*((bot-top-32)/rows),NS="http://www.w3.org/2000/svg";
     const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox",`0 0 ${W0} ${H0}`);svg.setAttribute("class","hs-svg");
