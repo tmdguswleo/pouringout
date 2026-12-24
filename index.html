@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-16T04:16:52Z";window.__APP_NOTE="회식 안내: 필참이 아니니"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-24T03:05:43Z";window.__APP_NOTE="회식 날짜에서 12/30을 지우고 1/6(수)만 남겼어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -3121,12 +3121,14 @@ const hsSave=(id,d)=>{const v={...d,editedBy:me,editedAt:now(),updatedAt:now()};
 let hsAutoKey=""; // 사다리 사람 목록이 바뀌면(공개 전) 처음 본 화면에서 한 번만 새로 만듦 (아래 당첨·다음기회에가 바로 보이게)
 const HS_DATES=["12/30(수)","1/6(수)"];
 const hsMain=()=>{const m={dates:HS_DATES,...hsDoc("main")};if(m.dates.join()==="12/30,12/6")m.dates=HS_DATES;return m}; // 처음에 넣었던 날짜(12/30·12/6)는 새 날짜로
+const HS_HIDE=["12/30(수)"]; // 지운 날짜: 저장된 목록·투표 번호는 그대로 두고 화면에서만 뺌 (1/6 투표가 엉뚱한 날짜로 옮겨 가지 않게)
+const hsCols=m=>m.dates.map((d,i)=>i).filter(i=>!HS_HIDE.includes(m.dates[i]));
 function hsLadderMake(n,rows=8){const r=[];for(let y=0;y<rows;y++){let prev=-2;for(let c=0;c<n-1;c++)if(c!==prev+1&&Math.random()<.45){r.push([y,c]);prev=c}}
   for(let c=0;c<n-1;c++)if(!r.some(x=>x[1]===c)){const ys=[...Array(rows).keys()].filter(y=>!r.some(x=>x[0]===y&&Math.abs(x[1]-c)<=1));if(ys.length)r.push([ys[Math.floor(Math.random()*ys.length)],c])} // 칸마다 가로줄 하나는 꼭
   return r}
 const hsTrace=(rungs,rows,i)=>{let p=i;for(let y=0;y<rows;y++){if(rungs.some(x=>x[0]===y&&x[1]===p))p++;else if(rungs.some(x=>x[0]===y&&x[1]===p-1))p--}return p};
 function hoesikSection(){
-  const m=hsMain();if(!isBoss()&&!m.published)return null;
+  const m=hsMain(),cols=hsCols(m);if(!isBoss()&&!m.published)return null;
   const boss=isBoss(),mine=k=>canWrite&&(k===me||boss);
   const card=el("div",{class:"card hs"});
   // 1) 날짜별 참여 + 회식장소 추천 (직원은 본인 줄, 사장은 모든 줄(koha 포함). 사다리 공개 후에는 고정)
@@ -3137,16 +3139,16 @@ function hoesikSection(){
     return el("td",{class:"hs-ptd"},f)};
   const tb=el("tbody");
   HS_VOTE.forEach(k=>{const d=hsDoc(k),vs=d.votes||{};
-    tb.append(el("tr",{},el("td",{class:"hs-nm"},el("span",{style:`color:var(--c-${k})`},byKey[k]?byKey[k].name:k)),...m.dates.map((_,i)=>{const cur=vs[i];
+    tb.append(el("tr",{},el("td",{class:"hs-nm"},el("span",{style:`color:var(--c-${k})`},byKey[k]?byKey[k].name:k)),...cols.map(i=>{const cur=vs[i];
       if(!mine(k))return el("td",{},cur==="yes"?"가능":cur==="no"?el("span",{class:"hs-no"},"불가능"):"");
       const b=(val,lab)=>el("button",{class:"hs-v"+(cur===val?" on":"")+(val==="no"?" no":""),type:"button","aria-pressed":String(cur===val),onclick:()=>{const d1=hsDoc(k),nv={...(d1.votes||{})};if(nv[i]===val)delete nv[i];else nv[i]=val;hsSave(k,{...d1,votes:nv},"회식 가능 여부 저장됨")}},lab);
       return el("td",{},el("span",{class:"hs-vs"},b("yes","가능"),b("no","불가능")))}),hsPlaceTd(k,d)))});
   const dateTh=i=>{if(!boss)return el("th",{},m.dates[i]);const inp=el("input",{type:"text",class:"hs-date","aria-label":`회식 날짜 ${i+1}`});inp.value=m.dates[i];
     inp.onchange=()=>{const v=inp.value.trim();if(!v||v===m.dates[i])return;const m1=hsMain(),ds=[...m1.dates];ds[i]=v;hsSave("main",{...m1,dates:ds},"회식 날짜 저장됨")};return el("th",{},inp)};
-  card.append(el("div",{class:"hs-lab"},"저녁식사 날짜별 가능 여부"),el("table",{class:"oc hs-t"},el("thead",{},el("tr",{},el("th",{}),...m.dates.map((_,i)=>dateTh(i)),el("th",{class:"hs-pth"},"회식장소",el("br"),"추천"))),tb));
+  card.append(el("div",{class:"hs-lab"},"저녁식사 날짜별 가능 여부"),el("table",{class:"oc hs-t"},el("thead",{},el("tr",{},el("th",{}),...cols.map(i=>dateTh(i)),el("th",{class:"hs-pth"},"회식장소",el("br"),"추천"))),tb));
   // 2) 회식장소 사다리: 한 날짜라도 '가능'인 사람. 아래 칸은 당첨 1개 + 나머지 '다음기회에'. 가운데는 공개 전까지 가림
   //    공개 전에는 가능한 사람이 바뀌면 사다리를 새로 만들고, 공개한 뒤에는 그때 사람 그대로
-  const L=m.ladder||null,both=k=>{const v=hsDoc(k).votes||{};return m.dates.some((_,i)=>v[i]==="yes")};
+  const L=m.ladder||null,both=k=>{const v=hsDoc(k).votes||{};return cols.some(i=>v[i]==="yes")};
   const K=L&&L.revealed&&L.keys?L.keys:HS_VOTE.filter(k=>both(k)&&(hsDoc(k).place||"").trim()),n=K.length; // 가능 + 회식장소 추천을 적은 사람
   const ready=!!(n&&L&&L.keys&&L.keys.join()===K.join()&&((L.rungs||[]).length||n===1)&&L.win!=null); // 1곳이면 가로줄 없이 바로 당첨
   if(canWrite&&n>=1&&!ready&&hsAutoKey!==K.join()){hsAutoKey=K.join();setTimeout(()=>{const m1=hsMain(),L1=m1.ladder||{};if(L1.revealed)return;
