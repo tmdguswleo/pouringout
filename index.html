@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-24T23:30:31Z";window.__APP_NOTE="회식 날짜를 1/6(수)·1/13(수)로 바꿨어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-24T23:39:12Z";window.__APP_NOTE="전달사항 메모 연결에서 '회식 칸'을 고를 수 있어요. 누르면 근무표의 회식 칸으로 이동해요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -1277,8 +1277,9 @@ function pickDoc(q,onPick){
   const all=S.docs.filter(docOK);
   const draw=()=>{list.textContent="";const f=sq(inp.value);
     let ds=f?all.filter(d=>sq(dTitle(d)+d.cat).includes(f)):all.map(d=>[d,docScore(d,q)]).sort((a,b)=>b[1]-a[1]||String(a[0].cat).localeCompare(String(b[0].cat))).map(x=>x[0]);
+    const hsOn=hsCan()&&(!f||sq("회식칸근무표").includes(f)||f.includes("회식"));if(hsOn)list.append(el("button",{class:"np-mi",type:"button",onclick:()=>{ov.remove();onPick({id:HS_LINK})}},el("span",{class:"np-ic"},svgI(IC.memo)),el("span",{style:"min-width:0"},"회식 칸",el("span",{class:"dpick-c"},"근무표"))));
     ds.slice(0,60).forEach(d=>list.append(el("button",{class:"np-mi",type:"button",onclick:()=>{ov.remove();onPick(d)}},el("span",{class:"np-ic"},svgI(IC.memo)),el("span",{style:"min-width:0"},dTitle(d),el("span",{class:"dpick-c"},catLabel(d.cat))))));
-    if(!ds.length)list.append(el("div",{class:"np-mh"},"찾는 메모가 없어요"))};
+    if(!ds.length&&!hsOn)list.append(el("div",{class:"np-mh"},"찾는 메모가 없어요"))};
   inp.oninput=draw;draw();
   ov.addEventListener("pointerdown",e=>{if(e.target===ov)ov.remove()});document.body.append(ov)}
 /* 자동 연결: 체크 항목 글(띄어쓰기 무시)에 kw가 있고, make면 '만들기·제조'도 함께 있을 때 → doc(메모) 또는 cat(폴더)을 여는 작은 아이콘 */
@@ -1317,7 +1318,12 @@ const remindFor=(date,t)=>{if(!/(^|[^a-z])out(?![a-z])/i.test(t||""))return null
 const autoDoc=t=>{const s=sq(t);return AUTO_DOC.find(x=>s.includes(x.kw.toLowerCase())&&(!x.make||/만들|제조/.test(s)))||null};
 const openFolder=c=>{location.hash="docs";tab="docs";docCat=c;mView.docs="detail";draw();window.scrollTo(0,0)};
 const dIcon=(t,go,ic)=>el("button",{class:"dlink",type:"button",title:t,"aria-label":t+" 열기",onclick:e=>{e.stopPropagation();go()}},svgI(ic));
+// 메모 연결에서 '회식 칸'을 고르면 docId=HS_LINK → 누르면 근무표 탭 맨 아래 회식 칸으로 이동 (볼 수 있는 사람만 아이콘)
+const HS_LINK="@hoesik";
+const hsCan=()=>can("tab:schedule")&&(isBoss()||!!hsMain().published);
+function goHoesik(){location.hash="schedule";tab="schedule";draw();setTimeout(()=>{const s=document.querySelector(".hs-sec");if(s)s.scrollIntoView({block:"start",behavior:"smooth"})},60)}
 function docChip(n){
+  if(n.docId===HS_LINK)return hsCan()?dIcon("회식 칸",goHoesik,IC.memo):null;
   if(n.docId){const d=S.docs.find(x=>x.id===n.docId);if(d&&docOK(d))return dIcon(dTitle(d),()=>notePage(d),IC.memo)}
   const a=autoDoc(n.text);if(!a)return null;
   if(a.title){
@@ -1344,7 +1350,7 @@ function inlineEdit(li,span,it,colName,opt={}){
     bar.append(el("span",{class:"todo-team nadd-join"},...Wn.map(k=>el("span",{class:"chip on nr-chip",style:`--c:var(--c-${k})`},byKey[k].name)),
       el("button",{class:"np-teambtn",type:"button",onclick:()=>{commit(true);teamPicker(Wn,nx=>W(()=>col(colName).doc(it.id).update({with:nx,editedBy:me,editedAt:now()}),"참여 인원 저장됨"))}},"+ 참여")))}
   if(opt.cmt&&canWrite)bar.append(iconBtn(ICON_CMT,"댓글 쓰기",{class:"ibtn cmt-ib",onclick:()=>{commit(true);opt.cmt.open()}}));
-  if(opt.doc&&S.docs.length){const dl=el("button",{class:"chktog doc-ln",type:"button",onclick:()=>{const q=span.innerText||orig;commit(true);pickDoc(q,d=>W(()=>col(colName).doc(it.id).update({docId:d.id,editedBy:me,editedAt:now()}),"메모 연결됨"))}},it.docId?"메모 바꾸기":"메모 연결");bar.append(dl);
+  if(opt.doc&&(S.docs.length||hsCan()||it.docId)){const dl=el("button",{class:"chktog doc-ln",type:"button",onclick:()=>{const q=span.innerText||orig;commit(true);pickDoc(q,d=>W(()=>col(colName).doc(it.id).update({docId:d.id,editedBy:me,editedAt:now()}),"메모 연결됨"))}},it.docId?"메모 바꾸기":"메모 연결");bar.append(dl);
     if(it.docId)bar.append(el("button",{class:"chktog",type:"button",onclick:()=>{commit(true);W(()=>col(colName).doc(it.id).update({docId:"",editedBy:me,editedAt:now()}),"연결 뺐어요")}},"연결 빼기"))}
   bar.querySelectorAll("button").forEach(b=>{b.addEventListener("mousedown",e=>e.preventDefault());b.addEventListener("pointerdown",e=>e.preventDefault())});
   if(bar.childNodes.length)span.after(bar);
