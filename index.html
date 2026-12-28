@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-28T23:37:51Z";window.__APP_NOTE="회식 사다리를 게임처럼 바꿨어요(지금은 사장님 화면에서만). '게임 테스트'로 미리 볼 수 있어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-28T23:43:43Z";window.__APP_NOTE="사장님이 사다리를 공개하면 직원 화면에서도 게임처럼 움직여요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -3175,7 +3175,10 @@ function hoesikSection(){
     const mk=(t,a,txt)=>{const e=document.createElementNS(NS,t);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));if(txt!=null)e.textContent=txt;svg.append(e);return e};
     K.forEach((k,i)=>{mk("line",{x1:xs(i),y1:top,x2:xs(i),y2:bot,stroke:"var(--muted)","stroke-width":2});
       mk("text",{x:xs(i),y:H0-12,"text-anchor":"middle",fill:lab(i)==="당첨"?"var(--accent)":"var(--muted)","font-size":lab(i)==="당첨"?15:13},lab(i))});
-    if(ready&&L.revealed){(L.rungs||[]).forEach(([y,c])=>mk("line",{x1:xs(c),y1:ys(y),x2:xs(c+1),y2:ys(y),stroke:"var(--muted)","stroke-width":2}));
+    // 공개된 사다리를 이 기기에서 처음 보면 가린 채로 두었다가, 화면에 보일 때 게임으로 공개 (revealAt: 공개 버튼을 누른 시각. 예전 공개분은 없음)
+    const rk=ready&&L.revealed&&L.revealAt?"hs.seen."+L.revealAt:"",seenR=()=>{try{return localStorage.getItem(rk)==="1"}catch(e){return true}};
+    const pendGame=!!rk&&!seenR();
+    if(ready&&L.revealed&&!pendGame){(L.rungs||[]).forEach(([y,c])=>mk("line",{x1:xs(c),y1:ys(y),x2:xs(c+1),y2:ys(y),stroke:"var(--muted)","stroke-width":2}));
       // 당첨으로 가는 길만 그 사람 색으로 (이름·결과 글은 따로 띄우지 않음)
       const wi=K.findIndex((_,i)=>hsTrace(L.rungs,rows,i)===L.win);
       if(wi>=0){let p=wi;const pts=[[xs(p),top]];for(let y=0;y<rows;y++){const r=L.rungs.some(x=>x[0]===y&&x[1]===p)?1:L.rungs.some(x=>x[0]===y&&x[1]===p-1)?-1:0;if(r){pts.push([xs(p),ys(y)]);p+=r;pts.push([xs(p),ys(y)])}}pts.push([xs(p),bot]);
@@ -3209,12 +3212,19 @@ function hoesikSection(){
           if(f>=1){tok.remove();const hc=head.querySelectorAll(".hs-col")[wi];if(hc)hc.classList.add("hs-win");confetti(xs(wi));return}}
         requestAnimationFrame(step)};
       requestAnimationFrame(step)};
+    if(pendGame){let done=false,io=null; // 보일 때 한 번. 앱이 뒤에 있었으면 돌아왔을 때, 다른 게임 중이면 끝난 뒤 다시 그려질 때 시작
+      const inView=()=>{const r=svg.getBoundingClientRect();return r.height>0&&r.top<innerHeight-r.height*.4&&r.bottom>r.height*.4};
+      const go=()=>{if(done||hsAnim||document.hidden||!svg.isConnected)return false;done=true;if(io)io.disconnect();document.removeEventListener("visibilitychange",vis);try{localStorage.setItem(rk,"1")}catch(e){}game(L);return true};
+      const vis=()=>{if(!svg.isConnected){document.removeEventListener("visibilitychange",vis);return}if(!document.hidden&&inView())go()};
+      document.addEventListener("visibilitychange",vis);
+      if(window.IntersectionObserver){io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))go()},{threshold:.6});setTimeout(()=>io.observe(svg),400)}
+      else{const t=setInterval(()=>{if(!svg.isConnected||done){clearInterval(t);return}if(inView()&&go())clearInterval(t)},500)}}
     // 테스트: 사장 화면에서만, 저장 안 함. 진짜 사다리와 다른 임시 사다리로 (진짜 결과는 그대로 비밀)
     const test=boss?el("button",{class:"chktog",type:"button",onclick:()=>game({rows:8,rungs:n>1?hsLadderMake(n):[],win:Math.floor(Math.random()*n)})},"게임 테스트"):null;
     if(test&&!ready)lbox.append(el("div",{class:"hs-acts"},test));
     if(boss&&ready){ // 다시 만들기(공개 전만)·공개
       const make=L.revealed?null:el("button",{class:"chktog",type:"button",onclick:()=>confirmBox("사다리를 새로 만들까요?","새로 만들기",()=>setL({keys:K,rungs:hsLadderMake(n),win:Math.floor(Math.random()*n),rows:8,revealed:false},"사다리 새로 만들었어요"))},"다시 만들기");
-      const rev=el("button",{class:"chktog"+(L.revealed?"":" hs-strong"),type:"button",onclick:()=>{if(L.revealed)return setL({revealed:false},"사다리 가렸어요");game(L,()=>setL({revealed:true},"사다리 공개했어요"))}},L.revealed?"사다리 가리기":"사다리 공개");
+      const rev=el("button",{class:"chktog"+(L.revealed?"":" hs-strong"),type:"button",onclick:()=>{if(L.revealed)return setL({revealed:false},"사다리 가렸어요");const ra=now();try{localStorage.setItem("hs.seen."+ra,"1")}catch(e){}game(L,()=>setL({revealed:true,revealAt:ra},"사다리 공개했어요"))}},L.revealed?"사다리 가리기":"사다리 공개");
       lbox.append(el("div",{class:"hs-acts"},make,rev,test));
     }
   }
