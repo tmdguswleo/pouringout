@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-28T23:43:43Z";window.__APP_NOTE="사장님이 사다리를 공개하면 직원 화면에서도 게임처럼 움직여요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-28T23:49:26Z";window.__APP_NOTE="회식 사다리: 회식장소도 섞이고, 결과는 사장님이 공개할 때 정해져요. 당첨 길은 당첨 글씨 색으로 보여요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -3134,6 +3134,7 @@ const hsCols=m=>m.dates.map((d,i)=>i).filter(i=>!HS_HIDE.includes(m.dates[i]));
 function hsLadderMake(n,rows=8){const r=[];for(let y=0;y<rows;y++){let prev=-2;for(let c=0;c<n-1;c++)if(c!==prev+1&&Math.random()<.45){r.push([y,c]);prev=c}}
   for(let c=0;c<n-1;c++)if(!r.some(x=>x[1]===c)){const ys=[...Array(rows).keys()].filter(y=>!r.some(x=>x[0]===y&&Math.abs(x[1]-c)<=1));if(ys.length)r.push([ys[Math.floor(Math.random()*ys.length)],c])} // 칸마다 가로줄 하나는 꼭
   return r}
+const hsShuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const hsTrace=(rungs,rows,i)=>{let p=i;for(let y=0;y<rows;y++){if(rungs.some(x=>x[0]===y&&x[1]===p))p++;else if(rungs.some(x=>x[0]===y&&x[1]===p-1))p--}return p};
 function hoesikSection(){
   const m=hsMain(),cols=hsCols(m);if(!isBoss()&&!m.published)return null;
@@ -3182,7 +3183,7 @@ function hoesikSection(){
       // 당첨으로 가는 길만 그 사람 색으로 (이름·결과 글은 따로 띄우지 않음)
       const wi=K.findIndex((_,i)=>hsTrace(L.rungs,rows,i)===L.win);
       if(wi>=0){let p=wi;const pts=[[xs(p),top]];for(let y=0;y<rows;y++){const r=L.rungs.some(x=>x[0]===y&&x[1]===p)?1:L.rungs.some(x=>x[0]===y&&x[1]===p-1)?-1:0;if(r){pts.push([xs(p),ys(y)]);p+=r;pts.push([xs(p),ys(y)])}}pts.push([xs(p),bot]);
-        const wc=`var(--c-${K[wi]})`;mk("polyline",{points:pts.map(q=>q.join(",")).join(" "),fill:"none",stroke:wc,"stroke-width":4,"stroke-linejoin":"round","stroke-linecap":"round"});
+        const wc="var(--accent)";mk("polyline",{points:pts.map(q=>q.join(",")).join(" "),fill:"none",stroke:wc,"stroke-width":4,"stroke-linejoin":"round","stroke-linecap":"round"});
         const wt=[...svg.querySelectorAll("text")].find(t=>t.textContent==="당첨");if(wt)wt.setAttribute("fill",wc)}}
     else{mk("rect",{x:12,y:top+12,width:W0-24,height:bot-top-24,rx:10,fill:"var(--line)"});mk("text",{x:W0/2,y:(top+bot)/2+6,"text-anchor":"middle",fill:"var(--muted)","font-size":15},"사다리 공개 전이에요")}
     lbox.append(svg);
@@ -3197,15 +3198,17 @@ function hoesikSection(){
       const wi=K.findIndex((_,i)=>hsTrace(rg,rows,i)===Lg.win);let p=wi;const pts=[[xs(p),top]];
       for(let y=0;y<rows;y++){const r=rg.some(x=>x[0]===y&&x[1]===p)?1:rg.some(x=>x[0]===y&&x[1]===p-1)?-1:0;if(r){pts.push([xs(p),ys(y)]);p+=r;pts.push([xs(p),ys(y)])}}pts.push([xs(p),bot]);pts.reverse();
       const seg=pts.slice(1).map((q,i)=>Math.hypot(q[0]-pts[i][0],q[1]-pts[i][1])),tot=seg.reduce((a,b)=>a+b,0);
-      const wc=`var(--c-${K[wi]})`,D1=n>1?1700:300,D2=900,D3=Math.min(3800,Math.max(1800,tot*6));
+      const GK=Lg.keys&&Lg.keys.length===n?Lg.keys:K,pl=k=>hsDoc(k).place||"",hs=[...head.querySelectorAll(".hs-col .hs-pt")];
+      const setP=ord=>hs.forEach((f,i)=>{f.textContent=pl(ord[i])}),fixP=()=>hs.forEach((f,i)=>setLinked(f,pl(GK[i])));
+      const wc="var(--accent)",D1=n>1?1700:300,D2=900,D3=Math.min(3800,Math.max(1800,tot*6));
       let trail=null,tok=null,last=-1,nextAt=0,t0=null;
       const at=d=>{const o=[pts[0]];let r=d;for(let i=0;i<seg.length;i++){if(r>=seg[i]){o.push(pts[i+1]);r-=seg[i]}else{const f=seg[i]?r/seg[i]:0;o.push([pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]);break}}return o};
       const end=()=>{hsAnim=false;lbox.classList.remove("hs-run");hsRedrawPending=false;setTimeout(()=>{if(!hsAnim){hsRedraw();if(pendingRender)render()}},2500)}; // 결과를 잠깐 보여 준 뒤 원래 화면으로 (테스트는 진짜 사다리로 돌아감)
-      const confetti=x0=>{const cs=["var(--accent)",wc,"var(--red)","var(--muted)"],ps=[...Array(26)].map((_,i)=>({e:mk("rect",{width:6,height:9,rx:1.5,fill:cs[i%4]}),x:x0,y:top+6,vx:(Math.random()-.5)*7,vy:Math.random()*-4-1,r:Math.random()*360,vr:(Math.random()-.5)*24}));
+      const confetti=x0=>{const cs=["var(--accent)","var(--accent)","var(--red)","var(--muted)"],ps=[...Array(26)].map((_,i)=>({e:mk("rect",{width:6,height:9,rx:1.5,fill:cs[i%4]}),x:x0,y:top+6,vx:(Math.random()-.5)*7,vy:Math.random()*-4-1,r:Math.random()*360,vr:(Math.random()-.5)*24}));
         let k=0;const f=()=>{k++;ps.forEach(q=>{q.vy+=.28;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;q.e.setAttribute("transform",`translate(${q.x},${q.y}) rotate(${q.r})`);q.e.setAttribute("opacity",String(Math.max(0,1-k/70)))});if(k<70)requestAnimationFrame(f);else{ps.forEach(q=>q.e.remove());end()}};f()};
       const step=now=>{if(t0==null){t0=now;if(onStart)onStart()}const e=now-t0;
-        if(e<D1){if(now>=nextAt){let j=Math.floor(Math.random()*n);if(n>1&&j===last)j=(j+1)%n;setW(j);last=j;nextAt=now+70+260*(e/D1)}}
-        else if(e<D1+D2){setW(Lg.win);ct.textContent="";const f=(e-D1)/D2;cov.setAttribute("opacity",String(Math.max(0,1-f*2.2)));rl.forEach((l,i)=>l.setAttribute("opacity",String(Math.min(1,Math.max(0,(f-.25)*rl.length*1.4-i*.9)))))}
+        if(e<D1){if(now>=nextAt){let j=Math.floor(Math.random()*n);if(n>1&&j===last)j=(j+1)%n;setW(j);setP(hsShuf(GK));last=j;nextAt=now+70+260*(e/D1)}}
+        else if(e<D1+D2){if(!ct.done){ct.done=1;setW(Lg.win);fixP()}ct.textContent="";const f=(e-D1)/D2;cov.setAttribute("opacity",String(Math.max(0,1-f*2.2)));rl.forEach((l,i)=>l.setAttribute("opacity",String(Math.min(1,Math.max(0,(f-.25)*rl.length*1.4-i*.9)))))}
         else{if(!trail){cov.remove();ct.remove();rl.forEach(l=>l.setAttribute("opacity","1"));setW(Lg.win);tx[Lg.win].setAttribute("fill",wc);
             trail=mk("polyline",{fill:"none",stroke:wc,"stroke-width":4,"stroke-linejoin":"round","stroke-linecap":"round"});tok=mk("circle",{r:9,fill:wc,stroke:"var(--surface)","stroke-width":3})}
           const f=Math.min(1,(e-D1-D2)/D3),o=at(tot*f),c=o[o.length-1];trail.setAttribute("points",o.map(q=>q.join(",")).join(" "));tok.setAttribute("cx",c[0]);tok.setAttribute("cy",c[1]);
@@ -3220,11 +3223,13 @@ function hoesikSection(){
       if(window.IntersectionObserver){io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))go()},{threshold:.6});setTimeout(()=>io.observe(svg),400)}
       else{const t=setInterval(()=>{if(!svg.isConnected||done){clearInterval(t);return}if(inView()&&go())clearInterval(t)},500)}}
     // 테스트: 사장 화면에서만, 저장 안 함. 진짜 사다리와 다른 임시 사다리로 (진짜 결과는 그대로 비밀)
-    const test=boss?el("button",{class:"chktog",type:"button",onclick:()=>game({rows:8,rungs:n>1?hsLadderMake(n):[],win:Math.floor(Math.random()*n)})},"게임 테스트"):null;
+    const test=boss?el("button",{class:"chktog",type:"button",onclick:()=>game({rows:8,keys:hsShuf(K),rungs:n>1?hsLadderMake(n):[],win:Math.floor(Math.random()*n)})},"게임 테스트"):null;
     if(test&&!ready)lbox.append(el("div",{class:"hs-acts"},test));
     if(boss&&ready){ // 다시 만들기(공개 전만)·공개
       const make=L.revealed?null:el("button",{class:"chktog",type:"button",onclick:()=>confirmBox("사다리를 새로 만들까요?","새로 만들기",()=>setL({keys:K,rungs:hsLadderMake(n),win:Math.floor(Math.random()*n),rows:8,revealed:false},"사다리 새로 만들었어요"))},"다시 만들기");
-      const rev=el("button",{class:"chktog"+(L.revealed?"":" hs-strong"),type:"button",onclick:()=>{if(L.revealed)return setL({revealed:false},"사다리 가렸어요");const ra=now();try{localStorage.setItem("hs.seen."+ra,"1")}catch(e){}game(L,()=>setL({revealed:true,revealAt:ra},"사다리 공개했어요"))}},L.revealed?"사다리 가리기":"사다리 공개");
+      const rev=el("button",{class:"chktog"+(L.revealed?"":" hs-strong"),type:"button",onclick:()=>{if(L.revealed)return setL({revealed:false},"사다리 가렸어요");const ra=now();try{localStorage.setItem("hs.seen."+ra,"1")}catch(e){}
+        const Lr={rows:8,keys:hsShuf(K),rungs:n>1?hsLadderMake(n):[],win:Math.floor(Math.random()*n),revealed:true,revealAt:ra}; // 결과는 공개 버튼을 누를 때 정해짐
+        game(Lr,()=>setL(Lr,"사다리 공개했어요"))}},L.revealed?"사다리 가리기":"사다리 공개");
       lbox.append(el("div",{class:"hs-acts"},make,rev,test));
     }
   }
