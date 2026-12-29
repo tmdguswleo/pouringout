@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-28T23:58:34Z";window.__APP_NOTE="사다리를 공개하면 직원들이 앱을 켤 때 팝업으로 보여요. 사장님은 '영상 저장'으로 인스타그램용 영상을 만들 수 있어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-29T00:07:46Z";window.__APP_NOTE="사다리 영상에 날짜별 가능 여부와 회식장소 추천이 함께 나와요. 저장 버튼은 '사진에 저장' 하나로 줄였어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -3141,45 +3141,69 @@ const hsShuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.
 function hsVideo(Lg,isTest){
   if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){alertBox("영상 저장","이 브라우저에서는 영상을 만들 수 없어요. 아이폰 사파리나 크롬에서 해 주세요.");return}
   const GK=Lg.keys,n=GK.length,rows=Lg.rows||8,rg=Lg.rungs||[],pl=k=>hsDoc(k).place||"";if(!n)return;
-  const W=1080,H=1920,X0=100,X1=980,TOP=800,BOT=1620,xs=i=>X0+(X1-X0)/n*(i+.5),ys=y=>TOP+40+(y+.5)*((BOT-TOP-80)/rows);
+  const m=hsMain(),cols=hsCols(m),RS=getComputedStyle(document.documentElement),nameCol=k=>(RS.getPropertyValue("--c-"+k)||"").trim()||"#222222";
+  // 위: 날짜별 가능 여부 + 회식장소 추천 표 / 아래: 사다리
+  const W=1080,H=1920,X0=100,X1=980,TOP=1080,BOT=1700,xs=i=>X0+(X1-X0)/n*(i+.5),ys=y=>TOP+40+(y+.5)*((BOT-TOP-80)/rows);
   const C={bg:"#ffffff",ink:"#222222",ac:"#5b3a29",mu:"#8a8a8a",ln:"#e6e6e6",red:"#d32f2f"},FONT=getComputedStyle(document.body).fontFamily||"sans-serif";
   const wi=GK.findIndex((_,i)=>hsTrace(rg,rows,i)===Lg.win);let p=wi;const pts=[[xs(p),TOP]];
   for(let y=0;y<rows;y++){const r=rg.some(x=>x[0]===y&&x[1]===p)?1:rg.some(x=>x[0]===y&&x[1]===p-1)?-1:0;if(r){pts.push([xs(p),ys(y)]);p+=r;pts.push([xs(p),ys(y)])}}pts.push([xs(p),BOT]);pts.reverse();
   const seg=pts.slice(1).map((q,i)=>Math.hypot(q[0]-pts[i][0],q[1]-pts[i][1])),tot=seg.reduce((a,b)=>a+b,0);
   const at=d=>{const o=[pts[0]];let r=d;for(let i=0;i<seg.length;i++){if(r>=seg[i]){o.push(pts[i+1]);r-=seg[i]}else{const f=seg[i]?r/seg[i]:0;o.push([pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]);break}}return o};
-  const T0=800,D1=n>1?1900:400,D2=1000,D3=Math.min(4200,Math.max(2200,tot*3.6)),D4=1600,D5=2200,END=T0+D1+D2+D3+D4+D5;
-  const cv=el("canvas",{width:W,height:H,class:"hsv-cv"}),g=cv.getContext("2d");
-  const colW=(X1-X0)/n-14;
-  const lines=(t,size)=>{g.font=`${size}px ${FONT}`;if(g.measureText(t).width<=colW)return [t];const ws=t.split(/\s+/),o=[];let cur="";
-    const push=w=>{if(!cur)cur=w;else if(g.measureText(cur+" "+w).width<=colW)cur+=" "+w;else{o.push(cur);cur=w}};
-    ws.forEach(w=>{if(g.measureText(w).width<=colW)push(w);else[...w].forEach(ch=>{if(g.measureText(cur+ch).width<=colW)cur+=ch;else{o.push(cur);cur=ch}})});if(cur)o.push(cur);return o};
-  const fit=t=>{for(let s=46;s>=26;s-=2){const l=lines(t,s);if(l.length<=2)return {l,s}}const l=lines(t,26);return {l:l.slice(0,2),s:26}};
-  const txt=(t,x,y,size,col)=>{g.font=`${size}px ${FONT}`;g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";g.fillText(t,x,y)};
+  const T0=1600,D1=n>1?1900:400,D2=1000,D3=Math.min(4200,Math.max(2200,tot*3.6)),D4=1600,D5=2200,END=T0+D1+D2+D3+D4+D5;
+  const cv=el("canvas",{width:W,height:H,class:"hsv-cv"}),g0=cv.getContext("2d");let g=g0; // g: 지금 그리는 곳 (표는 따로 한 번 그려 둠)
+  // 글자 맞추기: 칸 너비 안에서 줄바꿈(최대 2줄), 넘치면 글자 크기를 줄임
+  const lines=(t,size,maxW)=>{g.font=`${size}px ${FONT}`;if(g.measureText(t).width<=maxW)return [t];const ws=String(t).split(/\s+/),o=[];let cur="";
+    const push=w=>{if(!cur)cur=w;else if(g.measureText(cur+" "+w).width<=maxW)cur+=" "+w;else{o.push(cur);cur=w}};
+    ws.forEach(w=>{if(g.measureText(w).width<=maxW)push(w);else[...w].forEach(ch=>{if(g.measureText(cur+ch).width<=maxW)cur+=ch;else{o.push(cur);cur=ch}})});if(cur)o.push(cur);return o};
+  const fit=(t,maxW,big,small,ml=2)=>{for(let s=big;s>=small;s-=2){const l=lines(t,s,maxW);if(l.length<=ml)return {l,s}}const l=lines(t,small,maxW);return {l:l.slice(0,ml),s:small}};
+  const one=(t,maxW,big,small)=>{for(let s=big;s>small;s--){g.font=`${s}px ${FONT}`;if(g.measureText(t).width<=maxW)return s}return small}; // 한 줄로
+  const txt=(t,x,y,size,col,al)=>{g.font=`${size}px ${FONT}`;g.fillStyle=col;g.textAlign=al||"center";g.textBaseline="middle";g.fillText(t,x,y)};
+  const rr=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)};
+  const colW=(X1-X0)/n-16,labW=(X1-X0)/n-30;
+  // 표는 한 번만 그려 두고 매 장면에 붙임
+  const tb=document.createElement("canvas");tb.width=W;tb.height=TOP;{
+    const draw=()=>{const TX0=50,TX1=1030,NW=150,PW=Math.max(260,TX1-TX0-NW-cols.length*250),DW=(TX1-TX0-NW-PW)/Math.max(1,cols.length),RH=74,HY=300;
+      txt("저녁식사 날짜별 가능 여부",TX0,220,34,C.mu,"left");
+      cols.forEach((ci,j)=>txt(m.dates[ci],TX0+NW+DW*(j+.5),HY,34,C.ink));
+      txt("회식장소 추천",TX0+NW+DW*cols.length+PW/2,HY,one("회식장소 추천",PW-10,32,22),C.ink);
+      HS_VOTE.forEach((k,r)=>{const y=HY+RH*(r+1),d=hsDoc(k),vs=d.votes||{};
+        g.strokeStyle=C.ln;g.lineWidth=2;g.beginPath();g.moveTo(TX0,y-RH/2);g.lineTo(TX1,y-RH/2);g.stroke();
+        txt(byKey[k]?byKey[k].name:k,TX0+6,y,34,nameCol(k),"left");
+        cols.forEach((ci,j)=>{const cx=TX0+NW+DW*(j+.5),cur=vs[ci],bw=Math.min(100,(DW-20)/2),bh=46;
+          [["yes","가능",-1],["no","불가능",1]].forEach(([v,lab,sd])=>{const x=cx+(sd<0?-bw-4:4),on=cur===v,fc=v==="no"?C.red:C.ac;
+            rr(x,y-bh/2,bw,bh,12);if(on){g.fillStyle=fc;g.fill()}else{g.fillStyle=C.bg;g.fill();g.strokeStyle="#d6d6d6";g.lineWidth=2;g.stroke()}
+            txt(lab,x+bw/2,y,one(lab,bw-12,26,18),on?"#ffffff":C.mu)})});
+        const f=fit(pl(k),PW-16,32,22);f.l.forEach((ln,j)=>txt(ln,TX0+NW+DW*cols.length+PW/2,y+(j-(f.l.length-1)/2)*(f.s+4),f.s,C.ink))});
+      const ly=HY+RH*(HS_VOTE.length+.5);g.strokeStyle=C.ln;g.lineWidth=2;g.beginPath();g.moveTo(TX0,ly);g.lineTo(TX1,ly);g.stroke()};
+    g=tb.getContext("2d");draw();g=g0}
   let ord=[...GK],winJ=-1,last=-1,nextAt=0,conf=null;
+  const PS=Math.min(...GK.map(k=>fit(pl(k),colW,44,30,3).s)); // 위 장소 글씨는 모두 같은 크기로
   const frame=e=>{g.fillStyle=C.bg;g.fillRect(0,0,W,H);
-    txt("회식장소 사다리",W/2,400,80,C.ink);txt(isTest?"테스트":"",W/2,500,36,C.mu);
-    // 단계: 섞기(장소·당첨) → 가로줄 → 올라가기 → 색종이 → 결과
+    txt("회식",W/2,120,64,C.ink);if(isTest)txt("테스트",W/2,180,28,C.mu);
+    g.drawImage(tb,0,0);
+    txt("회식장소 사다리",50,TOP-200,34,C.mu,"left");
+    // 단계: 표 보여 주기 → 섞기(장소·당첨) → 가로줄 → 올라가기 → 색종이 → 결과
     const e1=e-T0,climbing=e1>=D1+D2,arrived=e1>=D1+D2+D3;
     if(e1>=0&&e1<D1){if(e>=nextAt){let j=Math.floor(Math.random()*n);if(n>1&&j===last)j=(j+1)%n;winJ=j;last=j;ord=hsShuf(GK);nextAt=e+80+300*(e1/D1)}}
     else if(e1>=D1){winJ=Lg.win;ord=GK}
-    // 위: 회식장소
-    ord.forEach((k,i)=>{const {l,s}=fit(pl(k)),w=arrived&&i===wi,pulse=w?1+.12*Math.max(0,Math.sin(Math.min(1,(e1-D1-D2-D3)/900)*Math.PI*3)):1,sz=Math.round(s*pulse);
-      l.forEach((ln,j)=>txt(ln,xs(i),TOP-60-(l.length-1-j)*(sz+6),sz,w?C.ac:C.ink))});
+    ord.forEach((k,i)=>{const s=PS,la=lines(pl(k),PS,colW),l=la.slice(0,3);if(la.length>3)l[2]=l[2].slice(0,-1)+"…";const w=arrived&&i===wi,pulse=w?1+.12*Math.max(0,Math.sin(Math.min(1,(e1-D1-D2-D3)/900)*Math.PI*3)):1,sz=Math.round(s*pulse);
+      l.forEach((ln,j)=>txt(ln,xs(i),TOP-50-(l.length-1-j)*(sz+6),sz,w?C.ac:C.ink))});
     g.lineCap="round";g.lineJoin="round";
     GK.forEach((_,i)=>{g.strokeStyle=C.mu;g.lineWidth=5;g.beginPath();g.moveTo(xs(i),TOP);g.lineTo(xs(i),BOT);g.stroke()});
     const rf=e1<D1?0:Math.min(1,(e1-D1)/D2);
     rg.forEach(([y,c],i)=>{const a=Math.min(1,Math.max(0,(rf-.25)*rg.length*1.4-i*.9));if(a<=0)return;g.globalAlpha=a;g.strokeStyle=C.mu;g.lineWidth=5;g.beginPath();g.moveTo(xs(c),ys(y));g.lineTo(xs(c+1),ys(y));g.stroke();g.globalAlpha=1});
     const cov=e1<D1?1:Math.max(0,1-rf*2.2);
-    if(cov>0){g.globalAlpha=cov;g.fillStyle=C.ln;g.beginPath();g.roundRect?g.roundRect(X0-40,TOP+24,X1-X0+80,BOT-TOP-48,24):g.rect(X0-40,TOP+24,X1-X0+80,BOT-TOP-48);g.fill();
+    if(cov>0){g.globalAlpha=cov;g.fillStyle=C.ln;rr(X0-40,TOP+24,X1-X0+80,BOT-TOP-48,24);g.fill();
       if(e1<D1)txt(e1<0?"곧 공개돼요":"섞는 중…",W/2,(TOP+BOT)/2,40,C.mu);g.globalAlpha=1}
     if(climbing){const f=Math.min(1,(e1-D1-D2)/D3),o=at(tot*f),c=o[o.length-1];
       g.strokeStyle=C.ac;g.lineWidth=12;g.beginPath();o.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
       if(!arrived){g.fillStyle=C.ac;g.strokeStyle=C.bg;g.lineWidth=8;g.beginPath();g.arc(c[0],c[1],24,0,7);g.fill();g.stroke()}}
-    // 아래: 당첨·다음기회에
-    GK.forEach((_,i)=>{const w=i===winJ;if(winJ<0)return;txt(w?"당첨":"다음기회에",xs(i),BOT+70,w?46:34,w?C.ac:C.mu)});
+    // 아래: 당첨·다음기회에 (칸 너비에 맞춰 한 줄, 좁으면 두 줄로 겹치지 않게)
+    if(winJ>=0)GK.forEach((_,i)=>{const w=i===winJ,t=w?"당첨":"다음기회에",big=w?46:34,sz=one(t,labW,big,22);
+      if(sz>22||w)txt(t,xs(i),BOT+70,sz,w?C.ac:C.mu);else{const s2=one("기회에",labW,30,16);txt("다음",xs(i),BOT+52,s2,C.mu);txt("기회에",xs(i),BOT+52+s2+4,s2,C.mu)}});
     if(arrived){if(!conf)conf=[...Array(70)].map((_,i)=>({x:xs(wi),y:TOP-40,vx:(Math.random()-.5)*26,vy:-Math.random()*22-6,r:Math.random()*6,vr:(Math.random()-.5)*.5,c:[C.ac,C.ac,C.red,C.mu,"#e0b48c"][i%5]}));
       conf.forEach(q=>{q.vy+=1.1;q.x+=q.vx;q.y+=q.vy;q.vx*=.99;q.r+=q.vr;g.save();g.translate(q.x,q.y);g.rotate(q.r);g.fillStyle=q.c;g.fillRect(-9,-14,18,28);g.restore()})}};
-  // 창: 미리보기 + 진행 + 저장 버튼
+  // 창: 미리보기 + 진행 + 사진에 저장
   const st=el("p",{},"영상 만드는 중… 화면을 끄지 말아 주세요."),close=el("button",{class:"btn ghost",type:"button",style:"margin-top:6px"},"닫기");
   const box=el("div",{class:"ap hsv-ap"},el("h4",{},"사다리 영상 저장"),cv,st,close);const ov=el("div",{class:"alertov",role:"dialog","aria-label":"사다리 영상 저장"},box);document.body.append(ov);
   const types=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"],type=types.find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||"";
@@ -3191,9 +3215,10 @@ function hsVideo(Lg,isTest){
     const blob=new Blob(chunks,{type:mt}),file=new File([blob],`회식사다리.${ext}`,{type:mt}),url=URL.createObjectURL(blob);
     st.textContent=ext==="mp4"?"영상이 만들어졌어요.":"영상이 만들어졌어요. (webm 파일이라 인스타그램에 바로 안 올라갈 수 있어요. 아이폰 사파리에서 만들면 mp4로 저장돼요.)";
     const vid=el("video",{src:url,controls:"",playsinline:"",loop:"",class:"hsv-cv"});cv.replaceWith(vid);
-    const share=el("button",{class:"btn",type:"button"},"사진에 저장·공유"),dl=el("button",{class:"btn ghost",type:"button",style:"margin-top:6px",onclick:()=>{const a=el("a",{href:url,download:file.name});document.body.append(a);a.click();a.remove()}},"파일로 내려받기");
-    share.onclick=async()=>{try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});else dl.click()}catch(e){if(e&&e.name!=="AbortError")dl.click()}};
-    close.before(share,dl);close.onclick=()=>{URL.revokeObjectURL(url);ov.remove()}};
+    const dl=()=>{const a=el("a",{href:url,download:file.name});document.body.append(a);a.click();a.remove()}; // 공유 창이 없는 브라우저(맥 등)는 파일로
+    const share=el("button",{class:"btn",type:"button"},"사진에 저장");
+    share.onclick=async()=>{try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]});else dl()}catch(e){if(e&&e.name!=="AbortError")dl()}};
+    close.before(share);close.onclick=()=>{URL.revokeObjectURL(url);ov.remove()}};
   rec.start(500);let t0=null;
   const loop=t=>{if(stopped)return;if(t0==null)t0=t;const e=t-t0;frame(e);if(e<END)requestAnimationFrame(loop);else{try{rec.stop()}catch(x){}}};requestAnimationFrame(loop)}
 const hsTrace=(rungs,rows,i)=>{let p=i;for(let y=0;y<rows;y++){if(rungs.some(x=>x[0]===y&&x[1]===p))p++;else if(rungs.some(x=>x[0]===y&&x[1]===p-1))p--}return p};
