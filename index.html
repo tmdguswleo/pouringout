@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-29T00:07:46Z";window.__APP_NOTE="사다리 영상에 날짜별 가능 여부와 회식장소 추천이 함께 나와요. 저장 버튼은 '사진에 저장' 하나로 줄였어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-29T00:14:52Z";window.__APP_NOTE="사다리 영상을 다크 모드로 바꿨어요."</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -989,7 +989,7 @@ table.oc.hs-t{table-layout:auto}table.oc.hs-t th,table.oc.hs-t td{width:1%;white
 .hs-col{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0;padding:0 3px}.hs-col .hs-nm{font-size:15px}.hs-col .hs-pt{font-size:13px;overflow-wrap:anywhere;min-height:20px}
 
 .hs-col.hs-win .hs-pt{color:var(--accent)}@media (prefers-reduced-motion:no-preference){.hs-col.hs-win .hs-pt{animation:hsPop .5s ease 3}}@keyframes hsPop{50%{transform:scale(1.2)}}.hs-lad.hs-run .hs-acts{pointer-events:none;opacity:.5}
-.hsv-ap,.hs-popap,.hsv-ap .btn,.hs-popap .btn{box-sizing:border-box;min-width:0}.hs-popap .hs-svg,.hs-popap .hs-head{max-width:100%;min-width:0}.hsv-ap{max-width:360px!important}.hsv-cv{display:block;width:100%;max-height:58vh;object-fit:contain;margin:4px auto 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.hsv-ap,.hs-popap,.hsv-ap .btn,.hs-popap .btn{box-sizing:border-box;min-width:0}.hs-popap .hs-svg,.hs-popap .hs-head{max-width:100%;min-width:0}.hsv-ap{max-width:360px!important}.hsv-cv{display:block;width:100%;max-height:58vh;object-fit:contain;margin:4px auto 12px;border:1px solid var(--line);border-radius:10px;background:#121212}
 .hs-popap{max-width:460px!important;padding:16px 12px 12px!important}.hs-popap .hs-lad{text-align:left}.hs-popap h4{font-size:17px}
 .hs-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hs-acts .chktog{padding:4px 10px}.hs-strong{color:var(--accent);border-color:var(--accent)}
 .hs-sec h2{display:flex;align-items:center;justify-content:space-between;gap:8px}.hs-sec h2 .chktog{padding:3px 10px}
@@ -3141,10 +3141,10 @@ const hsShuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.
 function hsVideo(Lg,isTest){
   if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){alertBox("영상 저장","이 브라우저에서는 영상을 만들 수 없어요. 아이폰 사파리나 크롬에서 해 주세요.");return}
   const GK=Lg.keys,n=GK.length,rows=Lg.rows||8,rg=Lg.rungs||[],pl=k=>hsDoc(k).place||"";if(!n)return;
-  const m=hsMain(),cols=hsCols(m),RS=getComputedStyle(document.documentElement),nameCol=k=>(RS.getPropertyValue("--c-"+k)||"").trim()||"#222222";
+  const m=hsMain(),cols=hsCols(m),NC={daseul:"#c993e0",junhyung:"#5cc472",jeonghan:"#6f97f0",wonseok:"#f59a55",woojun:"#e0bb3a",koha:"#bfa98a"},nameCol=k=>NC[k]||"#f0f0f0"; // 영상은 다크 모드 (앱 다크 색 그대로)
   // 위: 날짜별 가능 여부 + 회식장소 추천 표 / 아래: 사다리
   const W=1080,H=1920,X0=100,X1=980,TOP=1080,BOT=1700,xs=i=>X0+(X1-X0)/n*(i+.5),ys=y=>TOP+40+(y+.5)*((BOT-TOP-80)/rows);
-  const C={bg:"#ffffff",ink:"#222222",ac:"#5b3a29",mu:"#8a8a8a",ln:"#e6e6e6",red:"#d32f2f"},FONT=getComputedStyle(document.body).fontFamily||"sans-serif";
+  const C={bg:"#121212",sf:"#1e1e1e",ink:"#f0f0f0",ac:"#d9a77f",aci:"#1b1410",mu:"#9e9e9e",ln:"#333333",bd:"#474747",red:"#ff6b6b"},FONT=getComputedStyle(document.body).fontFamily||"sans-serif";
   const wi=GK.findIndex((_,i)=>hsTrace(rg,rows,i)===Lg.win);let p=wi;const pts=[[xs(p),TOP]];
   for(let y=0;y<rows;y++){const r=rg.some(x=>x[0]===y&&x[1]===p)?1:rg.some(x=>x[0]===y&&x[1]===p-1)?-1:0;if(r){pts.push([xs(p),ys(y)]);p+=r;pts.push([xs(p),ys(y)])}}pts.push([xs(p),BOT]);pts.reverse();
   const seg=pts.slice(1).map((q,i)=>Math.hypot(q[0]-pts[i][0],q[1]-pts[i][1])),tot=seg.reduce((a,b)=>a+b,0);
@@ -3171,8 +3171,8 @@ function hsVideo(Lg,isTest){
         txt(byKey[k]?byKey[k].name:k,TX0+6,y,34,nameCol(k),"left");
         cols.forEach((ci,j)=>{const cx=TX0+NW+DW*(j+.5),cur=vs[ci],bw=Math.min(100,(DW-20)/2),bh=46;
           [["yes","가능",-1],["no","불가능",1]].forEach(([v,lab,sd])=>{const x=cx+(sd<0?-bw-4:4),on=cur===v,fc=v==="no"?C.red:C.ac;
-            rr(x,y-bh/2,bw,bh,12);if(on){g.fillStyle=fc;g.fill()}else{g.fillStyle=C.bg;g.fill();g.strokeStyle="#d6d6d6";g.lineWidth=2;g.stroke()}
-            txt(lab,x+bw/2,y,one(lab,bw-12,26,18),on?"#ffffff":C.mu)})});
+            rr(x,y-bh/2,bw,bh,12);if(on){g.fillStyle=fc;g.fill()}else{g.fillStyle=C.sf;g.fill();g.strokeStyle=C.bd;g.lineWidth=2;g.stroke()}
+            txt(lab,x+bw/2,y,one(lab,bw-12,26,18),on?(v==="no"?"#ffffff":C.aci):C.mu)})});
         const f=fit(pl(k),PW-16,32,22);f.l.forEach((ln,j)=>txt(ln,TX0+NW+DW*cols.length+PW/2,y+(j-(f.l.length-1)/2)*(f.s+4),f.s,C.ink))});
       const ly=HY+RH*(HS_VOTE.length+.5);g.strokeStyle=C.ln;g.lineWidth=2;g.beginPath();g.moveTo(TX0,ly);g.lineTo(TX1,ly);g.stroke()};
     g=tb.getContext("2d");draw();g=g0}
