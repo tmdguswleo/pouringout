@@ -18,6 +18,13 @@ self.addEventListener("fetch", e => {
     )));
     return;
   }
+  // 사다리 알림을 누르고 들어옴(?hs=1): 저장해 둔 화면이 이 기능을 아는 버전이면 기다리지 않고 바로 열고, 새 화면은 뒤에서 받아 둠
+  if (e.request.mode === "navigate" && u.searchParams.get("hs") === "1") {
+    const fresh = fetch("./", { cache: "no-cache" }).then(async r => { if (r.ok) await (await caches.open(CACHE)).put("./", r.clone()); return r; });
+    e.waitUntil(fresh.catch(() => {}));
+    e.respondWith(caches.match("./").then(async c => (c && (await c.clone().text()).includes("function hsFast(")) ? c : fresh.catch(() => c || Response.error())));
+    return;
+  }
   const isPage = e.request.mode === "navigate" || u.pathname.endsWith("/") || u.pathname.endsWith(".html");
   if (isPage) { // 화면: 새 버전 먼저. 인터넷이 느리면 2.5초만 기다리고 저장해 둔 화면으로 바로 열기(새 버전은 받아 두었다가 다음에 열 때 반영)
     let saving = null;
@@ -44,8 +51,14 @@ self.addEventListener("push", e => {
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
-  const url = (e.notification.data && e.notification.data.url) || "./";
+  const hs = e.notification.tag === "hoesik-ladder", url = hs ? "./?hs=1" : (e.notification.data && e.notification.data.url) || "./";
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(ws => {
+    // 사다리: 켜져 있는 앱이면 새로 고치지 않고 바로 창만 띄움. 앱이 대답하지 않으면(예전 버전 등) 아래처럼 다시 엶
+    if (hs && ws.length && "focus" in ws[0]) {
+      const w = ws[0], ch = new MessageChannel(), got = new Promise(r => { ch.port1.onmessage = () => r(true); setTimeout(() => r(false), 700); });
+      const f = w.focus(); w.postMessage({ hs: 1 }, [ch.port2]);
+      return Promise.all([got, f.catch(() => null)]).then(([ok]) => ok ? w : w.navigate ? w.navigate(url).catch(() => {}) : w);
+    }
     for (const w of ws) { if ("focus" in w) { w.navigate && w.navigate(url).catch(() => {}); return w.focus(); } }
     return self.clients.openWindow(url);
   }));

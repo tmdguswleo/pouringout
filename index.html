@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T00:57:27Z";window.__APP_NOTE="회식 사다리: 3·2·1 카운트다운, 더 복잡한 사다리, 공개 예약, 실전 테스트(나만), 다시 보기"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T01:08:23Z";window.__APP_NOTE="사다리 알림을 누르면 로딩 없이 바로 공개 창이 떠요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -992,6 +992,7 @@ table.oc.hs-t{table-layout:auto}table.oc.hs-t th,table.oc.hs-t td{width:1%;white
 .hsv-ap,.hs-popap,.hsv-ap .btn,.hs-popap .btn{box-sizing:border-box;min-width:0}.hs-popap .hs-svg,.hs-popap .hs-head{max-width:100%;min-width:0}.hsv-ap{max-width:360px!important}.hsv-cv{display:block;width:100%;max-height:58vh;object-fit:contain;margin:4px auto 12px;border:1px solid var(--line);border-radius:10px;background:#121212}
 .hs-popap{max-width:460px!important;padding:16px 12px 12px!important}.hs-popap .hs-lad{text-align:left}.hs-popap h4{font-size:17px}
 .hs-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hs-acts .chktog{padding:4px 10px}.hs-strong{color:var(--accent);border-color:var(--accent)}
+.hs-wait{display:grid;place-items:center;aspect-ratio:500/335;background:var(--line);border-radius:10px;color:var(--muted);font-size:14px}
 .hs-time{font:inherit;font-size:20px;color:var(--ink);background:var(--soft);border:0;border-radius:8px;padding:6px 12px;margin:4px 0 10px}
 .hs-sec h2{display:flex;align-items:center;justify-content:space-between;gap:8px}.hs-sec h2 .chktog{padding:3px 10px}
 @media (max-width:600px){section.mini h2{font-size:16px}}
@@ -1984,7 +1985,9 @@ async function webInit(){
   // 로그인된 기기: 지난번 계정으로 저장해 둔 데이터를 먼저 보여 주고, 계정 확인(my_status)은 뒤에서
   let fastKey="";try{fastKey=localStorage.getItem("pn.uid")||""}catch(e){}
   if(session&&fastKey&&byKey[fastKey]){myUid=fastKey;ownerFlag=fastKey==="seunghyun";let saved="";try{saved=localStorage.getItem("pn.login")||""}catch(e){}
-    me=ownerFlag&&byKey[saved]?saved:fastKey;if(window.__updMe)__updMe();await loadCache(fastKey);render()}
+    me=ownerFlag&&byKey[saved]?saved:fastKey;if(window.__updMe)__updMe();const had=await loadCache(fastKey);render();
+    const q=/[?&]hs=1/.test(location.search);if(q)try{history.replaceState(null,"",location.pathname+location.search.replace(/([?&])hs=1&?/,"$1").replace(/[?&]$/,"")+location.hash)}catch(e){}
+    if(had)hsFast(q)} // 권한 설정까지 저장돼 있을 때만 (없으면 다 받은 뒤)
   if(session){const s=(await sb.rpc("my_status")).data;const row=s&&s[0];
     if(!row){await sb.auth.signOut();me="";}
     else if(row.must_change){me="";pinSheet(row.key,false,"")}
@@ -3326,7 +3329,7 @@ function hoesikSection(pop){ // pop: 공개 팝업 안에 넣을 사다리만
       const end=()=>{hsAnim=false;lbox.classList.remove("hs-run");hsRedrawPending=false;setTimeout(()=>{if(!hsAnim){hsRedraw();if(pendingRender)render()}},2500)}; // 결과를 잠깐 보여 준 뒤 원래 화면으로 (테스트는 진짜 사다리로 돌아감)
       const confetti=x0=>{const cs=["var(--accent)","var(--accent)","var(--red)","var(--muted)"],ps=[...Array(26)].map((_,i)=>({e:mk("rect",{width:6,height:9,rx:1.5,fill:cs[i%4]}),x:x0,y:top+6,vx:(Math.random()-.5)*7,vy:Math.random()*-4-1,r:Math.random()*360,vr:(Math.random()-.5)*24}));
         let k=0;const f=()=>{k++;ps.forEach(q=>{q.vy+=.28;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;q.e.setAttribute("transform",`translate(${q.x},${q.y}) rotate(${q.r})`);q.e.setAttribute("opacity",String(Math.max(0,1-k/70)))});if(k<70)requestAnimationFrame(f);else{ps.forEach(q=>q.e.remove());end()}};f()};
-      const step=now=>{if(t0==null){t0=now;if(onStart)onStart()}const e=now-t0-HS_CD;
+      const step=now=>{if(t0==null){t0=now;if(onStart)onStart()}const e=now-t0-HS_CD;if(!svg.isConnected){end();return} // 창을 닫으면 바로 끝냄
         if(e<0){const c=hsCount(e+HS_CD),fs=80*c.scale;cn.textContent=c.num;cn.setAttribute("font-size",fs);cn.setAttribute("y",my+fs*.36);cn.setAttribute("opacity",c.op);ring.setAttribute("stroke-dashoffset",CR*c.f);requestAnimationFrame(step);return}
         if(cn.isConnected){cn.remove();ring.remove();ct.textContent="섞는 중…"}
         if(e<D1){if(now>=nextAt){let j=Math.floor(Math.random()*n);if(n>1&&j===last)j=(j+1)%n;setW(j);setP(hsShuf(GK));last=j;nextAt=now+70+260*(e/D1)}}
@@ -3342,7 +3345,7 @@ function hoesikSection(pop){ // pop: 공개 팝업 안에 넣을 사다리만
       const go=()=>{if(done||hsAnim||document.hidden||!svg.isConnected||seenR()||(!pop&&document.querySelector(".hs-pop")))return false;done=true;if(io)io.disconnect();document.removeEventListener("visibilitychange",vis);try{localStorage.setItem(rk,"1")}catch(e){}game(L);return true};
       const vis=()=>{if(!svg.isConnected){document.removeEventListener("visibilitychange",vis);return}if(!document.hidden&&inView())go()};
       document.addEventListener("visibilitychange",vis);
-      if(window.IntersectionObserver){io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))go()},{threshold:.6});setTimeout(()=>io.observe(svg),400)}
+      if(window.IntersectionObserver){io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))go()},{threshold:.6});setTimeout(()=>io.observe(svg),pop?0:400)}
       else{const t=setInterval(()=>{if(!svg.isConnected||done){clearInterval(t);return}if(inView()&&go())clearInterval(t)},500)}}
     // 테스트: 사장 화면에서만, 저장 안 함. 진짜 사다리와 다른 임시 사다리로 (진짜 결과는 그대로 비밀)
     const again=ready&&L.revealed?el("button",{class:"chktog",type:"button",onclick:()=>{try{if(rk)localStorage.setItem(rk,"1")}catch(e){}game(L)}},"다시 보기"):null; // 공개된 뒤 누구나 다시 돌려 보기 (결과는 같음)
@@ -3370,15 +3373,24 @@ function hoesikSection(pop){ // pop: 공개 팝업 안에 넣을 사다리만
   return el("section",{class:"mini hs-sec"},el("h2",{},el("span",{class:"hs-ttl"},"회식",el("span",{class:"hs-free"},"필참이 아니니 자유롭게 참여해 주세요."),tag),pub),card);
 }
 // 사장이 사다리를 공개하면(revealAt) 이 기기에서 아직 안 봤을 때 앱을 켜면 팝업으로 게임을 보여 줌 (한 번)
-function hsPopCheck(){hsTimer();if(!loaded||!me||document.hidden||document.querySelector(".hs-pop"))return;
-  const m=hsMain(),L=hsShown();if(!L||!L.revealed||!L.revealAt||(!isBoss()&&!m.published)||!can("tab:schedule"))return;
-  try{if(localStorage.getItem("hs.seen."+L.revealAt)==="1")return}catch(e){return}
-  if(hsAnim||document.querySelector(".alertov")){clearTimeout(hsPopCheck._t);hsPopCheck._t=setTimeout(hsPopCheck,3000);return} // 다른 창·게임이 끝나면 다시
+const hsWant=()=>{if(!me)return null;const m=hsMain(),L=hsShown();if(!L||!L.revealed||!L.revealAt||(!isBoss()&&!m.published)||!can("tab:schedule"))return null; // 이 기기에서 아직 안 본 공개
+  try{return localStorage.getItem("hs.seen."+L.revealAt)==="1"?null:L}catch(e){return null}};
+/* 알림을 누르고 들어오면 바로: 다른 데이터를 기다리지 않고 회식 데이터만 먼저 받아 창을 띄움. 받는 동안은 같은 모양의 창을 먼저 보여 줌.
+   결과는 꼭 서버에서 막 받은 것으로 (휴대폰에 저장된 예전 결과로 시작하지 않게) */
+async function hsFast(hint){if(!WEB||!db||!me||document.hidden||hsFast._b||hsAnim||document.querySelector(".hs-pop"))return;hsFast._b=true;let wait=null,ok=false;
+  try{if(hsWant()||hint){wait=el("div",{class:"alertov hs-pop",role:"dialog","aria-label":"회식장소 사다리 공개"},el("div",{class:"ap hs-popap"},el("h4",{},"회식장소 사다리 공개!"),el("div",{class:"hs-wait"},"곧 공개돼요"),el("button",{class:"btn ghost",type:"button",style:"margin-top:10px",onclick:()=>{wait.remove();wait.shut=true}},"닫기")));document.body.append(wait)}
+    const r=await Promise.race([db.collection("hoesik").limit(20).get(),new Promise(x=>setTimeout(x,6000))]);
+    if(r&&!(PENDING.hoesik&&PENDING.hoesik.size)){S.hoesik=r.docs.map(d=>({id:d.id,...(d.data()||{})}));patchMerge("hoesik");ok=true}}catch(e){}
+  hsFast._b=false;const shut=wait&&wait.shut;if(wait)wait.remove();if(ok&&!shut)hsPopCheck(true)}
+// 알림을 눌렀을 때 앱이 이미 켜져 있으면 새로 고치지 않고 서비스 워커가 이 신호만 보냄
+try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.hs&&me){if(e.ports&&e.ports[0])e.ports[0].postMessage("ok");setTimeout(()=>hsFast(false),0)}})}catch(e){}
+function hsPopCheck(now){hsTimer();if((!loaded&&now!==true)||!me||document.hidden||hsFast._b||document.querySelector(".hs-pop")||!hsWant())return;
+  if(hsAnim){clearTimeout(hsPopCheck._t);hsPopCheck._t=setTimeout(()=>hsPopCheck(now),1000);return} // 다른 게임이 끝나면 다시
   const lad=hoesikSection(true);if(!lad)return;
   const ov=el("div",{class:"alertov hs-pop",role:"dialog","aria-label":"회식장소 사다리 공개"},el("div",{class:"ap hs-popap"},el("h4",{},"회식장소 사다리 공개!"),lad,
     el("button",{class:"btn",type:"button",style:"margin-top:10px",onclick:()=>{ov.remove();goHoesik()}},"회식 칸 보기"),el("button",{class:"btn ghost",type:"button",style:"margin-top:6px",onclick:()=>ov.remove()},"닫기")));
   document.body.append(ov)}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(hsDue(hsEv("ev_main"))||hsTestOn())hsRedraw();setTimeout(hsPopCheck,1500)}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(hsDue(hsEv("ev_main"))||hsTestOn())hsRedraw();if(WEB)hsFast(false);else setTimeout(hsPopCheck,300)}});
 /* ---------- koha 스케줄: monthnotes/koha {entries:[{date,store,start,end}]} ---------- */
 const kohaDoc=()=>S.monthnotes.find(x=>x.id==="koha")||{};
 const toMin=t=>{const [h,m]=String(t||"").split(":").map(Number);return h*60+(m||0)};
@@ -5308,9 +5320,9 @@ function subAll(){
       SRV[name]=new Map(snap.docs.map(d=>[d.id,d.data()||{}])); // 되돌리기용: 앱이 미리 바꿔 둔 화면 값이 아닌 서버 값
       for(const k of [...KNOWN.keys()])if(k.startsWith(name+"/"))KNOWN.delete(k); // 서버 값이 왔으니 그걸 믿음
       if(name==="dayoffs"&&window.__hopeCalDraw)try{window.__hopeCalDraw()}catch(e){}
-      if(first){first=false;ready++;if(ready===total){loaded=true;clearTimeout(timer);setStatus("실시간 동기화 중");setTimeout(notifyAsk,700);setTimeout(hcCheck,1800);setTimeout(hsPopCheck,2500)}}
+      if(first){first=false;ready++;if(ready===total){loaded=true;clearTimeout(timer);setStatus("실시간 동기화 중");setTimeout(notifyAsk,700);setTimeout(hcCheck,1800);setTimeout(hsPopCheck,50)}}
       if(loaded&&(name==="notices"||ready===total))setTimeout(healAutoOut,1500);
-      if(loaded&&name==="hoesik")setTimeout(hsPopCheck,1200); // 켜 둔 동안 공개되면 바로 팝업
+      if(loaded&&name==="hoesik")setTimeout(hsPopCheck,50); // 켜 둔 동안 공개되면 바로 팝업
       if(loaded&&name==="monthnotes")setTimeout(hcCheck,1500); // 보건증 설정·갱신 기록이 바뀌면 바로 반영
       if(name==="comments")CMT_HOOKS.forEach(f=>{try{f()}catch(e){}});
       if(name==="hoesik"&&loaded){saveCacheSoon();hsRedraw();return} // 회식은 그 칸만 다시 그림
