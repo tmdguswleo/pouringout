@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T12:56:18Z";window.__APP_NOTE="공감을 누를 때 깜빡이던 것을 고쳤어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T13:06:26Z";window.__APP_NOTE="글과 댓글은 왼쪽으로 밀면 휴지통이 나와요 (× 버튼은 없앴어요)"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -376,7 +376,9 @@ html[data-theme="dark"] .edt:empty::before{color:#474747}
 .cmt-who{flex:0 0 auto;white-space:nowrap}
 .cmt-t{flex:1 1 auto;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
 .list li.done .cmt-t{color:var(--muted)}
-.cmt-x{font-size:14px;padding:0 3px;align-self:center}
+.swd{touch-action:pan-y}.swp{position:relative;overflow:visible!important}.swclip{overflow-x:clip}
+.sw-del{position:absolute;left:100%;top:0;bottom:0;width:60px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}.sw-del span{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#ff3b30;color:#fff}.sw-del svg{width:19px;height:19px}
+.cmt>.sw-del{width:50px;top:-4px;bottom:-4px}.cmt>.sw-del span{width:27px;height:27px}.cmt>.sw-del svg{width:15px;height:15px}
 .cmt-rxb{flex:0 0 auto;border:0;background:none;color:var(--muted);line-height:0;padding:4px 3px;margin:-2px 0;cursor:pointer;align-self:center}
 /* 댓글을 쓰거나 고치는 동안에는 공감을 누를 수 없음 */
 body:has(.cmt-inp:focus,.cmt-ed:focus) .cmt-rxb{visibility:hidden}body:has(.cmt-inp:focus,.cmt-ed:focus) .cmt-rc,body:has(.cmt-inp:focus,.cmt-ed:focus) .cmt-pick{pointer-events:none}
@@ -775,7 +777,7 @@ button{-webkit-tap-highlight-color:transparent}
 .cl-head.ord-h{height:44px;box-sizing:border-box;padding:0 12px;margin:0;width:100%;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:var(--ink);cursor:pointer}
 .ord-row .chk{width:20px;height:20px;margin-right:2px}
 .ord-row{height:54px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line);font-size:14px;line-height:1;white-space:nowrap;overflow:hidden}
-.ord-today .ord-row{padding:0 4px 0 12px}.ord-row .ord-x{flex:none;width:28px;height:28px;padding:0;margin:0}.ord-row .ord-tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}.ord-row .ord-t,.ord-row .ord-by{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15}.ord-row .ord-by{margin-left:0;font-size:12px}
+.ord-today .ord-row{padding:0 4px 0 12px}.ord-row .ord-tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}.ord-row .ord-t,.ord-row .ord-by{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15}.ord-row .ord-by{margin-left:0;font-size:12px}
 .list.ord-today-list>li:last-child{border-bottom:1px solid var(--line)} /* 마지막 품목 아래(+ 위) 구분선 */
 .ord-today+.plusbtn,.ord-today-list+.plusbtn{height:40px;box-sizing:border-box;padding:0;border-top:0;margin-top:0;line-height:40px}
 .ord-today-list.list>li{height:54px;min-height:54px;box-sizing:border-box;gap:6px;align-items:center;padding:0 4px 0 12px;overflow:hidden;white-space:nowrap}
@@ -1201,33 +1203,29 @@ async function delCommentsOf(pc,pid){for(const c of cmtsOf(pc,pid))await col("co
 // 댓글 칸: 목록 + (열면) 쓰는 줄. opt.always: 댓글이 없어도 + 를 보여 줌(메모 화면)
 function cmtBox(pc,pid,opt={}){
   const box=el("div",{class:"cmts"+(opt.always?" cmts-note":"")}),list=el("div",{class:"cmt-list"}),wrap=el("div",{class:"cmt-add"});let inp=null,rxOpen="",rxMore=false;
-  const plus=el("button",{class:"cmt-plus",type:"button","aria-label":"댓글 쓰기"});plus.innerHTML=ICON_CMT; // 댓글 더 쓰기: 마지막 댓글 줄 × 앞의 말풍선
+  const plus=el("button",{class:"cmt-plus",type:"button","aria-label":"댓글 쓰기"});plus.innerHTML=ICON_CMT; // 댓글 더 쓰기: 마지막 댓글 줄 끝의 말풍선
   const hd=opt.always?el("div",{class:"cmt-h","aria-label":"댓글"},svgI(ICON_CMT)):null;if(hd)box.append(hd);box.append(list,wrap,plus);
   const rxOff=e=>{if(box.isConnected&&e.target.closest&&e.target.closest(".cmt-pick,.cmt-rxb,.cmt-rc"))return;document.removeEventListener("pointerdown",rxOff,true);if(rxOpen){rxOpen="";if(box.isConnected)drawList()}}; // 바깥을 누르면 공감 고르기 닫음
-  // 댓글 줄의 ×를 원래 글의 × 글자 끝선에 맞춤 (댓글 칸 오른쪽을 그만큼 넓힘)
-  const align=()=>{const li=box.closest("li"),xb=li&&[...li.children].find(c=>c.classList&&c.classList.contains("x"));box.style.marginRight="";if(!xb||!box.isConnected||!box.offsetParent)return;
-    const cx=list.querySelector(".cmt-x"),pr=e=>parseFloat(getComputedStyle(e).paddingRight)||0;
-    const d=xb.getBoundingClientRect().right-pr(xb)+(cx?pr(cx):0)-box.getBoundingClientRect().right;if(Math.abs(d)>.5)box.style.marginRight=-d+"px"};
+  ["pointerdown","wheel"].forEach(t=>box.addEventListener(t,e=>{e._sw=true},{passive:true})); // 댓글을 밀 때 원래 글까지 밀리지 않게
   box.addEventListener("click",e=>e.stopPropagation()); // 댓글을 눌러도 원래 글 고치기로 넘어가지 않게
   let editing=false;
   const editCmt=(c0,t)=>{if(editing)return;const c=S.comments.find(x=>x.id===c0.id)||c0;editing=true;const old=c.text||"";t.textContent=old;t.contentEditable="plaintext-only";if(t.contentEditable!=="plaintext-only")t.contentEditable="true";t.classList.add("cmt-ed");t.focus();
     const r=document.createRange();r.selectNodeContents(t);r.collapse(false);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
     t.onkeydown=e=>{if(e.isComposing)return;if(e.key==="Enter"){e.preventDefault();t.blur()}else if(e.key==="Escape"){t.textContent=old;t.blur()}};
     t.onblur=()=>{t.onblur=t.onkeydown=null;t.contentEditable="false";t.classList.remove("cmt-ed");editing=false;sig0="";const v=t.textContent.replace(/\u00a0/g," ").trim();
-      if(!v||v===old){drawList();return} // 비우면 그대로 (지우기는 ×)
+      if(!v||v===old){drawList();return} // 비우면 그대로 (지우기는 밀어서)
       const cur=S.comments.find(x=>x.id===c.id)||c,prev={...cur},upd={text:v,editedBy:me,editedAt:now()};Object.assign(cur,upd);drawList();
       W(()=>col("comments").doc(c.id).update(upd),"댓글 고쳤어요").then(ok=>{if(!ok){const c1=S.comments.find(x=>x.id===c.id)||cur;Object.keys(upd).forEach(k=>{if(k in prev)c1[k]=prev[k];else delete c1[k]});cmtChanged()}})}};
   let sig0="";
   const drawList=()=>{if(editing)return;const cs=cmtsOf(pc,pid),sig=JSON.stringify([cs.map(c=>[c.id,c.text,c.by,c.createdAt,c.editedBy,c.editedAt,[...rxOf(c)]]),rxOpen,rxMore,!!inp,canWrite,me]);if(sig===sig0&&list.childNodes.length)return;sig0=sig; // 바뀐 것이 없으면 그대로 둠 (깜빡임 방지)
     list.textContent="";box.classList.toggle("has",cs.length>0);
-    cs.forEach(c=>{const x=canWrite&&(c.by===me||isBoss())?el("button",{class:"x cmt-x",type:"button","aria-label":"댓글 삭제"},"×"):null;
-      if(x)x.onclick=()=>{if(armX(x))W(()=>col("comments").doc(c.id).delete(),"댓글 지웠어요").then(ok=>{if(ok){S.comments=S.comments.filter(y=>y.id!==c.id);cmtChanged()}})};
+    cs.forEach(c=>{const mine=canWrite&&(c.by===me||isBoss()),del=()=>W(()=>col("comments").doc(c.id).delete(),"댓글 지웠어요").then(ok=>{if(ok){S.comments=S.comments.filter(y=>y.id!==c.id);cmtChanged()}});
       const t=el("span",{class:"cmt-t"});setCmtText(t,c.text||"");
-      if(x)t.onclick=e=>{if(e.target.closest("a"))return;editCmt(c,t)}; // 내 댓글(사장은 모두): 글을 누르면 그 자리에서 고침
+      if(mine)t.onclick=e=>{if(e.target.closest("a"))return;editCmt(c,t)}; // 내 댓글(사장은 모두): 글을 누르면 그 자리에서 고침
       // 기록 보기(눈)를 켜면: 쓴 시간 · 수정 시간 (남이 고쳤으면 그 이름도)
       const ed=c.editedAt?` · ${c.editedBy&&c.editedBy!==c.by&&fwho(c.editedBy)?fwho(c.editedBy)+" ":""}수정 ${hm(c.editedAt)}`:"";
       const at=el("span",{class:"by attr cmt-at"},hm(c.createdAt)+ed);
-      list.append(el("div",{class:"cmt"},el("span",{class:"cmt-who",style:`color:var(--c-${c.by})`},who(c.by)||"?"),t,at,canWrite&&me?el("button",{class:"cmt-rxb",type:"button","aria-label":"공감하기","aria-expanded":String(rxOpen===c.id),onclick:()=>{const on=rxOpen!==c.id;rxOpen=on?c.id:"";rxMore=false;document.removeEventListener("pointerdown",rxOff,true);if(on)document.addEventListener("pointerdown",rxOff,true);drawList()}},svgI(ICON_SMILE)):null,x));
+      const rw=el("div",{class:"cmt"},el("span",{class:"cmt-who",style:`color:var(--c-${c.by})`},who(c.by)||"?"),t,at,canWrite&&me?el("button",{class:"cmt-rxb",type:"button","aria-label":"공감하기","aria-expanded":String(rxOpen===c.id),onclick:()=>{const on=rxOpen!==c.id;rxOpen=on?c.id:"";rxMore=false;document.removeEventListener("pointerdown",rxOff,true);if(on)document.addEventListener("pointerdown",rxOff,true);drawList()}},svgI(ICON_SMILE)):null);if(mine)swipeDel(rw,del,"댓글 삭제");list.append(rw);
       if(emoOnly(c.text))t.classList.add("cmt-big");
       const rx=rxOf(c),pick=e=>{rxOpen="";document.removeEventListener("pointerdown",rxOff,true);setRx(c.id,e)};
       if(rxOpen===c.id){const b=(e,n)=>el("button",{class:"cmt-pe",type:"button","aria-label":n+" 공감","aria-pressed":String((rx.get(e)||[]).includes(me)),onclick:()=>pick(e)},emoSvg(e)),names=RX.map(emoName);
@@ -1235,8 +1233,8 @@ function cmtBox(pc,pid,opt={}){
         list.append(pk);if(rxMore)requestAnimationFrame(()=>pk.scrollIntoView({block:"nearest"}))}
       if(rx.size)list.append(el("div",{class:"cmt-rx"},...[...rx].map(([e,ks])=>el("button",{class:"cmt-rc"+(ks.includes(me)?" on":""),type:"button","aria-label":`${emoName(e)} ${ks.length}`,onclick:()=>pick(e)},emoSvg(e),String(ks.length)))))});
     plus.hidden=!canWrite||!!inp||!(opt.always||cs.length);
-    const last=[...list.querySelectorAll(".cmt")].pop();if(last){const lx=last.querySelector(".cmt-x");last.insertBefore(plus,lx)}else box.append(plus); // 말풍선: 마지막 댓글의 × 앞 (댓글이 없으면 맨 아래)
-    if(hd)hd.hidden=!cs.length;requestAnimationFrame(align)};
+    const last=[...list.querySelectorAll(".cmt")].pop();if(last)last.append(plus);else box.append(plus); // 말풍선: 마지막 댓글의 오른쪽 끝 (댓글이 없으면 맨 아래)
+    if(hd)hd.hidden=!cs.length};
   const open=()=>{if(!canWrite||!db){flash("보기 전용 계정이에요",true);return}if(inp){inp.focus();return}
     inp=el("input",{type:"text",class:"cmt-inp","aria-label":"댓글 쓰기",enterkeyhint:"send"});const me0=inp;
     const send=()=>{const t=me0.value.replace(/\u00a0/g," ").trim();if(!t)return;me0.value="";addComment(pc,pid,t).then(ok=>{if(ok)return;if(inp===me0&&!me0.value)me0.value=t;else{open();if(inp&&!inp.value)inp.value=t}})}; // 저장 실패: 쓴 글을 다시 입력칸에
@@ -2433,11 +2431,9 @@ function checkList(items,{colName,emptyText,placeholder,base,showBy=true,showReq
     const at=attrib(it,{createdWord:showReq?"요청":"작성"});
     if(showBy&&it.done&&fwho(it.doneBy)){const d=el("span",{},` · ${fwho(it.doneBy)} ${doneWord}${it.doneAt?" "+hm(it.doneAt):""}`);if(at)at.append(d);else txt.append(el("div",{class:"by attr"},d))}
     if(at) txt.append(at);
-    const x=el("button",{class:"x","aria-label":"삭제",title:"삭제"},"×");
-    x.onclick=()=>W(()=>col(colName).doc(it.id).delete(),"삭제됨");
-    // 참여 인원: 글 오른쪽 × 바로 옆에 작은 색 이름 (고르기는 새 할 일 쓰는 칸의 '+ 참여')
+    // 참여 인원: 글 오른쪽에 작은 색 이름 (고르기는 새 할 일 쓰는 칸의 '+ 참여')
     const jb=join&&W2.length?el("span",{class:"todo-team li-team"},...W2.map(k=>el("span",{class:"chip on nr-chip",style:`--c:var(--c-${k})`},byKey[k].name))):null;
-    const li=el("li",{class:it.done?"done":""},cb,txt,jb,x);li._it=it;li._grp=it.done?null:"u";inlineEdit(li,sp,it,colName,{media,join});ul.append(li);
+    const li=el("li",{class:it.done?"done":""},cb,txt,jb);if(canWrite)swipeDel(li,()=>W(()=>col(colName).doc(it.id).delete(),"삭제됨"));li._it=it;li._grp=it.done?null:"u";inlineEdit(li,sp,it,colName,{media,join});ul.append(li);
   });
   if(sorted.length){card.append(ul);enableDrag(ul,colName)}
   const inp=el("input",{type:"text",placeholder:placeholder||"새 항목 추가","aria-label":placeholder||"새 항목"});
@@ -2579,8 +2575,8 @@ function vToday(root){setTimeout(sweepToday,800);
         cb.onchange=()=>fastSave("orders",[o.id],doneP(cb.checked),cb.checked?"주문 완료":"요청으로 되돌림");return cb};
       const head=el("button",{class:"cl-head ord-h",type:"button","aria-label":`${STORES[st]} 발주 보기`,onclick:()=>{location.hash="order"}},el("span",{class:"pill "+st},STORES[st]),el("span",{class:"meta"},`${its.filter(o=>!o.done).length}건`));
       const ul=el("ul",{class:"list ord-today-list"});
-      Array.from({length:nRows},(_,i)=>{const o=its[i];const li=el("li",{class:"ord-it ord-row"},o?ordCb(o):null,o?el("div",{class:"ord-tx"},el("span",{class:"ord-t"},orderLabel(o)),el("span",{class:"ord-by"},[who(o.by),o.createdAt?hm(o.createdAt):""].filter(Boolean).join(" · "))):null,
-        o&&canWrite&&(isBoss()||o.by===me)?el("button",{class:"x ord-x",type:"button","aria-label":`${orderLabel(o)} ${o.done?"지우기":"요청 취소"}`,title:o.done?"지우기":"요청 취소",onclick:()=>W(()=>col("orders").doc(o.id).delete(),o.done?"지웠어요":"요청 취소함").then(ok=>{if(ok)optimisticDrop("orders",o.id)})},"×"):null);
+      Array.from({length:nRows},(_,i)=>{const o=its[i];const li=el("li",{class:"ord-it ord-row"},o?ordCb(o):null,o?el("div",{class:"ord-tx"},el("span",{class:"ord-t"},orderLabel(o)),el("span",{class:"ord-by"},[who(o.by),o.createdAt?hm(o.createdAt):""].filter(Boolean).join(" · "))):null);
+        if(o&&canWrite&&(isBoss()||o.by===me))swipeDel(li,()=>W(()=>col("orders").doc(o.id).delete(),o.done?"지웠어요":"요청 취소함").then(ok=>{if(ok)optimisticDrop("orders",o.id)}),`${orderLabel(o)} ${o.done?"지우기":"요청 취소"}`);
         if(o&&!o.done){li._it=o;li._grp=st}ul.append(li)});
       const todayBox=el("div",{class:"ord-today"},head,ul,el("button",{class:"plusbtn",type:"button","aria-label":`${STORES[st]} 발주 요청하기`,onclick:()=>openOrderSheet(st)},"+"));
       two.append(el("div",{class:"cl-col"},todayBox));if(canWrite&&its.filter(o=>!o.done).length>1)enableDrag(ul,"orders","ord_"+st)});
@@ -2627,7 +2623,7 @@ function enableDrag(ul,colOf,ordKey="ord"){
     li.addEventListener("touchmove",e=>{if(drag)e.preventDefault()},{passive:false});
     li.addEventListener("contextmenu",e=>{if(drag||t)e.preventDefault()});
     const cancelT=()=>{clearTimeout(t);t=null};
-    li.addEventListener("pointerdown",e=>{if(e.button>0||li.classList.contains("editing")||e.target.closest("input,button,a,img,video,.iedit-bar"))return;
+    li.addEventListener("pointerdown",e=>{if(e.button>0||li.classList.contains("editing")||e.target.closest("input,button,a,img,video,.iedit-bar,.cmts"))return;
       sx=e.clientX;sy=e.clientY;cancelT();const pid=e.pointerId;t=setTimeout(()=>{t=null;start(pid)},450)});
     // 컴퓨터(마우스·트랙패드): 꾹 누르기 전이라도 눌러서 위아래로 끌면 바로 옮기기 시작
     li.addEventListener("pointermove",e=>{if(t&&mouseDragGo(e,sx,sy)){cancelT();start(e.pointerId)}else if(t&&Math.hypot(e.clientX-sx,e.clientY-sy)>8)cancelT();if(drag)move(e)});
@@ -2645,9 +2641,30 @@ function enableDrag(ul,colOf,ordKey="ord"){
       ul.insertBefore(li,to<i?sibs[to]:sibs[to].nextSibling);
       W(()=>Promise.all(arr.map((it,k)=>it[ordKey]===k?null:col(it._col||colOf).doc(it.id).update({[ordKey]:k}))),"순서 바꿨어요")}
   })}
-// × 두 번 누르기: 처음 누르면 주황색(지울 준비), 3초 안에 한 번 더 누르면 지움
-function armX(x){if(x.classList.contains("arm")){clearTimeout(x._armT);x.classList.remove("arm");x.setAttribute("aria-label","삭제");return true}
-  x.classList.add("arm");x.setAttribute("aria-label","한 번 더 누르면 삭제");clearTimeout(x._armT);x._armT=setTimeout(()=>{x.classList.remove("arm");x.setAttribute("aria-label","삭제")},3000);return false}
+/* 글·댓글 줄을 오른쪽→왼쪽으로 밀면 휴지통이 나옴, 누르면 fn (× 버튼 대신). 줄을 감싸지 않고 줄 안에 휴지통을 두어 순서 바꾸기(enableDrag)와 같이 씀 */
+let swDelOff=null,swEat=0;
+document.addEventListener("pointerdown",e=>{swEat=0;if(swDelOff&&!(e.target.closest&&e.target.closest(".sw-del"))){if(swDelOff())swEat=Date.now()+700}},true); // 다른 곳을 누르면 닫기만 함 (그 누름으로 다른 일이 일어나지 않게)
+document.addEventListener("click",e=>{if(Date.now()<swEat){swEat=0;e.preventDefault();e.stopImmediatePropagation()}},true);
+function swipeDel(row,fn,label="삭제"){
+  let sx=0,sy=0,dx=0,mode="",id=null,b=null,open=false;row.classList.add("swd");const W0=()=>b.offsetWidth||60;
+  const mk=()=>{if(b)return;b=el("button",{class:"sw-del",type:"button","aria-label":label,title:label,onclick:e=>{e.stopPropagation();close();fn()}},el("span",{},svgI(IC.trash)));row.append(b);row.classList.add("swp");if(row.parentElement)row.parentElement.classList.add("swclip")};
+  const set=(x,anim)=>{row.style.transition=anim?"transform .2s":"none";row.style.transform=x?`translateX(${x}px)`:""};
+  const hush=()=>{row._noClick=row._swq=true;setTimeout(()=>{row._noClick=row._swq=false},350)}; // 민 뒤에 이어지는 누름은 무시
+  const off=()=>{const on=row.isConnected;close();return on}; // 화면이 다시 그려져 사라진 줄이면 누름을 막지 않음
+  const close=()=>{open=false;if(swDelOff===off)swDelOff=null;if(!b)return;set(0,true);const b0=b;b=null;setTimeout(()=>{b0.remove();if(!b){row.classList.remove("swp");row.style.transition=""}},220)};
+  const show=()=>{mk();if(swDelOff&&swDelOff!==off)swDelOff();set(-W0(),true);open=true;swDelOff=off};
+  row.addEventListener("pointerdown",e=>{if(e._sw)return;e._sw=true;if(e.button>0||e.isPrimary===false||(b&&b.contains(e.target))||row.classList.contains("editing")||e.target.closest("input[type=text],textarea")||(row.contains(document.activeElement)&&document.activeElement.isContentEditable))return;
+    id=e.pointerId;sx=e.clientX;sy=e.clientY;dx=0;mode=""});
+  row.addEventListener("pointermove",e=>{if(id!==e.pointerId)return;if(row.classList.contains("ldrag")){id=null;return}const mx=e.clientX-sx,my=e.clientY-sy;
+    if(!mode){if(Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)*1.3)mode=mx<0?"h":"v";else if(Math.abs(my)>10)mode="v";if(mode==="h"){mk();try{row.setPointerCapture(id)}catch(_){}}}
+    if(mode!=="h")return;try{getSelection().removeAllRanges()}catch(_){}
+    dx=Math.max(-W0()*1.3,Math.min(0,mx));set(dx,false)});
+  const end=e=>{if(id!==e.pointerId)return;id=null;if(mode!=="h")return;hush();if(e.type==="pointerup"&&dx<-W0()*.45)show();else close()};
+  row.addEventListener("pointerup",end);row.addEventListener("pointercancel",end);
+  row.addEventListener("click",e=>{if(row._swq&&!(b&&b.contains(e.target))){e.preventDefault();e.stopImmediatePropagation()}},true);
+  let wh=0;row.addEventListener("wheel",e=>{if(e._sw)return;e._sw=true;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5||Date.now()<wh)return; // 컴퓨터 트랙패드: 두 손가락으로 밀기
+    if(e.deltaX>14&&!open){wh=Date.now()+500;show()}else if(e.deltaX<-14&&open){wh=Date.now()+500;close()}},{passive:true});
+  return row}
 function noticeCard(store,emptyText,placeholder,opt={}){
   const outFrom=new Set(),outIds=new Set();S.notices.forEach(o=>{if(o.date!==dayDate)return;const st=o.store||"";if(o.autoFrom)outFrom.add(o.autoFrom+"|"+st);outIds.add(o.id+"|"+st)});
   const hasAutoOutForDay=n=>{const st=n.store||"";return outFrom.has(n.id+"|"+st)||!!n.autoOut&&outIds.has(n.autoOut+"|"+st)};
@@ -2679,7 +2696,7 @@ function noticeCard(store,emptyText,placeholder,opt={}){
         sp.addEventListener("keydown",e=>{if(e.isComposing)return;if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(sp.innerText.trim())addBlank();else sp.blur()}else if(e.key==="Escape"){e.preventDefault();sp.blur()}});
         sp.addEventListener("blur",()=>{if(!sp.innerText.trim())li.remove();saveRows()})}
       li.append(el("div",{class:"txt"},sp));
-      if(canWrite)li.append(el("button",{class:"x",type:"button","aria-label":`${STORES[store]} 여유분 글 삭제`,onclick:()=>{li.remove();saveRows()}},"×"));
+      if(canWrite)swipeDel(li,()=>{li.remove();saveRows()},`${STORES[store]} 여유분 글 삭제`);
       list.append(li);if(focus)focusRow(sp)};
     const addBlank=()=>{const empty=[...list.querySelectorAll(".edt")].find(sp=>!sp.innerText.trim());if(empty)focusRow(empty);else addRow(undefined,true)};
     initial.forEach(row=>addRow(row));
@@ -2695,8 +2712,8 @@ function noticeCard(store,emptyText,placeholder,opt={}){
   if(!ns.length&&emptyText) card.append(el("div",{class:"empty"},emptyText));
   if(ns.length){const ul=el("ul",{class:"list"});ns.forEach(n=>{
     const C=n._col;
-    // 메모 앱에서 옮겨 온 회의록은 오른쪽 위 × 없음 (지워도 다음 동기화 때 다시 생김)
-    const x=n.importedFrom==="notes"?null:el("button",{class:"x","aria-label":"삭제"},"×");if(x)x.onclick=()=>armX(x)&&W(async()=>{const src=n.autoFrom&&S.notices.find(y=>y.id===n.autoFrom&&y.autoOut===n.id);if(src)await col(C).doc(src.id).update({autoOut:""}); // out을 지울 땐 in 연결부터 끊음 (자동 복구가 다시 만들지 않게)
+    // 메모 앱에서 옮겨 온 회의록은 밀어서 삭제 없음 (지워도 다음 동기화 때 다시 생김)
+    const del=n.importedFrom==="notes"||!canWrite?null:()=>W(async()=>{const src=n.autoFrom&&S.notices.find(y=>y.id===n.autoFrom&&y.autoOut===n.id);if(src)await col(C).doc(src.id).update({autoOut:""}); // out을 지울 땐 in 연결부터 끊음 (자동 복구가 다시 만들지 않게)
       await col(C).doc(n.id).delete();await delCommentsOf(C,n.id);const o=n.autoOut&&S.notices.find(y=>y.id===n.autoOut);if(o&&!o.done){await col(C).doc(o.id).delete();await delCommentsOf(C,o.id)}},n.autoOut?"삭제됨 (다음 날 out도 지움)":"삭제됨");
     let lead=null;
     if(n.check){lead=el("input",{type:"checkbox",class:"chk","aria-label":"완료 표시"});lead.checked=!!n.done;
@@ -2717,9 +2734,9 @@ function noticeCard(store,emptyText,placeholder,opt={}){
     if(n.check&&n.done&&fwho(n.doneBy)){const d=el("span",{},` · ${fwho(n.doneBy)} 완료 ${hm(n.doneAt)}`);if(at)at.append(d);else txt.append(el("div",{class:"by attr"},d))}
     if(at) txt.append(at);
     const cm=cmtBox(C,n.id);txt.append(cm.box); // 댓글: 글 바로 아래
-    // 오른쪽 × 왼쪽에 작은 메모·폴더 아이콘. 전달사항(체크 아님)은 글자 자동 연결 없이 직접 연결한 메모만
+    // 오른쪽 끝에 작은 메모·폴더 아이콘. 전달사항(체크 아님)은 글자 자동 연결 없이 직접 연결한 메모만
     const dc=(n.check||opt.alwaysCheck)?docChip(n):n.docId?docChip({docId:n.docId}):null;
-    const li=el("li",{},el("span",{class:"pre-chk ie-pc","aria-hidden":"true"}),lead,txt,dc,x);(n.html||inlineEdit(li,sp,n,C,{check:C==="notices"&&!opt.alwaysCheck,media:C==="notices",doc:!!n.check||C==="notices",cmt:cm}));li._it=n;li._grp=n.check&&n.done?null:(n.check?"c":"p");ul.append(li)});card.append(ul);enableDrag(ul,"notices")}
+    const li=el("li",{},el("span",{class:"pre-chk ie-pc","aria-hidden":"true"}),lead,txt,dc);if(del)swipeDel(li,del);(n.html||inlineEdit(li,sp,n,C,{check:C==="notices"&&!opt.alwaysCheck,media:C==="notices",doc:!!n.check||C==="notices",cmt:cm}));li._it=n;li._grp=n.check&&n.done?null:(n.check?"c":"p");ul.append(li)});card.append(ul);enableDrag(ul,"notices")}
   const key=store||"all";
   const tog=opt.alwaysCheck?null:iconBtn(ICON_CHECK,"체크 항목으로 쓰기",{"aria-pressed":String(!!noticeCheckMode[key])});
   if(tog)tog.onclick=()=>{noticeCheckMode[key]=!noticeCheckMode[key];tog.setAttribute("aria-pressed",String(noticeCheckMode[key]));box.classList.toggle("chkmode",!!noticeCheckMode[key]);inp.focus()};
