@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T12:51:32Z";window.__APP_NOTE="공감을 눌렀을 때 나오던 주황색 테두리를 없앴어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T12:56:18Z";window.__APP_NOTE="공감을 누를 때 깜빡이던 것을 고쳤어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -380,8 +380,8 @@ html[data-theme="dark"] .edt:empty::before{color:#474747}
 .cmt-rxb{flex:0 0 auto;border:0;background:none;color:var(--muted);line-height:0;padding:4px 3px;margin:-2px 0;cursor:pointer;align-self:center}
 /* 댓글을 쓰거나 고치는 동안에는 공감을 누를 수 없음 */
 body:has(.cmt-inp:focus,.cmt-ed:focus) .cmt-rxb{visibility:hidden}body:has(.cmt-inp:focus,.cmt-ed:focus) .cmt-rc,body:has(.cmt-inp:focus,.cmt-ed:focus) .cmt-pick{pointer-events:none}
-.cmt-pick{display:flex;flex-wrap:wrap;gap:2px}.cmt-pick.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));width:100%;border-radius:16px;justify-items:center;padding:6px}.cmt-pm{color:var(--muted);font-size:23px;line-height:27px;width:39px;padding:4px 0;font-weight:300}
-.cmt-pick:not(.more){width:fit-content;border-radius:22px!important}.cmt-pick{max-width:100%;box-sizing:border-box;margin:3px 0 5px;padding:3px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.cmt-pick{display:flex;gap:0}.cmt-pick.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));width:100%;border-radius:16px;justify-items:center;padding:6px}.cmt-pm{color:var(--muted);font-size:23px;line-height:27px;width:39px;padding:4px 0;font-weight:300}
+.cmt-pick:not(.more){width:100%;max-width:310px!important}.cmt-pick:not(.more) .cmt-pe{flex:1 1 0;min-width:0;padding:4px 0}.cmt-pick:not(.more) .cmt-pe .emo{margin:0 auto;max-width:86%}.cmt-pick{max-width:100%;box-sizing:border-box;margin:3px 0 5px;padding:3px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 .cmt-pe{flex:0 0 auto;border:0;background:none;padding:4px 6px;font-size:22px;line-height:1.2;border-radius:999px;cursor:pointer}.cmt-pe[aria-pressed=true]{background:var(--soft)}.cmt-rc.on{background:var(--line)!important}.cmt-pe:focus-visible,.cmt-rc:focus-visible,.cmt-rxb:focus-visible{outline:1px solid var(--muted);outline-offset:0}
 .cmt-rx{display:flex;flex-wrap:wrap;gap:5px;padding:1px 0 4px}.cmt-rc{font:inherit;font-size:12.5px;line-height:1.3;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:999px;padding:3px 9px;cursor:pointer}.emo{width:1.45em;height:1.45em;vertical-align:-.36em;margin:0 1px}.cmt-pe .emo{display:block;width:27px;height:27px;margin:0}.cmt-big .emo{width:42px;height:42px;margin:2px 4px 2px 0;vertical-align:middle}.cmt-rc{display:inline-flex;align-items:center;gap:4px}.cmt-rc .emo{width:16px;height:16px;margin:0}
 .cmt-at{flex:0 0 auto;font-size:11px!important;white-space:nowrap}.cmt-t[contenteditable=true],.cmt-t[contenteditable=plaintext-only]{outline:none;border-bottom:1px solid var(--muted)}
@@ -1134,7 +1134,10 @@ function setLinked(span,text){span.textContent="";String(text||"").split(/(https
 /* ---------- 댓글: 전달사항·체크리스트·메모 아래에 짧은 답글. comments {pc:원래 컬렉션, pid:원래 항목 id, text, by, createdAt} ---------- */
 const CMT_HOOKS=new Set(); // 화면이 다시 그려지지 않는 동안(쓰는 중·메모 열림)에도 댓글 목록은 바로 바뀌게
 const cmtsOf=(pc,pid)=>(S.comments||[]).filter(c=>c.pid===pid&&c.pc===pc).sort((a,b)=>tsOf(a.createdAt)-tsOf(b.createdAt));
-function cmtChanged(){CMT_HOOKS.forEach(f=>{try{f()}catch(e){}});render()}
+const cmtHooks=()=>CMT_HOOKS.forEach(f=>{try{f()}catch(e){}}); // 댓글 칸만 (바뀐 칸만 다시 그림)
+function cmtChanged(){cmtHooks();render()}
+const cmtNoRx=d=>jstable(Object.fromEntries(Object.entries(d||{}).filter(([k])=>!k.startsWith("rx_")))); // 공감만 빼고 비교
+const onlyRx=(a,b)=>!!a&&a.size===b.size&&[...b].every(([id,d])=>a.has(id)&&cmtNoRx(a.get(id))===cmtNoRx(d));
 function addComment(pc,pid,t){if(!db||!canWrite||!me){flash("보기 전용 계정이에요",true);return Promise.resolve(false)}
   const id=newId(),data={pc,pid,text:t,by:me,createdAt:now()};
   (PENDING.comments=PENDING.comments||new Map()).set(id,{id,...data});S.comments=[...(S.comments||[]),{id,...data}];cmtChanged();
@@ -1185,7 +1188,7 @@ const rxOf=c=>{const m=new Map();STAFF.forEach(x=>{const k="rx_"+x.key,pk=c.id+"
 const emoOnly=t=>{const p=String(t||"").replace(/\s/g,"").split(EMO_RE);return p.length>1&&p.length<=9&&p.every((x,i)=>i%2||!x)}; // 이모티콘만(4개까지) 쓴 댓글은 크게
 const rxQ={},rxP=new Map(); // rxP: 저장 중인 내 공감 {v} (그사이 예전 값이 와도 화면은 누른 그대로)
 function setRx(id,e){if(!db||!canWrite||!me){flash("보기 전용 계정이에요",true);return}
-  const k="rx_"+me,pk=id+"|"+k,c0=S.comments.find(x=>x.id===id);if(!c0)return;const old=rxP.has(pk)?rxP.get(pk).v:c0[k]||"",v=old===e?"":e,my={v};rxP.set(pk,my);cmtChanged();
+  const k="rx_"+me,pk=id+"|"+k,c0=S.comments.find(x=>x.id===id);if(!c0)return;const old=rxP.has(pk)?rxP.get(pk).v:c0[k]||"",v=old===e?"":e,my={v};rxP.set(pk,my);cmtHooks();
   const ref=db.collection("comments").doc(id),wait=ms=>new Promise(r=>setTimeout(r,ms)),last=()=>rxP.get(pk)===my;
   const write=()=>rxQ[id]=(rxQ[id]||Promise.resolve()).then(async()=>{if(!last())return false; // 그사이 또 눌렀으면 마지막 것만
     for(let i=0;i<40&&PENDING.comments&&PENDING.comments.has(id)&&!(await ref.get().catch(()=>null)||{}).exists;i++)await wait(250); // 방금 쓴 댓글: 저장되기를 기다림
@@ -1193,7 +1196,7 @@ function setRx(id,e){if(!db||!canWrite||!me){flash("보기 전용 계정이에�
   write().then(async ok=>{if(ok){const c=S.comments.find(x=>x.id===id);if(c)c[k]=v;
       for(let i=0;i<2&&last();i++){await wait(600+Math.random()*500);if(!last())break; // 같은 순간에 다른 사람도 눌러 내 것이 빠졌으면 다시 넣음
         try{const sn=await ref.get();if(!sn||!sn.exists||(sn.data()[k]||"")===v)break;await write()}catch(e){break}}}
-    if(last()){rxP.delete(pk);cmtChanged()}})}
+    if(last()){rxP.delete(pk);cmtHooks()}})}
 async function delCommentsOf(pc,pid){for(const c of cmtsOf(pc,pid))await col("comments").doc(c.id).delete()} // 원래 글을 지운 뒤 함께 (W 안에서 부름. 원글부터 지워야 실패해도 댓글만 사라지지 않음)
 // 댓글 칸: 목록 + (열면) 쓰는 줄. opt.always: 댓글이 없어도 + 를 보여 줌(메모 화면)
 function cmtBox(pc,pid,opt={}){
@@ -1207,14 +1210,16 @@ function cmtBox(pc,pid,opt={}){
     const d=xb.getBoundingClientRect().right-pr(xb)+(cx?pr(cx):0)-box.getBoundingClientRect().right;if(Math.abs(d)>.5)box.style.marginRight=-d+"px"};
   box.addEventListener("click",e=>e.stopPropagation()); // 댓글을 눌러도 원래 글 고치기로 넘어가지 않게
   let editing=false;
-  const editCmt=(c,t)=>{if(editing)return;editing=true;const old=c.text||"";t.textContent=old;t.contentEditable="plaintext-only";if(t.contentEditable!=="plaintext-only")t.contentEditable="true";t.classList.add("cmt-ed");t.focus();
+  const editCmt=(c0,t)=>{if(editing)return;const c=S.comments.find(x=>x.id===c0.id)||c0;editing=true;const old=c.text||"";t.textContent=old;t.contentEditable="plaintext-only";if(t.contentEditable!=="plaintext-only")t.contentEditable="true";t.classList.add("cmt-ed");t.focus();
     const r=document.createRange();r.selectNodeContents(t);r.collapse(false);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
     t.onkeydown=e=>{if(e.isComposing)return;if(e.key==="Enter"){e.preventDefault();t.blur()}else if(e.key==="Escape"){t.textContent=old;t.blur()}};
-    t.onblur=()=>{t.onblur=t.onkeydown=null;t.contentEditable="false";t.classList.remove("cmt-ed");editing=false;const v=t.textContent.replace(/\u00a0/g," ").trim();
+    t.onblur=()=>{t.onblur=t.onkeydown=null;t.contentEditable="false";t.classList.remove("cmt-ed");editing=false;sig0="";const v=t.textContent.replace(/\u00a0/g," ").trim();
       if(!v||v===old){drawList();return} // 비우면 그대로 (지우기는 ×)
-      const prev={...c},upd={text:v,editedBy:me,editedAt:now()};Object.assign(c,upd);drawList();
-      W(()=>col("comments").doc(c.id).update(upd),"댓글 고쳤어요").then(ok=>{if(!ok){Object.keys(upd).forEach(k=>{if(k in prev)c[k]=prev[k];else delete c[k]});cmtChanged()}})}};
-  const drawList=()=>{if(editing)return;list.textContent="";const cs=cmtsOf(pc,pid);box.classList.toggle("has",cs.length>0);
+      const cur=S.comments.find(x=>x.id===c.id)||c,prev={...cur},upd={text:v,editedBy:me,editedAt:now()};Object.assign(cur,upd);drawList();
+      W(()=>col("comments").doc(c.id).update(upd),"댓글 고쳤어요").then(ok=>{if(!ok){const c1=S.comments.find(x=>x.id===c.id)||cur;Object.keys(upd).forEach(k=>{if(k in prev)c1[k]=prev[k];else delete c1[k]});cmtChanged()}})}};
+  let sig0="";
+  const drawList=()=>{if(editing)return;const cs=cmtsOf(pc,pid),sig=JSON.stringify([cs.map(c=>[c.id,c.text,c.by,c.createdAt,c.editedBy,c.editedAt,[...rxOf(c)]]),rxOpen,rxMore,!!inp,canWrite,me]);if(sig===sig0&&list.childNodes.length)return;sig0=sig; // 바뀐 것이 없으면 그대로 둠 (깜빡임 방지)
+    list.textContent="";box.classList.toggle("has",cs.length>0);
     cs.forEach(c=>{const x=canWrite&&(c.by===me||isBoss())?el("button",{class:"x cmt-x",type:"button","aria-label":"댓글 삭제"},"×"):null;
       if(x)x.onclick=()=>{if(armX(x))W(()=>col("comments").doc(c.id).delete(),"댓글 지웠어요").then(ok=>{if(ok){S.comments=S.comments.filter(y=>y.id!==c.id);cmtChanged()}})};
       const t=el("span",{class:"cmt-t"});setCmtText(t,c.text||"");
@@ -5505,7 +5510,7 @@ function subAll(){
       S[name]=snap.docs.map(d=>({id:d.id,...(d.data()||{})}));
       if(PENDING[name]&&PENDING[name].size){const have=new Set(S[name].map(x=>x.id));for(const [id,it] of PENDING[name]){if(have.has(id))PENDING[name].delete(id);else S[name].push(it)}}
       patchMerge(name);
-      SRV[name]=new Map(snap.docs.map(d=>[d.id,d.data()||{}])); // 되돌리기용: 앱이 미리 바꿔 둔 화면 값이 아닌 서버 값
+      const srv0=SRV[name];SRV[name]=new Map(snap.docs.map(d=>[d.id,d.data()||{}])); // 되돌리기용: 앱이 미리 바꿔 둔 화면 값이 아닌 서버 값
       for(const k of [...KNOWN.keys()])if(k.startsWith(name+"/"))KNOWN.delete(k); // 서버 값이 왔으니 그걸 믿음
       if(name==="dayoffs"&&window.__hopeCalDraw)try{window.__hopeCalDraw()}catch(e){}
       if(first){first=false;ready++;if(ready===total){loaded=true;clearTimeout(timer);setStatus("실시간 동기화 중");setTimeout(notifyAsk,700);setTimeout(hcCheck,1800);setTimeout(hsPopCheck,50)}}
@@ -5513,7 +5518,7 @@ function subAll(){
       if(loaded&&name==="hoesik")setTimeout(hsPopCheck,50); // 켜 둔 동안 공개되면 바로 팝업
       if(loaded&&name==="monthnotes")setTimeout(hcCheck,1500); // 보건증 설정·갱신 기록이 바뀌면 바로 반영
       if(name==="opinions"&&opnHook)opnHook();
-      if(name==="comments")CMT_HOOKS.forEach(f=>{try{f()}catch(e){}});
+      if(name==="comments"){cmtHooks();if(loaded&&onlyRx(srv0,SRV[name])){saveCacheSoon();return}} // 공감만 바뀌었으면 화면 전체를 다시 그리지 않음 (깜빡임 방지)
       if(name==="hoesik"&&loaded){saveCacheSoon();hsRedraw();return} // 회식은 그 칸만 다시 그림
       saveCacheSoon();
       // 새 주소에서 저장해 둔 데이터 없이 처음 받을 때는, 근무·전달사항 등이 하나씩 튀어나오지 않게 다 받은 뒤 한 번에 그림
