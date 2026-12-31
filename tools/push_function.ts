@@ -25,16 +25,44 @@ async function workFilter(sb: any) {
   (d.off || []).forEach((x: string) => on.delete(x));
   return (x: string) => x === "seunghyun" || on.has(x);
 }
+// 회식 사다리 알림: 앱이 hoesik/ev_main(직원)·ev_test(사장만 시험)에 {at, to}를 적어 두면 그 시각에 한 번 보냄. 1시간 넘게 지난 것은 안 보냄
+// deno-lint-ignore no-explicit-any
+async function hoesikPush(sb: any) {
+  const now = Date.now();
+  const { data: evs, error } = await sb.from("store").select("id,data").eq("col", "hoesik").in("id", ["ev_main", "ev_test"]);
+  if (error) return { error: error.message };
+  let sent = 0;
+  for (const r of evs || []) {
+    const d = r.data || {}, at = Date.parse(d.at || "");
+    if (!at || d.off || d.sent || at > now || at < now - 3600e3) continue;
+    const boss = r.id === "ev_test" || d.to === "boss"; // ev_test는 무엇이 적혀 있어도 사장에게만
+    // 먼저 보냄 표시(그 사이 바뀌었거나 다른 tick이 가져갔으면 건너뜀) → 같은 알림이 두 번 가지 않게
+    const { data: got } = await sb.from("store").update({ data: { ...d, sent: new Date().toISOString() } })
+      .eq("col", "hoesik").eq("id", r.id).eq("data->>at", d.at).is("data->>sent", null).select("id");
+    if (!got?.length) continue;
+    const { default: webpush } = await import("npm:web-push@3.6.7");
+    webpush.setVapidDetails(Deno.env.get("VAPID_SUBJECT") || "mailto:pouringout@example.com", Deno.env.get("VAPID_PUBLIC_KEY")!, Deno.env.get("VAPID_PRIVATE_KEY")!);
+    const { data: subs } = await sb.from("store").select("id,data").eq("col", "pushsubs");
+    const working = d.to === "work" ? await workFilter(sb) : (_: string) => true;
+    for (const s of subs || []) {
+      const k = s.data?.k; if (!k || !s.data?.sub || (boss ? k !== "seunghyun" : !working(k))) continue;
+      try { await webpush.sendNotification(s.data.sub, JSON.stringify({ title: "회식장소 사다리 공개!", body: "앱을 열어 결과를 확인해 보세요.", tag: "hoesik-ladder", url: "./" })); sent++; }
+      catch (e) { const c = (e as { statusCode?: number }).statusCode; if (c === 404 || c === 410) await sb.from("store").delete().eq("col", "pushsubs").eq("id", s.id); }
+    }
+  }
+  return { sent };
+}
 async function tick() {
   const { createClient } = await import("npm:@supabase/supabase-js@2.45.4");
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || Deno.env.get("SUPABASE_SECRET_KEY") || "";
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, key);
+  const hoesik = await hoesikPush(sb).catch(e => ({ error: String((e as Error)?.message || e) }));
   const now = new Date(), from = new Date(now.getTime() - 6 * 3600e3); // 6시간 넘게 지난 건 안 보냄
   const { data: due, error } = await sb.from("store").select("id,data").eq("col", "notices")
     .gte("data->>remindAt", from.toISOString()).lte("data->>remindAt", now.toISOString());
-  if (error) return json({ error: "due " + error.message }, 500);
+  if (error) return json({ error: "due " + error.message, hoesik }, 500);
   const list = (due || []).filter(r => !r.data?.reminded && !r.data?.done);
-  if (!list.length) return json({ due: 0 });
+  if (!list.length) return json({ due: 0, hoesik });
   const { default: webpush } = await import("npm:web-push@3.6.7");
   webpush.setVapidDetails(Deno.env.get("VAPID_SUBJECT") || "mailto:pouringout@example.com", Deno.env.get("VAPID_PUBLIC_KEY")!, Deno.env.get("VAPID_PRIVATE_KEY")!);
   const { data: subs } = await sb.from("store").select("id,data").eq("col", "pushsubs");
@@ -52,7 +80,7 @@ async function tick() {
     }
     await sb.from("store").update({ data: { ...d, reminded: true } }).eq("col", "notices").eq("id", r.id);
   }
-  return json({ due: list.length, sent });
+  return json({ due: list.length, sent, hoesik });
 }
 
 Deno.serve(async (req) => {
