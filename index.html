@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T02:49:15Z";window.__APP_NOTE="회식 사다리에 오락실풍 BGM을 넣었어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T02:53:19Z";window.__APP_NOTE="사다리 실전 테스트 알림이 10초 뒤에 와요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -3211,9 +3211,10 @@ function hsReserve(K){const t=el("input",{type:"time",class:"hs-time","aria-labe
   const ov=el("div",{class:"alertov",role:"dialog","aria-label":"사다리 공개 예약"},el("div",{class:"ap np-ask"},el("h4",{},"오늘 사다리 공개 예약"),t,
     el("p",{},"이 시각에 직원에게 회식 칸과 사다리가 공개되고 알림이 가요."),b("모든 직원에게 알림","btn",()=>go("all")),b("그 시각에 근무 중인 직원에게만 알림","btn",()=>go("work")),b("닫기","btn ghost",()=>ov.remove())));
   document.body.append(ov)}
-// 실전 테스트: 1분쯤 뒤 사장에게만 알림 + 공개 창 (직원에게는 아무것도 안 감)
-function hsRehearse(K){const at=new Date(Math.ceil((Date.now()+2e4)/6e4)*6e4).toISOString();hsSave("ev_test",{at,to:"boss",ladder:hsNew(K)});
-  alertBox("실전 테스트",`${hsHM(at)}에 나에게만 알림이 와요.\n앱을 닫고 기다렸다가 알림을 눌러 보세요.`)}
+// 실전 테스트: 10초 뒤 사장에게만 알림 + 공개 창 (직원에게는 아무것도 안 감). 저장하자마자 서버 notify를 깨워 두면 앱을 닫아도 서버가 시각에 맞춰 보냄 (못 깨우면 1분마다 도는 확인 때 감)
+async function hsRehearse(K){const ok=await hsSave("ev_test",{at:new Date(Date.now()+1e4).toISOString(),to:"boss",ladder:hsNew(K)});if(ok===false)return;
+  if(WEB)try{fetch(SUPA_URL+"/functions/v1/notify",{method:"POST",mode:"no-cors",keepalive:true,body:'{"type":"tick","only":"hoesik"}'}).catch(()=>{})}catch(e){}
+  alertBox("실전 테스트","10초 뒤에 나에게만 알림이 와요.\n지금 바로 앱을 닫고 기다려 보세요.")}
 /* 회식 사다리 영상(인스타그램용 1080×1920): 캔버스에 게임을 그리면서 녹화 → 공유(사진에 저장·인스타그램) 또는 내려받기. 사장 전용 */
 function hsVideo(Lg,isTest){
   if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){alertBox("영상 저장","이 브라우저에서는 영상을 만들 수 없어요. 아이폰 사파리나 크롬에서 해 주세요.");return}

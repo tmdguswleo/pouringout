@@ -27,13 +27,21 @@ async function workFilter(sb: any) {
 }
 // 회식 사다리 알림: 앱이 hoesik/ev_main(직원)·ev_test(사장만 시험)에 {at, to}를 적어 두면 그 시각에 한 번 보냄. 1시간 넘게 지난 것은 안 보냄
 // deno-lint-ignore no-explicit-any
-async function hoesikPush(sb: any) {
+async function hoesikPush(sb: any, wake = false) {
   const now = Date.now();
   const { data: evs, error } = await sb.from("store").select("id,data").eq("col", "hoesik").in("id", ["ev_main", "ev_test"]);
   if (error) return { error: error.message };
-  let sent = 0;
+  let sent = 0, soon = 0;
   for (const r of evs || []) {
     const d = r.data || {}, at = Date.parse(d.at || "");
+    // 사장 실전 테스트가 곧(20초 안)이면 그때까지 기다렸다가 보냄. 응답은 먼저 돌려줌
+    if (!wake && r.id === "ev_test" && at > now && at <= now + 20e3 && !d.off && !d.sent) {
+      const later = new Promise(ok => setTimeout(ok, at - now + 100)).then(() => hoesikPush(sb, true)).catch(() => {});
+      // deno-lint-ignore no-explicit-any
+      const rt = (globalThis as any).EdgeRuntime;
+      if (rt?.waitUntil) rt.waitUntil(later); else await later;
+      soon++; continue;
+    }
     if (!at || d.off || d.sent || at > now || at < now - 3600e3) continue;
     const boss = r.id === "ev_test" || d.to === "boss"; // ev_test는 무엇이 적혀 있어도 사장에게만
     // 먼저 보냄 표시(그 사이 바뀌었거나 다른 tick이 가져갔으면 건너뜀) → 같은 알림이 두 번 가지 않게
@@ -50,13 +58,14 @@ async function hoesikPush(sb: any) {
       catch (e) { const c = (e as { statusCode?: number }).statusCode; if (c === 404 || c === 410) await sb.from("store").delete().eq("col", "pushsubs").eq("id", s.id); }
     }
   }
-  return { sent };
+  return { sent, soon };
 }
-async function tick() {
+async function tick(only = false) { // only: 사다리 알림만 확인 (앱의 실전 테스트가 부름)
   const { createClient } = await import("npm:@supabase/supabase-js@2.45.4");
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || Deno.env.get("SUPABASE_SECRET_KEY") || "";
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, key);
   const hoesik = await hoesikPush(sb).catch(e => ({ error: String((e as Error)?.message || e) }));
+  if (only) return json({ hoesik });
   const now = new Date(), from = new Date(now.getTime() - 6 * 3600e3); // 6시간 넘게 지난 건 안 보냄
   const { data: due, error } = await sb.from("store").select("id,data").eq("col", "notices")
     .gte("data->>remindAt", from.toISOString()).lte("data->>remindAt", now.toISOString());
@@ -85,7 +94,7 @@ async function tick() {
 
 Deno.serve(async (req) => {
   const p = await req.json().catch(() => ({}));
-  if (p.type === "tick") { try { return await tick(); } catch (e) { return json({ error: String((e as Error)?.message || e) }, 500); } }
+  if (p.type === "tick") { try { return await tick(p.only === "hoesik"); } catch (e) { return json({ error: String((e as Error)?.message || e) }, 500); } }
   const need = Deno.env.get("NOTIFY_SECRET");
   if (!need || req.headers.get("x-notify-secret") !== need) return json({ error: "forbidden" }, 403); // 연결된 Webhook만 부를 수 있음
   try {
