@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T12:05:34Z";window.__APP_NOTE="의견 양식을 불러와도 제목은 비어 있어서 직접 쓸 수 있어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T12:34:27Z";window.__APP_NOTE="댓글에 공감을 누르고 이모티콘을 넣을 수 있어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -377,6 +377,11 @@ html[data-theme="dark"] .edt:empty::before{color:#474747}
 .cmt-t{flex:1 1 auto;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
 .list li.done .cmt-t{color:var(--muted)}
 .cmt-x{font-size:14px;padding:0 3px;align-self:center}
+.cmt-rxb{flex:0 0 auto;border:0;background:none;color:var(--muted);line-height:0;padding:4px 3px;margin:-2px 0;cursor:pointer;align-self:center}.cmt-big{font-size:28px;line-height:1.25}
+.cmt-pick,.cmt-emo{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.cmt-pick::-webkit-scrollbar,.cmt-emo::-webkit-scrollbar{display:none}.cmt-emo:empty{display:none}.cmt-emo{padding:6px 0 2px}
+.cmt-pick{width:max-content;max-width:100%;box-sizing:border-box;margin:3px 0 5px;padding:3px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.cmt-pe{flex:0 0 auto;border:0;background:none;padding:4px 6px;font-size:22px;line-height:1.2;border-radius:999px;cursor:pointer}.cmt-pe[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.cmt-rx{display:flex;flex-wrap:wrap;gap:5px;padding:1px 0 4px}.cmt-rc{font:inherit;font-size:12.5px;line-height:1.3;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:999px;padding:3px 9px;cursor:pointer}.cmt-rc.on{border-color:var(--accent)}.cmt-rxw{font-size:12px;color:var(--muted);white-space:pre-wrap;padding:0 0 5px}
 .cmt-at{flex:0 0 auto;font-size:11px!important;white-space:nowrap}.cmt-t[contenteditable=true],.cmt-t[contenteditable=plaintext-only]{outline:none;border-bottom:1px solid var(--muted)}
 .cmt-add{display:flex;align-items:center;gap:6px}.cmt-add:empty{display:none}
 .cmt-inp:focus{outline:none;box-shadow:none;border-color:var(--muted)}
@@ -1132,12 +1137,29 @@ function addComment(pc,pid,t){if(!db||!canWrite||!me){flash("보기 전용 계�
   const id=newId(),data={pc,pid,text:t,by:me,createdAt:now()};
   (PENDING.comments=PENDING.comments||new Map()).set(id,{id,...data});S.comments=[...(S.comments||[]),{id,...data}];cmtChanged();
   return W(()=>col("comments").doc(id).set(data)).then(ok=>{if(ok)optimisticDone("comments",id);else{PENDING.comments.delete(id);S.comments=S.comments.filter(x=>x.id!==id);cmtChanged()}return ok})}
+/* 댓글 공감: 카카오톡처럼 한 사람이 하나. 댓글 문서의 rx_<직원키> 칸에 이모티콘 하나(취소하면 ""). 저장 뒤 한 번 더 읽어, 동시에 누른 다른 사람 때문에 빠졌으면 다시 넣음 */
+const RX=["❤️","👍","✅","😄","😮","😢"],EMO=["👍","❤️","😄","😂","😍","😮","😢","😅","🙏","👏","👌","💪","🔥","🎉","✅","🙇","☕"];
+const ICON_SMILE='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M8.2 14.2c.9 1.5 2.2 2.2 3.8 2.2s2.9-.7 3.8-2.2"/><path d="M9 9.6v.2M15 9.6v.2" stroke-width="2.4"/></svg>';
+const rxOf=c=>{const m=new Map();STAFF.forEach(x=>{const k="rx_"+x.key,pk=c.id+"|"+k,e=rxP.has(pk)?rxP.get(pk).v:c[k];if(e)m.set(e,[...(m.get(e)||[]),x.key])});return m};
+const emoOnly=t=>{const x=String(t||"").replace(/\s/g,"");return !!x&&x.length<=24&&/^(?:\p{Extended_Pictographic}[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]*){1,4}$/u.test(x)}; // 이모티콘만 쓴 댓글은 크게
+const rxQ={},rxP=new Map(); // rxP: 저장 중인 내 공감 {v} (그사이 예전 값이 와도 화면은 누른 그대로)
+function setRx(id,e){if(!db||!canWrite||!me){flash("보기 전용 계정이에요",true);return}
+  const k="rx_"+me,pk=id+"|"+k,c0=S.comments.find(x=>x.id===id);if(!c0)return;const old=rxP.has(pk)?rxP.get(pk).v:c0[k]||"",v=old===e?"":e,my={v};rxP.set(pk,my);cmtChanged();
+  const ref=db.collection("comments").doc(id),wait=ms=>new Promise(r=>setTimeout(r,ms)),last=()=>rxP.get(pk)===my;
+  const write=()=>rxQ[id]=(rxQ[id]||Promise.resolve()).then(async()=>{if(!last())return false; // 그사이 또 눌렀으면 마지막 것만
+    for(let i=0;i<40&&PENDING.comments&&PENDING.comments.has(id)&&!(await ref.get().catch(()=>null)||{}).exists;i++)await wait(250); // 방금 쓴 댓글: 저장되기를 기다림
+    return W(()=>ref.update({[k]:v}))});
+  write().then(async ok=>{if(ok){const c=S.comments.find(x=>x.id===id);if(c)c[k]=v;
+      for(let i=0;i<2&&last();i++){await wait(600+Math.random()*500);if(!last())break; // 같은 순간에 다른 사람도 눌러 내 것이 빠졌으면 다시 넣음
+        try{const sn=await ref.get();if(!sn||!sn.exists||(sn.data()[k]||"")===v)break;await write()}catch(e){break}}}
+    if(last()){rxP.delete(pk);cmtChanged()}})}
 async function delCommentsOf(pc,pid){for(const c of cmtsOf(pc,pid))await col("comments").doc(c.id).delete()} // 원래 글을 지운 뒤 함께 (W 안에서 부름. 원글부터 지워야 실패해도 댓글만 사라지지 않음)
 // 댓글 칸: 목록 + (열면) 쓰는 줄. opt.always: 댓글이 없어도 + 를 보여 줌(메모 화면)
 function cmtBox(pc,pid,opt={}){
-  const box=el("div",{class:"cmts"+(opt.always?" cmts-note":"")}),list=el("div",{class:"cmt-list"}),wrap=el("div",{class:"cmt-add"});let inp=null;
+  const box=el("div",{class:"cmts"+(opt.always?" cmts-note":"")}),list=el("div",{class:"cmt-list"}),wrap=el("div",{class:"cmt-add"}),emo=el("div",{class:"cmt-emo"});let inp=null,rxOpen="";
   const plus=el("button",{class:"cmt-plus",type:"button","aria-label":"댓글 쓰기"});plus.innerHTML=ICON_CMT; // 댓글 더 쓰기: 마지막 댓글 줄 × 앞의 말풍선
-  const hd=opt.always?el("div",{class:"cmt-h","aria-label":"댓글"},svgI(ICON_CMT)):null;if(hd)box.append(hd);box.append(list,wrap,plus);
+  const hd=opt.always?el("div",{class:"cmt-h","aria-label":"댓글"},svgI(ICON_CMT)):null;if(hd)box.append(hd);box.append(list,wrap,emo,plus);
+  const rxOff=e=>{if(box.isConnected&&e.target.closest&&e.target.closest(".cmt-pick,.cmt-rxb"))return;document.removeEventListener("pointerdown",rxOff,true);if(rxOpen){rxOpen="";if(box.isConnected)drawList()}}; // 바깥을 누르면 공감 고르기 닫음
   // 댓글 줄의 ×를 원래 글의 × 글자 끝선에 맞춤 (댓글 칸 오른쪽을 그만큼 넓힘)
   const align=()=>{const li=box.closest("li"),xb=li&&[...li.children].find(c=>c.classList&&c.classList.contains("x"));box.style.marginRight="";if(!xb||!box.isConnected||!box.offsetParent)return;
     const cx=list.querySelector(".cmt-x"),pr=e=>parseFloat(getComputedStyle(e).paddingRight)||0;
@@ -1159,16 +1181,23 @@ function cmtBox(pc,pid,opt={}){
       // 기록 보기(눈)를 켜면: 쓴 시간 · 수정 시간 (남이 고쳤으면 그 이름도)
       const ed=c.editedAt?` · ${c.editedBy&&c.editedBy!==c.by&&fwho(c.editedBy)?fwho(c.editedBy)+" ":""}수정 ${hm(c.editedAt)}`:"";
       const at=el("span",{class:"by attr cmt-at"},hm(c.createdAt)+ed);
-      list.append(el("div",{class:"cmt"},el("span",{class:"cmt-who",style:`color:var(--c-${c.by})`},who(c.by)||"?"),t,at,x))});
+      list.append(el("div",{class:"cmt"},el("span",{class:"cmt-who",style:`color:var(--c-${c.by})`},who(c.by)||"?"),t,at,canWrite&&me?el("button",{class:"cmt-rxb",type:"button","aria-label":"공감하기","aria-expanded":String(rxOpen===c.id),onclick:()=>{const on=rxOpen!==c.id;rxOpen=on?c.id:"";document.removeEventListener("pointerdown",rxOff,true);if(on)document.addEventListener("pointerdown",rxOff,true);drawList()}},svgI(ICON_SMILE)):null,x));
+      if(emoOnly(c.text))t.classList.add("cmt-big");
+      const rx=rxOf(c),pick=e=>{rxOpen="";document.removeEventListener("pointerdown",rxOff,true);setRx(c.id,e)};
+      if(rxOpen===c.id){list.append(el("div",{class:"cmt-pick"},...RX.map(e=>el("button",{class:"cmt-pe",type:"button","aria-label":e+" 공감","aria-pressed":String((rx.get(e)||[]).includes(me)),onclick:()=>pick(e)},e))));
+        if(rx.size)list.append(el("div",{class:"cmt-rxw"},[...rx].map(([e,ks])=>e+" "+ks.map(who).join(", ")).join("   ")))} // 누가 눌렀는지
+      else if(rx.size)list.append(el("div",{class:"cmt-rx"},...[...rx].map(([e,ks])=>el("button",{class:"cmt-rc"+(ks.includes(me)?" on":""),type:"button",title:ks.map(who).join(", "),"aria-label":`${e} ${ks.map(who).join(", ")}`,onclick:()=>pick(e)},e+" "+ks.length))))});
     plus.hidden=!canWrite||!!inp||!(opt.always||cs.length);
-    const last=list.lastElementChild;if(last){const lx=last.querySelector(".cmt-x");last.insertBefore(plus,lx)}else box.append(plus); // 말풍선: 마지막 댓글의 × 앞 (댓글이 없으면 맨 아래)
+    const last=[...list.querySelectorAll(".cmt")].pop();if(last){const lx=last.querySelector(".cmt-x");last.insertBefore(plus,lx)}else box.append(plus); // 말풍선: 마지막 댓글의 × 앞 (댓글이 없으면 맨 아래)
     if(hd)hd.hidden=!cs.length;requestAnimationFrame(align)};
   const open=()=>{if(!canWrite||!db){flash("보기 전용 계정이에요",true);return}if(inp){inp.focus();return}
     inp=el("input",{type:"text",class:"cmt-inp","aria-label":"댓글 쓰기",enterkeyhint:"send"});const me0=inp;
     const send=()=>{const t=me0.value.replace(/\u00a0/g," ").trim();if(!t)return;me0.value="";addComment(pc,pid,t).then(ok=>{if(ok)return;if(inp===me0&&!me0.value)me0.value=t;else{open();if(inp&&!inp.value)inp.value=t}})}; // 저장 실패: 쓴 글을 다시 입력칸에
     inp.onkeydown=e=>{if(e.isComposing)return;if(e.key==="Enter"){e.preventDefault();send()}else if(e.key==="Escape"){me0.value="";me0.blur()}};
-    inp.onblur=()=>{send();wrap.textContent="";if(inp===me0)inp=null;drawList()}; // 바깥을 누르면 저장하고 닫음
-    wrap.append(el("span",{class:"cmt-who",style:`color:var(--c-${me})`},who(me)),inp);drawList();inp.focus()};
+    inp.onblur=()=>{send();wrap.textContent=emo.textContent="";if(inp===me0)inp=null;drawList()}; // 바깥을 누르면 저장하고 닫음
+    wrap.append(el("span",{class:"cmt-who",style:`color:var(--c-${me})`},who(me)),inp);
+    emo.append(...EMO.map(e=>{const b=el("button",{class:"cmt-pe",type:"button","aria-label":e+" 넣기",onclick:()=>{const a=me0.selectionStart??me0.value.length,z=me0.selectionEnd??a;me0.setRangeText(e,a,z,"end");me0.focus()}},e);b.addEventListener("mousedown",ev=>ev.preventDefault());return b})); // 누르면 쓰는 글에 들어감 (자판은 그대로)
+    drawList();inp.focus()};
   plus.addEventListener("mousedown",e=>e.preventDefault());plus.onclick=open;
   const hook=()=>{if(!box.isConnected){CMT_HOOKS.delete(hook);return}drawList()};if(CMT_HOOKS.size>300)CMT_HOOKS.forEach(f=>f._box&&!f._box.isConnected&&CMT_HOOKS.delete(f));hook._box=box;CMT_HOOKS.add(hook);
   drawList();return {box,open}}
