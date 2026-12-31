@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T04:06:09Z";window.__APP_NOTE="의견 메모 안내 문구를 한 줄로 줄였어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T05:09:29Z";window.__APP_NOTE="사장님만: 메모의 ··· 메뉴에서 의견 양식을 불러올 수 있어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -4217,38 +4217,40 @@ function docSort(arr,folder){const nf=newestFirst(folder);const numOf=d=>{const 
     return String(a.id).localeCompare(String(b.id))})}
 const folderOpenLoad=()=>{try{return new Set(JSON.parse(localStorage.getItem("pn.fopen")||"[]"))}catch(e){return new Set()}};
 const folderOpenSave=s=>{try{localStorage.setItem("pn.fopen",JSON.stringify([...s]))}catch(e){}};
-/* 의견 메모: 제목이 '아이덴티티 싱글 관련 의견'인 메모. 본문은 보통 메모(사장만 고침), 그 아래에 직원별 의견 칸.
-   opinions/<양식>:<직원키> {text}: 본인만 쓰고 본인과 사장만 봄. 서로 못 보게 하는 것은 서버 규칙(tools/supabase_setup8.sql)이 함
-   → 규칙이 켜졌다는 표시(<양식>:on)가 있을 때만 칸을 보여 줌. 휴대폰 저장 데이터(CACHE_COLS)에도 넣지 않음 */
-const OPN="identity_single",opnMemo=d=>{if(!WEB||!d)return false;const t=dTitle(d).normalize("NFC").replace(/\s/g,"");return t.includes("아이덴티티")&&t.includes("의견")};
+/* 의견 양식: 사장이 메모의 ··· → '의견 양식 불러오기'로 넣음(docs의 opn = 의견 묶음 이름, 뺐으면 false). 본문은 보통 메모(사장만 고침), 그 아래에 직원별 의견 칸.
+   opinions/<묶음>:<직원키> {text}: 본인만 쓰고 본인과 사장만 봄. 묶음은 메모 id라 메모마다 따로. 서로 못 보게 하는 것은 서버 규칙(tools/supabase_setup8.sql: id의 ':' 뒤만 봄)이 함
+   → 규칙이 켜졌다는 표시(identity_single:on)가 있을 때만 칸에 쓸 수 있음. 휴대폰 저장 데이터(CACHE_COLS)에도 넣지 않음 */
+const OPN="identity_single",opnFirst=d=>{const f=x=>{const t=dTitle(x).normalize("NFC").replace(/\s/g,"");return (x.createdAt||"")<"2026-12-31T04:15"&&t.includes("아이덴티티")&&t.includes("의견")};
+  return f(d)&&!S.docs.some(x=>x.id!==d.id&&(x.opn===OPN||(typeof x.opn!=="string"&&f(x)&&(x.createdAt||"")+x.id>(d.createdAt||"")+d.id)))}; // 양식 기능 전에 만든 첫 의견 메모(제목으로 찾음, 하나만)
+const opnMemo=d=>{if(!WEB||!d||d.opn===false)return "";return d.opn||(opnFirst(d)?OPN:"")}; // 의견 묶음 이름, 의견 메모가 아니면 ""
 let opnHook=null; // 메모를 열어 둔 동안 새 의견이 오면 칸을 다시 그림
-const opnDoc=k=>S.opinions.find(x=>x.id===OPN+":"+k)||{},opnOn=()=>!!opnDoc("on").on;
+const opnDoc=(p,k)=>S.opinions.find(x=>x.id===p+":"+k)||{},opnOn=()=>!!opnDoc(OPN,"on").on;
 // 저장 전 글은 이 휴대폰에 적어 둠 {t:글, b:고치기 시작한 서버 글의 시각}. 저장되면 지움
-const opnKey=k=>"pn.opn."+myUid+"."+k,opnDraft=k=>{try{return JSON.parse(localStorage.getItem(opnKey(k))||"null")}catch(e){return null}},
-  opnKeep=(k,v)=>{try{v?localStorage.setItem(opnKey(k),JSON.stringify(v)):localStorage.removeItem(opnKey(k))}catch(e){}};
+const opnKey=(p,k)=>"pn.opn."+myUid+"."+(p===OPN?"":p+".")+k,opnDraft=(p,k)=>{try{return JSON.parse(localStorage.getItem(opnKey(p,k))||"null")}catch(e){return null}},
+  opnKeep=(p,k,v)=>{try{v?localStorage.setItem(opnKey(p,k),JSON.stringify(v)):localStorage.removeItem(opnKey(p,k))}catch(e){}};
 const opnQ={}; // 칸마다 저장을 차례대로 (늦게 끝난 예전 저장이 새 글을 덮지 않게)
-function opnSave(k,text,st){st.textContent="저장 중…";
-  const run=(opnQ[k]||Promise.resolve()).then(async()=>{const d={text,by:myUid,updatedAt:now()};
-    try{await db.collection("opinions").doc(OPN+":"+k).set(d);localPut("opinions",OPN+":"+k,d);
-      const dr=opnDraft(k);if(dr)opnKeep(k,dr.t===text?null:{t:dr.t,b:d.updatedAt});st.textContent="저장됨 "+hm(d.updatedAt);return true}
-    catch(e){st.textContent="저장하지 못했어요. 이 휴대폰에는 적어 두었으니 인터넷을 확인하고 칸을 눌렀다가 바깥을 눌러 주세요.";return false}});opnQ[k]=run;return run}
-function opnField(k,label){const d=opnDoc(k),dr=opnDraft(k),f=el("textarea",{class:"opn-ta","aria-label":label,rows:3}),st=el("div",{class:"opn-st"},d.updatedAt?"저장됨 "+hm(d.updatedAt):"");
+function opnSave(p,k,text,st){const id=p+":"+k;st.textContent="저장 중…";
+  const run=(opnQ[id]||Promise.resolve()).then(async()=>{const d={text,by:myUid,updatedAt:now()};
+    try{await db.collection("opinions").doc(id).set(d);localPut("opinions",id,d);
+      const dr=opnDraft(p,k);if(dr)opnKeep(p,k,dr.t===text?null:{t:dr.t,b:d.updatedAt});st.textContent="저장됨 "+hm(d.updatedAt);return true}
+    catch(e){st.textContent="저장하지 못했어요. 이 휴대폰에는 적어 두었으니 인터넷을 확인하고 칸을 눌렀다가 바깥을 눌러 주세요.";return false}});opnQ[id]=run;return run}
+function opnField(p,k,label){const d=opnDoc(p,k),dr=opnDraft(p,k),f=el("textarea",{class:"opn-ta","aria-label":label,rows:3}),st=el("div",{class:"opn-st"},d.updatedAt?"저장됨 "+hm(d.updatedAt):"");
   let last=d.text||"",t=null;f.value=last;const fit=()=>{f.style.height="auto";f.style.height=Math.max(84,f.scrollHeight+2)+"px"};
-  const keep=()=>opnKeep(k,{t:f.value,b:opnDoc(k).updatedAt||""});
-  const save=()=>{clearTimeout(t);if(f.value===last)return;const v=f.value,p0=last;last=v;opnSave(k,v,st).then(ok=>{if(!ok&&last===v)last=p0})}; // 실패하면 다음에 바깥을 누를 때 다시
+  const keep=()=>opnKeep(p,k,{t:f.value,b:opnDoc(p,k).updatedAt||""});
+  const save=()=>{clearTimeout(t);if(f.value===last)return;const v=f.value,p0=last;last=v;opnSave(p,k,v,st).then(ok=>{if(!ok&&last===v)last=p0})}; // 실패하면 다음에 바깥을 누를 때 다시
   f.oninput=()=>{fit();keep();clearTimeout(t);t=setTimeout(save,1200)};f.onblur=save; // 바깥을 누르거나 잠깐 멈추면 저장
   if(dr&&dr.t!==last){ // 지난번에 저장 못 한 글: 그사이 다른 기기에서 고치지 않았으면 이어서 저장, 고쳤으면 덮어쓰지 않고 아래에 붙임
     if((dr.b||"")===(d.updatedAt||"")){f.value=dr.t;setTimeout(save,300)}
     else{f.value=(last.trim()?last+"\n\n":"")+dr.t;keep();st.textContent="이 휴대폰에 저장되지 않고 남아 있던 글을 아래에 붙였어요. 확인하고 고쳐 주세요."}}
-  else if(dr)opnKeep(k,null);
+  else if(dr)opnKeep(p,k,null);
   requestAnimationFrame(fit);return el("div",{},f,st)}
-function opnBox(){const box=el("div",{class:"opn-w"});
-  const draw=()=>{if(box.contains(document.activeElement)||(me===myUid&&opnDraft(me)&&box.querySelector(".opn-ta")))return; // 쓰는 중이거나 아직 저장 전이면 그대로
+function opnBox(p){const box=el("div",{class:"opn-w"});
+  const draw=()=>{if(box.contains(document.activeElement)||(me===myUid&&opnDraft(p,me)&&box.querySelector(".opn-ta")))return; // 쓰는 중이거나 아직 저장 전이면 그대로
     box.textContent="";const boss=isBoss();
     const on=opnOn(),asStaff=ownerFlag&&!boss; // asStaff: 사장이 자기 휴대폰에서 직원 화면으로 바꿔 보는 중 (로그인은 사장이라 직원 칸에 쓸 수 없음)
     box.append(el("div",{class:"opn-no opn-wait"+(on?" opn-one":"")},on?"각자의 의견이 자유롭게 반영되도록 본인과 사장님만 볼 수 있어요.":ownerFlag?"아직 직원이 적을 수 없어요. Supabase에서 서버 규칙을 한 번 실행하면 열려요.":"아직 준비 중이에요. 곧 여기에 의견을 적을 수 있어요."));
-    WSTAFF.filter(x=>x.key!=="seunghyun").forEach(x=>{const k=x.key,own=on&&k===me&&me===myUid,look=on&&asStaff&&k===me,d=on&&(boss||own||look)?opnDoc(k):{},has=(d.text||"").trim();let c;
-      if(own&&canWrite)c=opnField(k,x.name+" 의견");
+    WSTAFF.filter(x=>x.key!=="seunghyun").forEach(x=>{const k=x.key,own=on&&k===me&&me===myUid,look=on&&asStaff&&k===me,d=on&&(boss||own||look)?opnDoc(p,k):{},has=(d.text||"").trim();let c;
+      if(own&&canWrite)c=opnField(p,k,x.name+" 의견");
       else if(look){const f=el("textarea",{class:"opn-ta","aria-label":x.name+" 의견",rows:3,disabled:""});f.value=d.text||"";requestAnimationFrame(()=>{f.style.height=Math.max(84,f.scrollHeight+2)+"px"});
         c=el("div",{},f,el("div",{class:"opn-st"},x.name+"님이 본인 휴대폰에서 로그인하면 여기에 적을 수 있어요"))}
       else{c=el("div",{class:"opn-tx"});if(has)setLinked(c,d.text);else if(boss){c.classList.add("opn-no");c.textContent="아직 없어요"}else c=""}
@@ -5124,11 +5126,20 @@ function notePage(d){
     const tot=()=>H.reduce((n,h)=>n+(h.text||"").length,0);
     while(H.length>1&&(H.length>HIST_MAX||tot()>HIST_CHARS)){H.splice(0,1);H[0]={...H[0],base:true}}
     if(tot()>HIST_CHARS)H.length=0; // 너무 긴 메모는 바뀐 부분 표시 없이 저장
-    saving=W(()=>col("docs").doc(id).set({hist:H,...(d&&d.noteDate?{noteDate:d.noteDate}:{}),...(d&&d.importedFrom?{importedFrom:d.importedFrom}:{}),...(d&&d.ord!=null?{ord:d.ord}:{}),cat,title,titleSep:true,body:lines.join("\n"),html:htmlNew,media,...(pinned?{pinned:true}:{}),members,...(d&&d.finalizedAt?{finalizedAt:d.finalizedAt}:{}),...(finalized?{finalizedAt:t}:{}),
+    saving=W(()=>col("docs").doc(id).set({hist:H,...(d&&d.noteDate?{noteDate:d.noteDate}:{}),...(d&&d.importedFrom?{importedFrom:d.importedFrom}:{}),...(d&&d.ord!=null?{ord:d.ord}:{}),cat,title,titleSep:true,body:lines.join("\n"),html:htmlNew,media,...(pinned?{pinned:true}:{}),members,...(d&&d.finalizedAt?{finalizedAt:d.finalizedAt}:{}),...(finalized?{finalizedAt:t}:{}),...(opnV(live)!==undefined?{opn:opnV(live)}:{}),
       createdBy,createdAt:createdAt||t,...(curId?{editedBy:me,editedAt:t}:{}),updatedAt:t}));
     const ok=await saving;saving=null;
     if(ok){hist=H;if(!createdAt)createdAt=t;curId=id;baseUpd=t;baseHtml=htmlNew;baseCat=cat;baseTeam=teamKey();finalized=false;baseTitle=titleIn.value;if(d)d.titleSep=true}return ok};
   let finalized=false;
+  const opnV=live=>live&&live.opn!==undefined?live.opn:d&&d.opn!==undefined?d.opn:opm||undefined; // 저장할 때 의견 양식 표시를 그대로 이어 감 (제목을 바꿔도 칸이 남게)
+  // 의견 양식 넣기·빼기 (사장만). 빈 새 메모면 제목을 넣어 먼저 저장. 뺐다가 다시 넣으면 적힌 의견도 그대로
+  const setOpn=async on=>{clearTimeout(timer);const tv=titleIn.value.trim();
+    if(on&&!curId&&(tpl?tplUntouched(tv):!tv&&!ed.textContent.trim()))titleIn.value=mdw(TODAY)+" 의견";
+    contentEdited=true;if(!await save()||!curId)return;clearTimeout(timer);
+    const id=curId,x0=S.docs.find(x=>x.id===id)||d||{},v=on?(opnFirst({...x0,id,title:titleIn.value,titleSep:true,createdAt})?OPN:id):false;
+    if(!await W(()=>col("docs").doc(id).update({opn:v}),on?"의견 양식을 넣었어요":"의견 양식을 뺐어요"))return;
+    let x=null;try{const sn=await db.collection("docs").doc(id).get();if(sn&&sn.exists)x={...sn.data(),id}}catch(e){}
+    if(!x)x={...(S.docs.find(y=>y.id===id)||x0),id,opn:v};localPut("docs",id,x);if(root.contains(page)&&!leaving)notePage(S.docs.find(y=>y.id===id)||x)};
   if(edit){ed.addEventListener("input",()=>{contentEdited=true;clearTimeout(timer);timer=setTimeout(save,1500)});
     ed.addEventListener("blur",()=>{clearTimeout(timer);save().then(()=>{if(document.activeElement!==ed)showChg()})});
     ed.addEventListener("focus",()=>chgClear(ed))}
@@ -5199,7 +5210,7 @@ function notePage(d){
       titleIn,
       d&&d.id===HC_DOC?el("div",{class:"np-guide"},"만료 한 달 전부터 만료일까지 1주일마다 본인에게 알림 창이 떠요.\n보건증을 갱신했다면 알림 창의 '갱신 완료' 버튼을 눌러 주세요. 그 뒤로는 알림이 뜨지 않아요."):null, // 고칠 수 없는 안내 (본문 밖)
       ed,
-      opm?opnBox():d&&d.id?cmtBox("docs",d.id,{always:true}).box:null))); // 댓글: 메모 본문 아래 (저장된 메모만)
+      opm?opnBox(opm):d&&d.id?cmtBox("docs",d.id,{always:true}).box:null))); // 댓글: 메모 본문 아래 (저장된 메모만)
   // PC: 사진·파일을 메모 화면에 끌어다 놓으면 바로 첨부 (본문 위에 놓으면 그 자리, 다른 곳이면 맨 끝)
   if(edit&&assets){const hasF=e=>[...((e.dataTransfer&&e.dataTransfer.types)||[])].includes("Files");
     page.addEventListener("dragover",e=>{if(!hasF(e))return;e.preventDefault();e.dataTransfer.dropEffect="copy";page.classList.add("np-drop")});
@@ -5246,6 +5257,7 @@ function notePage(d){
       it(svgI(IC.search),"메모에서 찾기",openFind),
       edit&&mineOrBoss()?it(svgI(IC.folder),"메모 이동",openMove):null,
       edit&&isBoss()&&cat===TEST_CAT?it(svgI(IC.done),"최종 레시피로 옮기기",()=>pickFolder(cat,async c=>{if(c===TEST_CAT)return;cat=c;finalized=true;drawTeam();if(await save())flash(`최종 레시피 '${c.split("/").pop()}'(으)로 옮겼어요`)})):null,
+      WEB&&edit&&isBoss()?it(svgI(ICON_CMT),opm?"의견 양식 빼기":"의견 양식 불러오기",()=>opm?confirmBox("의견 양식을 뺄까요? 적힌 의견은 지워지지 않고, 다시 불러오면 보여요.","빼기",()=>setOpn(false)):setOpn(true)):null,
       edit?it(svgI(IC.pin),pinned?"메모 고정 해제":"메모 고정",togglePin):null,
       it(svgI(IC.photo),"첨부 파일 보기",openMedia),
       edit&&mineOrBoss()?it(svgI(IC.trash),"삭제",doDelete,"danger"):null);
@@ -5412,7 +5424,7 @@ function saveCacheSoon(){if(!WEB||!myUid||!("caches" in window))return;clearTime
 async function loadCache(uid){if(!WEB||!uid||!("caches" in window))return false;try{const c=await caches.open("po-data");const r=await c.match("/s-"+uid);if(!r)return false;const o=await r.json();
   let any=false;CACHE_COLS.forEach(k=>{if(Array.isArray(o[k])&&!(S[k]||[]).length){S[k]=o[k];any=true}});if(any)cacheShown=true;return any}catch(e){return false}}
 function subAll(){
-  const specs={notices:["createdAt",1000],checks:["createdAt",400],todos:["createdAt",600],schedule:["date",500],dayoffs:["date",800],closing:["date",240],cleaning:[null,100],cleanman:[null,200],pins:[null,20],docs:["updatedAt",1000],extra:[null,60],monthnotes:[null,60],opencounts:[null,200],orders:["createdAt",400],comments:["createdAt",2000],hoesik:[null,20],...(WEB?{opinions:[null,100]}:{})};
+  const specs={notices:["createdAt",1000],checks:["createdAt",400],todos:["createdAt",600],schedule:["date",500],dayoffs:["date",800],closing:["date",240],cleaning:[null,100],cleanman:[null,200],pins:[null,20],docs:["updatedAt",1000],extra:[null,60],monthnotes:[null,60],opencounts:[null,200],orders:["createdAt",400],comments:["createdAt",2000],hoesik:[null,20],...(WEB?{opinions:[null,1000]}:{})};
   let ready=0;const total=Object.keys(specs).length;
   const timer=setTimeout(()=>{if(!loaded)setStatus("연결이 느려요. 잠시만 기다려주세요",true)},10000);
   if(WEB)setTimeout(()=>{if(!loaded&&!cacheShown){cacheShown=true;render()}},3000); // 너무 오래 걸리면 받은 것부터 보여 줌
