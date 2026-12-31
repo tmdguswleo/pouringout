@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T05:09:29Z";window.__APP_NOTE="사장님만: 메모의 ··· 메뉴에서 의견 양식을 불러올 수 있어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T12:05:34Z";window.__APP_NOTE="의견 양식을 불러와도 제목은 비어 있어서 직접 쓸 수 있어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -5104,19 +5104,19 @@ function notePage(d){
     if(saving)await saving;
     const clean=normDoc(ed.innerHTML);const htmlNew=clean.innerHTML;
     const tv=titleIn.value.trim();
-    if(htmlNew===baseHtml&&cat===baseCat&&teamKey()===baseTeam&&tv===baseTitle.trim())return true;
+    if(!opnNew&&htmlNew===baseHtml&&cat===baseCat&&teamKey()===baseTeam&&tv===baseTitle.trim())return true;
     // 기록 표시(색·꼬리표)는 빼고 글자를 읽음 → 저장 뒤 다시 표시
     const hadChg=!!ed.querySelector("mark.chg,.chg-at");if(hadChg){chgClear(ed);setTimeout(()=>{if(document.activeElement!==ed)showChg()},0)}
     const plain=ed.innerText.replace(/\u00a0/g," ").replace(/[\u200b-\u200d\ufeff]/g,"").replace(/\n{3,}/g,"\n\n").trim();
     const media=[...clean.querySelectorAll("img,video")].map(x=>({k:x.nodeName==="IMG"?"image":"video",id:x.getAttribute("data-id")}));
-    if(!curId&&!plain&&!media.length&&!tv)return true;
-    if(!curId&&tpl&&htmlNew===base&&tplUntouched(tv))return true; // 양식만 있고 아무것도 안 적은 새 글은 저장하지 않음
+    if(!opnNew&&!curId&&!plain&&!media.length&&!tv)return true;
+    if(!opnNew&&!curId&&tpl&&htmlNew===base&&tplUntouched(tv))return true; // 양식만 있고 아무것도 안 적은 새 글은 저장하지 않음
     // 이번에 새로 만든 메모를 다 지우고 나가면 빈 메모로 남기지 않고 없앰
-    if(!d&&curId&&((!tv&&!plain&&!media.length)||(tpl&&htmlNew===base&&tplUntouched(tv)))){const id0=curId;curId=null;baseHtml=htmlNew;baseTitle="";saving=W(()=>col("docs").doc(id0).delete(),null).then(ok=>ok);const ok=await saving;saving=null;return ok!==false}
+    if(!opnNew&&!d&&curId&&((!tv&&!plain&&!media.length)||(tpl&&htmlNew===base&&tplUntouched(tv)))){const id0=curId;curId=null;baseHtml=htmlNew;baseTitle="";saving=W(()=>col("docs").doc(id0).delete(),null).then(ok=>ok);const ok=await saving;saving=null;return ok!==false}
     // 내용을 쓰거나 고친 사람은 참여 인원에 자동으로 남김
     // 고친 사람을 참여 인원에 자동으로 넣지 않음 (참여 인원은 '+ 참여'로만)
     const lines=plain.split("\n").map(x=>x.trim()).filter(Boolean);
-    const title=(tv||(tplTitles[0]||"")||lines[0]||(media.length?"사진":"새 메모")).slice(0,80); // 양식 글은 제목을 비우면 자동 제목
+    const title=(tv||opm||opnNew?tv:(tplTitles[0]||"")||lines[0]||(media.length?"사진":"새 메모")).slice(0,80); // 양식 글은 제목을 비우면 자동 제목 (의견 메모는 비운 채로 둠)
     const id=curId||newId();const t=now();
     // 수정 기록: 처음 기록이 없는 예전 메모는 열었을 때 내용을 바탕으로 삼음
     // 항상 서버의 최신 기록에 이어 씀
@@ -5130,14 +5130,14 @@ function notePage(d){
       createdBy,createdAt:createdAt||t,...(curId?{editedBy:me,editedAt:t}:{}),updatedAt:t}));
     const ok=await saving;saving=null;
     if(ok){hist=H;if(!createdAt)createdAt=t;curId=id;baseUpd=t;baseHtml=htmlNew;baseCat=cat;baseTeam=teamKey();finalized=false;baseTitle=titleIn.value;if(d)d.titleSep=true}return ok};
-  let finalized=false;
+  let finalized=false,opnNew=false; // opnNew: 의견 양식을 넣는 중 (빈 메모도 저장)
   const opnV=live=>live&&live.opn!==undefined?live.opn:d&&d.opn!==undefined?d.opn:opm||undefined; // 저장할 때 의견 양식 표시를 그대로 이어 감 (제목을 바꿔도 칸이 남게)
-  // 의견 양식 넣기·빼기 (사장만). 빈 새 메모면 제목을 넣어 먼저 저장. 뺐다가 다시 넣으면 적힌 의견도 그대로
-  const setOpn=async on=>{clearTimeout(timer);const tv=titleIn.value.trim();
-    if(on&&!curId&&(tpl?tplUntouched(tv):!tv&&!ed.textContent.trim()))titleIn.value=mdw(TODAY)+" 의견";
-    contentEdited=true;if(!await save()||!curId)return;clearTimeout(timer);
+  // 의견 양식 넣기·빼기 (사장 계정으로 로그인한 사장만). 제목은 자동으로 넣지 않음: 직접 쓴 제목만. 뺐다가 다시 넣으면 적힌 의견도 그대로
+  const canOpn=()=>WEB&&edit&&isBoss()&&ownerFlag;
+  const setOpn=async on=>{if(!canOpn())return;clearTimeout(timer);if(on&&tplTitles.length&&tplUntouched(titleIn.value.trim()))titleIn.value="";
+    contentEdited=true;opnNew=on;const sv=await save();opnNew=false;if(!sv||!curId)return;clearTimeout(timer);
     const id=curId,x0=S.docs.find(x=>x.id===id)||d||{},v=on?(opnFirst({...x0,id,title:titleIn.value,titleSep:true,createdAt})?OPN:id):false;
-    if(!await W(()=>col("docs").doc(id).update({opn:v}),on?"의견 양식을 넣었어요":"의견 양식을 뺐어요"))return;
+    if(!await W(()=>col("docs").doc(id).update({opn:v,...(on?{title:titleIn.value.trim().slice(0,80)}:{})}),on?"의견 양식을 넣었어요":"의견 양식을 뺐어요"))return;
     let x=null;try{const sn=await db.collection("docs").doc(id).get();if(sn&&sn.exists)x={...sn.data(),id}}catch(e){}
     if(!x)x={...(S.docs.find(y=>y.id===id)||x0),id,opn:v};localPut("docs",id,x);if(root.contains(page)&&!leaving)notePage(S.docs.find(y=>y.id===id)||x)};
   if(edit){ed.addEventListener("input",()=>{contentEdited=true;clearTimeout(timer);timer=setTimeout(save,1500)});
@@ -5257,7 +5257,7 @@ function notePage(d){
       it(svgI(IC.search),"메모에서 찾기",openFind),
       edit&&mineOrBoss()?it(svgI(IC.folder),"메모 이동",openMove):null,
       edit&&isBoss()&&cat===TEST_CAT?it(svgI(IC.done),"최종 레시피로 옮기기",()=>pickFolder(cat,async c=>{if(c===TEST_CAT)return;cat=c;finalized=true;drawTeam();if(await save())flash(`최종 레시피 '${c.split("/").pop()}'(으)로 옮겼어요`)})):null,
-      WEB&&edit&&isBoss()?it(svgI(ICON_CMT),opm?"의견 양식 빼기":"의견 양식 불러오기",()=>opm?confirmBox("의견 양식을 뺄까요? 적힌 의견은 지워지지 않고, 다시 불러오면 보여요.","빼기",()=>setOpn(false)):setOpn(true)):null,
+      canOpn()?it(svgI(ICON_CMT),opm?"의견 양식 빼기":"의견 양식 불러오기",()=>opm?confirmBox("의견 양식을 뺄까요? 적힌 의견은 지워지지 않고, 다시 불러오면 보여요.","빼기",()=>setOpn(false)):setOpn(true)):null,
       edit?it(svgI(IC.pin),pinned?"메모 고정 해제":"메모 고정",togglePin):null,
       it(svgI(IC.photo),"첨부 파일 보기",openMedia),
       edit&&mineOrBoss()?it(svgI(IC.trash),"삭제",doDelete,"danger"):null);
