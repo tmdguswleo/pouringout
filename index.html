@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T02:57:13Z";window.__APP_NOTE="사다리 소리 버튼을 없애고 자동으로 켜지게 했어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T03:11:12Z";window.__APP_NOTE="자료실 '아이덴티티 싱글 관련 의견' 폴더에 의견 양식을 넣었어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -993,6 +993,7 @@ table.oc.hs-t{table-layout:auto}table.oc.hs-t th,table.oc.hs-t td{width:1%;white
 .hs-popap{max-width:460px!important;padding:16px 12px 12px!important}.hs-popap .hs-lad{text-align:left}.hs-popap h4{font-size:17px}
 .hs-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hs-acts .chktog{padding:4px 10px}.hs-strong{color:var(--accent);border-color:var(--accent)}
 .hs-wait{display:grid;place-items:center;aspect-ratio:500/335;background:var(--line);border-radius:10px;color:var(--muted);font-size:14px}
+.opn{padding:12px 14px;margin-bottom:12px}.opn-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:15px;margin-bottom:8px}.opn-h .meta,.opn-n .meta,.opn-st{font-size:11.5px;color:var(--muted)}.opn-ta{box-sizing:border-box;display:block;width:100%;min-height:84px;font:inherit;font-size:16px;font-weight:400;line-height:1.5;color:var(--ink);background:var(--soft);border:0;border-radius:10px;padding:10px 12px;resize:none;overflow:hidden}.opn-st{text-align:right;min-height:16px;margin-top:4px}.opn-tx{font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.opn-no{color:var(--muted);font-size:14px}.opn-r{padding:10px 0;border-top:1px solid var(--line)}.opn-n{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:3px}
 .hs-time{font:inherit;font-size:20px;color:var(--ink);background:var(--soft);border:0;border-radius:8px;padding:6px 12px;margin:4px 0 10px}
 .hs-sec h2{display:flex;align-items:center;justify-content:space-between;gap:8px}.hs-sec h2 .chktog{padding:3px 10px}
 @media (max-width:600px){section.mini h2{font-size:16px}}
@@ -1511,7 +1512,7 @@ let periodStart=(()=>{const diff=Math.floor((parse(TODAY)-parse(ANCHOR))/864e5);
 let hopeMonth=new Date(t0.getFullYear(),t0.getMonth()+(t0.getDate()>=15?1:0),1);
 let docCat="all";
 
-const S={hoesik:[],comments:[],pins:[],cleanman:[],notices:[],checks:[],todos:[],schedule:[],dayoffs:[],closing:[],cleaning:[],docs:[],extra:[],monthnotes:[],opencounts:[],orders:[]};
+const S={opinions:[],hoesik:[],comments:[],pins:[],cleanman:[],notices:[],checks:[],todos:[],schedule:[],dayoffs:[],closing:[],cleaning:[],docs:[],extra:[],monthnotes:[],opencounts:[],orders:[]};
 let db=null, assets=null, canWrite=true, loaded=false, ownerFlag=false;
 const isBoss=()=>me==="seunghyun"; // 사장 기능은 '승현'으로 로그인했을 때만 (사장 계정 기기에서 직원 이름으로 들어와도 직원 화면)
 
@@ -4216,6 +4217,38 @@ function docSort(arr,folder){const nf=newestFirst(folder);const numOf=d=>{const 
     return String(a.id).localeCompare(String(b.id))})}
 const folderOpenLoad=()=>{try{return new Set(JSON.parse(localStorage.getItem("pn.fopen")||"[]"))}catch(e){return new Set()}};
 const folderOpenSave=s=>{try{localStorage.setItem("pn.fopen",JSON.stringify([...s]))}catch(e){}};
+/* 의견함: 자료실 '아이덴티티 싱글 관련 의견' 폴더 맨 위 양식. opinions/<양식>:common {text} 전달사항(사장만 씀, 모두 봄) · opinions/<양식>:<직원키> {text} 의견(본인만 씀, 본인과 사장만 봄)
+   서로 못 보게 하는 것은 서버 규칙(tools/supabase_setup8.sql)이 함 → 규칙이 켜졌다는 표시(<양식>:on)가 있을 때만 양식을 보여 줌. 휴대폰 저장 데이터(CACHE_COLS)에도 넣지 않음 */
+const OPN="identity_single",isOpn=c=>{const n=String(c||"").split("/").pop().replace(/\s/g,"");return n.includes("아이덴티티")&&n.includes("의견")};
+const opnDoc=k=>S.opinions.find(x=>x.id===OPN+":"+k)||{},opnOn=()=>!!opnDoc("on").on;
+// 저장 전 글은 이 휴대폰에 적어 둠 {t:글, b:고치기 시작한 서버 글의 시각}. 저장되면 지움
+const opnKey=k=>"pn.opn."+myUid+"."+k,opnDraft=k=>{try{return JSON.parse(localStorage.getItem(opnKey(k))||"null")}catch(e){return null}},
+  opnKeep=(k,v)=>{try{v?localStorage.setItem(opnKey(k),JSON.stringify(v)):localStorage.removeItem(opnKey(k))}catch(e){}};
+const opnQ={}; // 칸마다 저장을 차례대로 (늦게 끝난 예전 저장이 새 글을 덮지 않게)
+function opnSave(k,text,st){st.textContent="저장 중…";
+  const run=(opnQ[k]||Promise.resolve()).then(async()=>{const d={text,by:myUid,updatedAt:now()};
+    try{await db.collection("opinions").doc(OPN+":"+k).set(d);localPut("opinions",OPN+":"+k,d);
+      const dr=opnDraft(k);if(dr)opnKeep(k,dr.t===text?null:{t:dr.t,b:d.updatedAt});st.textContent="저장됨 "+hm(d.updatedAt);return true}
+    catch(e){st.textContent="저장하지 못했어요. 이 휴대폰에는 적어 두었으니 인터넷을 확인하고 칸을 눌렀다가 바깥을 눌러 주세요.";return false}});opnQ[k]=run;return run}
+function opnField(k,label){const d=opnDoc(k),dr=opnDraft(k),f=el("textarea",{class:"opn-ta","aria-label":label,rows:3}),st=el("div",{class:"opn-st"},d.updatedAt?"저장됨 "+hm(d.updatedAt):"");
+  let last=d.text||"",t=null;f.value=last;const fit=()=>{f.style.height="auto";f.style.height=Math.max(84,f.scrollHeight+2)+"px"};
+  const keep=()=>opnKeep(k,{t:f.value,b:opnDoc(k).updatedAt||""});
+  const save=()=>{clearTimeout(t);if(f.value===last)return;const v=f.value,p0=last;last=v;opnSave(k,v,st).then(ok=>{if(!ok&&last===v)last=p0})}; // 실패하면 다음에 바깥을 누를 때 다시
+  f.oninput=()=>{fit();keep();clearTimeout(t);t=setTimeout(save,1200)};f.onblur=save; // 바깥을 누르거나 잠깐 멈추면 저장
+  if(dr&&dr.t!==last){ // 지난번에 저장 못 한 글: 그사이 다른 기기에서 고치지 않았으면 이어서 저장, 고쳤으면 덮어쓰지 않고 아래에 붙임
+    if((dr.b||"")===(d.updatedAt||"")){f.value=dr.t;setTimeout(save,300)}
+    else{f.value=(last.trim()?last+"\n\n":"")+dr.t;keep();st.textContent="이 휴대폰에 저장되지 않고 남아 있던 글을 아래에 붙였어요. 확인하고 고쳐 주세요."}}
+  else if(dr)opnKeep(k,null);
+  requestAnimationFrame(fit);return el("div",{},f,st)}
+function opnForm(cat){const boss=isBoss(),mine=canWrite&&me===myUid,read=(d,none)=>{const t=el("div",{class:"opn-tx"});if((d.text||"").trim())setLinked(t,d.text);else{t.classList.add("opn-no");t.textContent=none}return t};
+  if(!opnOn())return boss?el("div",{class:"card opn"},el("div",{class:"opn-no"},"의견 양식이 준비 중이에요. 서버 설정을 마치면 나타나요. (직원에게는 이 안내도 안 보여요)")):null;
+  const box=el("div",{class:"opn-w"});
+  box.append(el("div",{class:"card opn"},el("div",{class:"opn-h"},"공통 전달사항"),boss&&mine?opnField("common","공통 전달사항"):read(opnDoc("common"),"아직 전달사항이 없어요")));
+  if(!boss)box.append(el("div",{class:"card opn"},el("div",{class:"opn-h"},"내 의견",el("span",{class:"meta"},"나와 사장님만 볼 수 있어요")),mine?opnField(me,"내 의견"):read(me===myUid?opnDoc(me):{},"본인 계정으로 로그인해야 볼 수 있어요")));
+  else{const ks=catViewers(cat).map(x=>x.key).filter(k=>k!=="seunghyun"&&!FPERM_SKIP.has(k));STAFF.forEach(x=>{if(x.key!=="seunghyun"&&!ks.includes(x.key)&&(opnDoc(x.key).text||"").trim())ks.push(x.key)}); // 폴더를 볼 수 있는 직원 + 이미 의견을 쓴 직원
+    box.append(el("div",{class:"card opn"},el("div",{class:"opn-h"},"직원 의견",el("span",{class:"meta"},"각자 본인 것만 볼 수 있어요")),...ks.map(k=>{const d=opnDoc(k);
+      return el("div",{class:"opn-r"},el("div",{class:"opn-n"},el("span",{},byKey[k].name),el("span",{class:"meta"},(d.text||"").trim()?hm(d.updatedAt):"")),read(d,"아직 없어요"))})))}
+  return box}
 function vDocs(root){
   const DOCS=S.docs.filter(docOK);
   const side=el("nav",{class:"dlist docside","aria-label":"자료 폴더"});
@@ -4256,6 +4289,7 @@ function vDocs(root){
     const swOK=isMob()&&mView.docs==="list"&&k!=="all"&&docCats().includes(k);
     side.append(swOK?swipeActions(btn,[{cls:"share",icon:"⬆︎",label:"공유",fn:()=>shareFolder(k)},
       ...(canWrite&&isBoss()?[{cls:"move",icon:"📁",label:"이동",fn:()=>moveFolder(k)},{cls:"del",icon:"🗑",label:"삭제",fn:()=>deleteFolder(k)}]:[])]):btn)});
+  const opn=WEB&&isOpn(docCat),memoOK=canWrite&&(!opn||isBoss()); // 의견 폴더: 새 메모는 모두에게 보이므로 사장만
   const list=docSort(DOCS.filter(d=>own(d,docCat)),docCat);
   const card=el("div",{class:"card dcard"});
   // 폴더 안 맨 위에 바로 아래 하위 폴더 (휴대폰에선 폴더를 누르면 메모만 보여 하위 폴더가 안 보였음)
@@ -4284,12 +4318,13 @@ function vDocs(root){
   if(canWrite&&(isBoss()||myMemoCat(docCat))&&docCat!=="all"&&list.length>1&&!newestFirst(docCat))enableDocDrag(card); // 직원은 직원 메모장 › 본인 폴더에서만
   const ttl=el("strong",{class:docCat.includes("/")?"subttl":""},docCat==="all"?"전체":catLabel(docCat));
   if(isBoss()&&docCat!=="all"&&docCats().includes(docCat))ttl.append(el("button",{class:"fgear sm",type:"button",title:"폴더 편집","aria-label":"폴더 편집",onclick:()=>editFolders(docCat)},svgI('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>')));
-  v.append(el("div",{class:"datebar"},el("button",{class:"mob-back",type:"button",onclick:()=>{mView.docs="list";draw();window.scrollTo(0,0)}},"‹ 폴더"),ttl,canWrite?el("button",{class:"fgear compose",type:"button",title:"새 메모","aria-label":"새 메모",onclick:()=>notePage(null)},svgI('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>')):null),card);
+  v.append(el("div",{class:"datebar"},el("button",{class:"mob-back",type:"button",onclick:()=>{mView.docs="list";draw();window.scrollTo(0,0)}},"‹ 폴더"),ttl,memoOK?el("button",{class:"fgear compose",type:"button",title:"새 메모","aria-label":"새 메모",onclick:()=>notePage(null)},svgI('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>')):null),card);
   // 폴더 제목 아래 안내: 이 폴더를 보고 고칠 수 있는 사람 (koha·호정은 이름에서 뺌)
-  if(docCat!=="all")v.querySelector(".datebar").after(el("div",{class:"fperm"},catViewers(docCat).filter(s=>!FPERM_SKIP.has(s.key)).map(s=>s.name).join(", ")+" 보기·편집 가능"));
+  if(docCat!=="all")v.querySelector(".datebar").after(el("div",{class:"fperm"},catViewers(docCat).filter(s=>!FPERM_SKIP.has(s.key)).map(s=>s.name).join(", ")+(opn?" 볼 수 있음":" 보기·편집 가능")));
+  if(opn){const f=opnForm(docCat);if(f)card.before(f);if(f&&!list.length&&!kids.length)card.remove()}
   // 아이폰 메모처럼 맨 아래: 검색 + 새 메모 (휴대폰에서만)
   root.append(el("div",{class:"docbar"},el("button",{class:"db-search",type:"button","aria-label":"자료실 검색",onclick:()=>openSearch("docs")},svgI('<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>'),"검색"),
-    canWrite?el("button",{class:"db-new",type:"button",title:"새 메모","aria-label":"새 메모",onclick:()=>notePage(null)},svgI('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>')):null));
+    memoOK?el("button",{class:"db-new",type:"button",title:"새 메모","aria-label":"새 메모",onclick:()=>notePage(null)},svgI('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>')):null));
 }
 /* 자료실 메모 꾹 눌러서 위아래로 옮기기. 끌고 화면 위·아래 끝으로 가면 자동으로 스크롤 */
 function enableDocDrag(card){
@@ -5373,7 +5408,7 @@ function saveCacheSoon(){if(!WEB||!myUid||!("caches" in window))return;clearTime
 async function loadCache(uid){if(!WEB||!uid||!("caches" in window))return false;try{const c=await caches.open("po-data");const r=await c.match("/s-"+uid);if(!r)return false;const o=await r.json();
   let any=false;CACHE_COLS.forEach(k=>{if(Array.isArray(o[k])&&!(S[k]||[]).length){S[k]=o[k];any=true}});if(any)cacheShown=true;return any}catch(e){return false}}
 function subAll(){
-  const specs={notices:["createdAt",1000],checks:["createdAt",400],todos:["createdAt",600],schedule:["date",500],dayoffs:["date",800],closing:["date",240],cleaning:[null,100],cleanman:[null,200],pins:[null,20],docs:["updatedAt",1000],extra:[null,60],monthnotes:[null,60],opencounts:[null,200],orders:["createdAt",400],comments:["createdAt",2000],hoesik:[null,20]};
+  const specs={notices:["createdAt",1000],checks:["createdAt",400],todos:["createdAt",600],schedule:["date",500],dayoffs:["date",800],closing:["date",240],cleaning:[null,100],cleanman:[null,200],pins:[null,20],docs:["updatedAt",1000],extra:[null,60],monthnotes:[null,60],opencounts:[null,200],orders:["createdAt",400],comments:["createdAt",2000],hoesik:[null,20],...(WEB?{opinions:[null,100]}:{})};
   let ready=0;const total=Object.keys(specs).length;
   const timer=setTimeout(()=>{if(!loaded)setStatus("연결이 느려요. 잠시만 기다려주세요",true)},10000);
   if(WEB)setTimeout(()=>{if(!loaded&&!cacheShown){cacheShown=true;render()}},3000); // 너무 오래 걸리면 받은 것부터 보여 줌
