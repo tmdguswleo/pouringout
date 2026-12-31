@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T03:11:12Z";window.__APP_NOTE="자료실 '아이덴티티 싱글 관련 의견' 폴더에 의견 양식을 넣었어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2026-12-31T03:18:16Z";window.__APP_NOTE="의견 폴더를 누르면 의견 양식이 꼭 보이게 고쳤어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -4219,7 +4219,7 @@ const folderOpenLoad=()=>{try{return new Set(JSON.parse(localStorage.getItem("pn
 const folderOpenSave=s=>{try{localStorage.setItem("pn.fopen",JSON.stringify([...s]))}catch(e){}};
 /* 의견함: 자료실 '아이덴티티 싱글 관련 의견' 폴더 맨 위 양식. opinions/<양식>:common {text} 전달사항(사장만 씀, 모두 봄) · opinions/<양식>:<직원키> {text} 의견(본인만 씀, 본인과 사장만 봄)
    서로 못 보게 하는 것은 서버 규칙(tools/supabase_setup8.sql)이 함 → 규칙이 켜졌다는 표시(<양식>:on)가 있을 때만 양식을 보여 줌. 휴대폰 저장 데이터(CACHE_COLS)에도 넣지 않음 */
-const OPN="identity_single",isOpn=c=>{const n=String(c||"").split("/").pop().replace(/\s/g,"");return n.includes("아이덴티티")&&n.includes("의견")};
+const OPN="identity_single",isOpn=c=>{const n=String(c||"").normalize("NFC").split("/").pop().replace(/\s/g,"");return n.includes("의견")&&/아이덴|싱글|identity/i.test(n)};
 const opnDoc=k=>S.opinions.find(x=>x.id===OPN+":"+k)||{},opnOn=()=>!!opnDoc("on").on;
 // 저장 전 글은 이 휴대폰에 적어 둠 {t:글, b:고치기 시작한 서버 글의 시각}. 저장되면 지움
 const opnKey=k=>"pn.opn."+myUid+"."+k,opnDraft=k=>{try{return JSON.parse(localStorage.getItem(opnKey(k))||"null")}catch(e){return null}},
@@ -4274,7 +4274,7 @@ function vDocs(root){
     if(!visible(k))return;
     const depth=k==="all"?0:k.split("/").length-1;const n=cnt(k);
     const hasKids=k!=="all"&&allCats.some(c=>c.startsWith(k+"/"));
-    const parentOnly=hasKids&&!n; // 하위 폴더만 있는 폴더: 누르면 펼치기/접기
+    const parentOnly=hasKids&&!n&&!(WEB&&isOpn(k)); // 하위 폴더만 있는 폴더: 누르면 펼치기/접기
     const chev=hasKids?el("span",{class:"fchev"+(opened.has(k)?" open":""),role:parentOnly?null:"button","aria-label":opened.has(k)?"접기":"펼치기",
       onclick:parentOnly?null:e=>{e.stopPropagation();toggle(k)}},svgI('<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>')):null;
     const inner=el("span",{class:"dd"},el("span",{class:"fn"},depth?k.split("/").pop():l,el("span",{class:"tbadge fbadge","data-fk":k,hidden:true})),el("span",{class:"dw"},parentOnly?"":String(n),chev));
