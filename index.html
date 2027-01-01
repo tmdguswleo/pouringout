@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2027-01-01T00:36:50Z";window.__APP_NOTE="전달사항을 날짜와 시각을 정해 예약할 수 있어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2027-01-01T00:42:31Z";window.__APP_NOTE="예약한 전달사항은 알림 없이 올라가요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -2677,14 +2677,16 @@ function swipeDel(row,fn,label="삭제"){
   let wh=0;row.addEventListener("wheel",e=>{if(e._sw)return;e._sw=true;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5||Date.now()<wh)return; // 컴퓨터 트랙패드: 두 손가락으로 밀기
     if(e.deltaX>14&&!open){wh=Date.now()+500;show()}else if(e.deltaX<-14&&open){wh=Date.now()+500;close()}},{passive:true});
   return row}
-/* 전달사항 예약(카톡 예약 메시지처럼): notices {schedAt:시각, showAt·remindAt·createdAt도 같은 시각, date:그날}. 시각이 되면 모두의 전달사항에 뜨고 서버 notify(tick)가 remindAt을 보고 알림을 보냄.
+/* 전달사항 예약(카톡 예약 메시지처럼): notices {schedAt:시각, showAt·createdAt도 같은 시각, date:그날}. 시각이 되면 모두의 전달사항에 뜸. 알림은 안 보냄(2027-01-01 사용자) → remindAt은 비워 둠.
    쓴 사람만 예약 창에서 보고 고치고 지움 */
 const schedMine=()=>S.notices.filter(n=>n.by===me&&schedWait(n)).sort((a,b)=>a.schedAt.localeCompare(b.schedAt));
 const schedTxt=t=>{const d=storeDay(Date.parse(t)),x=new Date(Date.parse(t)+9*3600e3).toISOString().slice(11,16);return `${d.slice(0,4)!==TODAY.slice(0,4)?d.slice(0,4)+"/":""}${mdw(d)} ${x}`}; // 늘 한국 시각
 function schedBtn(){if(!canWrite||!db||!me)return null;const n=schedMine().length;return el("button",{class:"chktog sc-b",type:"button",onclick:schedSheet},n?`예약 ${n}`:"예약")}
-async function schedSave(text,at,old){const t=new Date(at).toISOString(),v={text,date:storeDay(at),schedAt:t,showAt:t,remindAt:t,createdAt:t,writtenAt:now(),reminded:false},id=old?old.id:newId(),full=old?{...draftStrip(old),...v}:{store:"",by:me,...v};
+async function schedSave(text,at,old){const t=new Date(at).toISOString(),v={text,date:storeDay(at),schedAt:t,showAt:t,remindAt:"",createdAt:t,writtenAt:now(),reminded:false},id=old?old.id:newId(),full=old?{...draftStrip(old),...v}:{store:"",by:me,...v};
   const ok=await W(async()=>{if(old){const r=await col("notices").doc(id).get();if(!r||!r.exists||!schedWait(r.data()||{}))throw {code:"late"};await col("notices").doc(id).update(v)}else await col("notices").doc(id).set(full)},`${schedTxt(t)} 예약됨`);
   if(ok){localPut("notices",id,full);render()}return ok}
+// 알림을 끄기 전에 예약해 둔 글도(누가 썼든) 알림이 안 가게 한 번 비움
+const schedQuietT=new Set();function schedQuiet(){if(!canWrite||!db||!me)return;S.notices.filter(n=>schedWait(n)&&n.remindAt&&!schedQuietT.has(n.id)).forEach(n=>{schedQuietT.add(n.id);db.collection("notices").doc(n.id).update({remindAt:""}).catch(()=>schedQuietT.delete(n.id))})}
 function schedSheet(){let cur=null,busyS=false;const ta=el("textarea",{class:"sc-ta","aria-label":"예약할 전달사항",rows:"4"}),dt=el("input",{type:"date",class:"hs-time","aria-label":"예약 날짜"}),tm=el("input",{type:"time",class:"hs-time","aria-label":"예약 시각"}),
     go=el("button",{class:"btn",type:"button",onclick:()=>save()}),no=el("button",{class:"btn ghost",type:"button",style:"margin-top:6px",onclick:()=>reset()},"고치기 취소"),list=el("div",{class:"sc-list"}),err=el("div",{class:"sc-err",role:"alert"});
   const put=at=>{dt.value=storeDay(at);tm.value=new Date(at+9*3600e3).toISOString().slice(11,16)},
@@ -5619,7 +5621,7 @@ function subAll(){
       for(const k of [...KNOWN.keys()])if(k.startsWith(name+"/"))KNOWN.delete(k); // 서버 값이 왔으니 그걸 믿음
       if(name==="dayoffs"&&window.__hopeCalDraw)try{window.__hopeCalDraw()}catch(e){}
       if(first){first=false;ready++;if(ready===total){loaded=true;clearTimeout(timer);setStatus("실시간 동기화 중");setTimeout(notifyAsk,700);setTimeout(hcCheck,1800);setTimeout(hsPopCheck,50)}}
-      if(loaded&&(name==="notices"||ready===total))setTimeout(healAutoOut,1500);
+      if(loaded&&(name==="notices"||ready===total)){setTimeout(healAutoOut,1500);setTimeout(schedQuiet,300)}
       if(loaded&&name==="hoesik")setTimeout(hsPopCheck,50); // 켜 둔 동안 공개되면 바로 팝업
       if(loaded&&name==="monthnotes")setTimeout(hcCheck,1500); // 보건증 설정·갱신 기록이 바뀌면 바로 반영
       if(name==="opinions"&&opnHook)opnHook();
