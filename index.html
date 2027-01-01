@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2027-01-01T00:02:01Z";window.__APP_NOTE="회식 칸 화살표를 위·아래 모양으로 바꿨어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2027-01-01T00:07:57Z";window.__APP_NOTE="근무표 메모를 다듬었어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -1002,6 +1002,7 @@ table.oc.hs-t{table-layout:auto}table.oc.hs-t th,table.oc.hs-t td{width:1%;white
 .hs-popap{max-width:460px!important;padding:16px 12px 12px!important}.hs-popap .hs-lad{text-align:left}.hs-popap h4{font-size:17px}
 .hs-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hs-acts .chktog{padding:4px 10px}.hs-strong{color:var(--accent);border-color:var(--accent)}
 .hs-sec .card[hidden]{display:none}
+.mh-b{padding:3px 10px;margin-left:auto}.mh-t{white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
 .hs-foot{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.hs-sheet p{white-space:pre-line}.hs-ds{display:flex;flex-direction:column;align-items:center}.hs-sheet>.chktog{align-self:center;width:auto;margin:4px auto 0;display:block}.hs-sec h2{flex-wrap:nowrap}.hs-sec h2>.hs-ttl{flex:1 1 auto;min-width:0}.hs-fold{flex:none;align-self:flex-start;display:grid;place-items:center;width:44px;height:36px;margin:-6px -8px -6px 0;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:24px;line-height:1;cursor:pointer}.hs-arr{display:block;transform:rotate(90deg);transition:transform .15s}.hs-fold[aria-expanded=true] .hs-arr{transform:rotate(-90deg)}.hs-ds .hs-time{margin:4px 0;font-size:17px;min-width:180px}
 .hs-past{max-height:55vh;overflow-y:auto;text-align:left;font-size:14px;line-height:1.55}.hs-pr{padding:10px 2px;border-bottom:1px solid var(--line)}.hs-pr:last-child{border-bottom:0}.hs-prd{font-size:15px}.hs-prr{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;padding-top:4px;font-size:13px;overflow-wrap:anywhere}
 .hs-wait{display:grid;place-items:center;aspect-ratio:500/335;background:var(--line);border-radius:10px;color:var(--muted);font-size:14px}
@@ -3211,10 +3212,11 @@ function vSchedule(v){
     const view=el("div",{class:"empty prebody memo-view",style:"color:var(--ink);cursor:text"},mn&&mn.text?mn.text:"메모 쓰기");if(!(mn&&mn.text))view.style.color="var(--muted)";
     ta.style.display="none";
     view.onclick=()=>{view.style.display="none";ta.style.display="block";fit();ta.focus()};
-    ta.onblur=()=>{const t=ta.value;ta.style.display="none";view.style.display="";if(t===((mn&&mn.text)||""))return;view.textContent=t||"메모 쓰기";W(()=>col("monthnotes").doc("current").set({text:t,editedBy:me,editedAt:now(),updatedAt:now()}),"메모 저장됨")};
+    let shown=ta.value; // 마지막으로 저장을 맡긴 글 (저장 실패면 비워서 다시 저장되게)
+    ta.onblur=()=>{const t=ta.value;ta.style.display="none";view.style.display="";if(t===shown)return;shown=t;view.textContent=t||"메모 쓰기";saveMemo(t,mn).then(ok=>{if(!ok)shown=null})};
     memo.append(view,ta);if(mby)memo.append(mby);
   }else{memo.append(el("div",{class:"empty prebody",style:"color:var(--ink)"},mn&&mn.text?mn.text:"메모가 없어요"));if(mby)memo.append(mby)}
-  v.append(el("section",{class:"mini"},el("h2",{},el("span",{},"메모",mn&&mn.id==="current"&&isNew(mn)?newB(mn):null)),memo));
+  v.append(el("section",{class:"mini"},el("h2",{},el("span",{},"메모",mn&&mn.id==="current"&&isNew(mn)?newB(mn):null),isBoss()?el("button",{class:"chktog mh-b",type:"button",onclick:()=>memoQ.then(memoHistSheet)},"지난 메모"):null),memo)); // 지난 메모는 사장만
   const hsS=hoesikSection();if(hsS)v.append(hsS); // 회식: 근무표 맨 아래 (공개 전에는 사장만)
 }
 /* ---------- 회식: hoesik/main {dates:[..], published, ladder:{rows,rungs:[[행,칸]],win:당첨 칸, revealed}} · hoesik/<직원키> {votes:{날짜번호:"yes"|"no"}, place}
@@ -3635,10 +3637,20 @@ function editKoha(ps,pe){
     const entries=[...all.filter(e=>!(e.date>=ps&&e.date<=pe)),...ok.map(r=>({date:r.date,store:r.store,start:r.start,end:r.end}))];
     return W(()=>col("monthnotes").doc("koha").set({entries,editedBy:me,editedAt:now(),updatedAt:now()}),"koha 스케줄 저장됨")});
 }
+/* 근무표 메모 저장: 고치기 전 메모를 monthnotes/memohist {list:[{text, by, at:적은 때, end:바뀐 때}]}(최근 50개)에 먼저 남기고 새 메모를 저장. 한 묶음이라 되돌리기 한 번으로 둘 다 돌아옴 */
+const memoHist=()=>(S.monthnotes.find(x=>x.id==="memohist")||{}).list||[];
+let memoQ=Promise.resolve(true); // 이어서 고쳐도 앞 저장이 끝난 뒤 그 결과에 이어 기록 (빠지거나 덮어쓰지 않게)
+function saveMemo(t,fb){return memoQ=memoQ.then(async()=>{const old=S.monthnotes.find(x=>x.id==="current")||fb;if(old&&(old.text||"")===t)return true;
+  const at=now(),st={editedBy:me,editedAt:at,updatedAt:at},list=old&&(old.text||"").trim()?[{text:old.text,by:old.editedBy||"",at:old.editedAt||"",end:at},...memoHist().filter((r,i)=>i||r.text!==old.text||r.at!==(old.editedAt||""))].slice(0,50):null;
+  const ok=await W(async()=>{if(list)await col("monthnotes").doc("memohist").set({list,...st});await col("monthnotes").doc("current").set({text:t,...st})},"메모 저장됨");
+  if(ok){if(list)localPut("monthnotes","memohist",{list,...st});localPut("monthnotes","current",{text:t,...st})}return ok}).catch(()=>false)}
+function memoHistSheet(){const L=memoHist(),d=t=>{const y=String(t||"").slice(0,4);return t?(y&&y!==TODAY.slice(0,4)?y+"/":"")+hm(t):""};
+  const ov=el("div",{class:"alertov",role:"dialog","aria-label":"지난 메모"},el("div",{class:"ap np-ask hs-sheet"},el("h4",{},"지난 메모"),el("div",{class:"hs-past"},...(L.length?L.map(r=>el("div",{class:"hs-pr"},el("div",{class:"meta",style:"font-size:12px;color:var(--muted)"},(r.at?d(r.at)+" ~ ":"")+d(r.end)),el("div",{class:"mh-t"},r.text)))
+    :[el("div",{class:"empty"},"아직 없어요. 메모를 고치면 고치기 전 메모가 여기에 남아요.")])),el("button",{class:"btn ghost",type:"button",style:"margin-top:10px",onclick:()=>ov.remove()},"닫기")));document.body.append(ov)}
 function editMonthNote(text){
   if(!isBoss())return;
   const ta=el("textarea",{id:"mnText"});ta.value=text||"";
-  openSheet("메모 수정",[ta],async()=>W(()=>col("monthnotes").doc("current").set({text:ta.value,editedBy:me,editedAt:now(),updatedAt:now()}),"메모 저장됨"));
+  openSheet("메모 수정",[ta],async()=>ta.value===(text||"")?true:saveMemo(ta.value,{text}));
 }
 function editDay(k,back){ // back: 저장하거나 닫으면 돌아갈 창(스케줄 짜기)
   if(!isBoss())return;
@@ -5549,7 +5561,7 @@ function saveCacheSoon(){if(!WEB||!myUid||!("caches" in window))return;clearTime
 async function loadCache(uid){if(!WEB||!uid||!("caches" in window))return false;try{const c=await caches.open("po-data");const r=await c.match("/s-"+uid);if(!r)return false;const o=await r.json();
   let any=false;CACHE_COLS.forEach(k=>{if(Array.isArray(o[k])&&!(S[k]||[]).length){S[k]=o[k];any=true}});if(any)cacheShown=true;return any}catch(e){return false}}
 function subAll(){
-  const specs={notices:["createdAt",1000],checks:["createdAt",400],todos:["createdAt",600],schedule:["date",500],dayoffs:["date",800],closing:["date",240],cleaning:[null,100],cleanman:[null,200],pins:[null,20],docs:["updatedAt",1000],extra:[null,60],monthnotes:[null,60],opencounts:[null,200],orders:["createdAt",400],comments:["createdAt",2000],hoesik:[null,20],...(WEB?{opinions:[null,1000]}:{})};
+  const specs={notices:["createdAt",1000],checks:["createdAt",400],todos:["createdAt",600],schedule:["date",500],dayoffs:["date",800],closing:["date",240],cleaning:[null,100],cleanman:[null,200],pins:[null,20],docs:["updatedAt",1000],extra:[null,60],monthnotes:[null,200],opencounts:[null,200],orders:["createdAt",400],comments:["createdAt",2000],hoesik:[null,20],...(WEB?{opinions:[null,1000]}:{})};
   let ready=0;const total=Object.keys(specs).length;
   const timer=setTimeout(()=>{if(!loaded)setStatus("연결이 느려요. 잠시만 기다려주세요",true)},10000);
   if(WEB)setTimeout(()=>{if(!loaded&&!cacheShown){cacheShown=true;render()}},3000); // 너무 오래 걸리면 받은 것부터 보여 줌
