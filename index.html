@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2027-01-01T00:21:29Z";window.__APP_NOTE="근무표 메모를 다듬었어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon3-180.png"><link rel="apple-touch-icon" sizes="1024x1024" href="icon3-1024.png"><link rel="icon" href="icon3-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="pouring out"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#141414"><meta name="robots" content="noindex,nofollow"><script>window.__APP_VER="2027-01-01T00:36:50Z";window.__APP_NOTE="전달사항을 날짜와 시각을 정해 예약할 수 있어요"</script><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* PC: 스케줄 짜기는 화면 전체, 메라키 조각 안내는 입력칸 오른쪽에 맞춤 */
 .sched-tools-close{display:none}
 @media (min-width:601px){
@@ -1005,6 +1005,10 @@ table.oc.hs-t{table-layout:auto}table.oc.hs-t th,table.oc.hs-t td{width:1%;white
 .mh-b{padding:3px 10px;margin-left:auto}.mh-sheet{position:relative}.mh-sheet .mh-del{position:absolute;top:8px;right:10px;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:var(--red);display:grid;place-items:center;cursor:pointer}.mh-sheet .mh-del[hidden]{display:none}.mh-del svg{width:20px;height:20px}
 .mh-bar{display:flex;align-items:center;justify-content:space-between}.mh-w{flex:1;min-width:0;white-space:nowrap;text-align:center;font-size:12px;line-height:1.5;color:var(--muted)}.hs-sheet .mh-n{flex:0 0 44px;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-size:24px;line-height:1;cursor:pointer}.hs-sheet .mh-n:disabled{color:var(--muted);opacity:.4;cursor:default}
 .mh-t{height:28vh;overflow-y:auto;text-align:left;font-size:14px;line-height:1.55;padding:8px 4px;border-top:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.sc-b{padding:3px 10px;margin-left:auto}.sc-ta{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--soft);border:0;border-radius:10px;padding:10px 12px;resize:none;outline:none}.sc-when{display:flex;gap:8px;margin:8px 0}.sc-when .hs-time{flex:1 1 0;min-width:0;margin:0;font-size:16px;padding:8px 10px;box-sizing:border-box}
+.hs-sheet .sc-ta:focus,.hs-sheet .sc-ta:focus-visible{outline:none}.sc-err{font-size:13px;color:var(--red);margin-bottom:6px}.sc-err:empty{display:none}.sc-list{max-height:30vh;overflow-y:auto;text-align:left;margin-top:8px}.sc-row{display:flex;align-items:center;border-top:1px solid var(--line)}.sc-row.on .sc-w{color:var(--accent)}
+.hs-sheet .sc-t{flex:1;min-width:0;margin:0;padding:9px 4px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}.sc-w{display:block;font-size:12px;color:var(--muted)}.sc-x{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+.hs-sheet .sc-del{flex:0 0 44px;width:44px;height:44px;margin:0;padding:0;border:0;background:none;color:var(--red);display:grid;place-items:center;cursor:pointer}.sc-del svg{width:19px;height:19px}.hs-sheet .btn[hidden]{display:none}
 .hs-foot{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.hs-sheet p{white-space:pre-line}.hs-ds{display:flex;flex-direction:column;align-items:center}.hs-sheet>.chktog{align-self:center;width:auto;margin:4px auto 0;display:block}.hs-sec h2{flex-wrap:nowrap}.hs-sec h2>.hs-ttl{flex:1 1 auto;min-width:0}.hs-fold{flex:none;align-self:flex-start;display:grid;place-items:center;width:44px;height:36px;margin:-6px -8px -6px 0;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:24px;line-height:1;cursor:pointer}.hs-arr{display:block;transform:rotate(90deg);transition:transform .15s}.hs-fold[aria-expanded=true] .hs-arr{transform:rotate(-90deg)}.hs-ds .hs-time{margin:4px 0;font-size:17px;min-width:180px}
 .hs-past{max-height:55vh;overflow-y:auto;text-align:left;font-size:14px;line-height:1.55}.hs-pr{padding:10px 2px;border-bottom:1px solid var(--line)}.hs-pr:last-child{border-bottom:0}.hs-prd{font-size:15px}.hs-prr{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;padding-top:4px;font-size:13px;overflow-wrap:anywhere}
 .hs-wait{display:grid;place-items:center;aspect-ratio:500/335;background:var(--line);border-radius:10px;color:var(--muted);font-size:14px}
@@ -1547,22 +1551,24 @@ const dayStartFor=d=>new Date(`${d}T00:00:00+09:00`).toISOString();
 // 창과 직원 작성 글은 유지하고, 사장이 미리 쓴 항목만 개별적으로 공개합니다.
 const ownerWritten=n=>(n.by||n.createdBy)==="seunghyun";
 const showTs=n=>{
+  if(n.schedAt)return Date.parse(n.schedAt)||0; // 예약한 전달사항: 정한 시각 그대로 (아침 10시 공개 규칙과 상관없음)
   const created=Date.parse(n.createdAt||""),date=n.date||(Number.isFinite(created)?storeDay(created):"");
   if(!date)return 0;
   const morning=ownerWritten(n)&&Number.isFinite(created)&&(storeDay(created)<date||!todayShared(created));
   if(!n.hold&&!n.showAt&&!morning)return 0;
   return Math.max(Date.parse(showAtFor(date)),n.hold?0:(Date.parse(n.showAt||"")||0));
 };
-const visN=n=>isBoss()||((!n.date||n.date<=storeDay())&&
+const schedWait=n=>!!n.schedAt&&Date.parse(n.schedAt)>Date.now(); // 아직 시각이 안 된 예약 전달사항: 쓴 사람의 예약 창에서만 보임
+const visN=n=>n.schedAt?!schedWait(n):isBoss()||((!n.date||n.date<=storeDay())&&
   (ownerWritten(n)?showTs(n)<=Date.now():!n.hold));
 const noticeRelease=date=>isBoss()&&(date>storeDay()||!todayShared())?{hold:false,showAt:showAtFor(date)}:{};
-let sharedBefore=todayShared();
+let sharedBefore=todayShared(),shareChk=Date.now();
 const SPARE={pouring:[["banana","바나나 브레드"],["fin","휘낭시에"]],meraki:[["banana","바나나 브레드"],["scone","스콘"],["fin","휘낭시에"]]};
 function refreshSharing(){const t=storeDay();let need=false;
   if(t!==TODAY){if(dayDate===TODAY)dayDate=t;TODAY=t;need=true}
   const shared=todayShared();
   if(shared!==sharedBefore){sharedBefore=shared;need=true}
-  const nw=Date.now();if(S.notices&&[...S.notices,...S.checks,...S.orders].some(n=>ownerWritten(n)&&showTs(n)<=nw&&showTs(n)>nw-1100))need=true;
+  const nw=Date.now();if(S.notices&&[...S.notices,...S.checks,...S.orders].some(n=>(n.schedAt||ownerWritten(n))&&showTs(n)<=nw&&showTs(n)>shareChk))need=true;shareChk=nw; // 화면을 꺼 뒀다 켜도 그 사이 시각이 된 글이 바로 나옴
   if(need&&me)render()}
 setInterval(refreshSharing,1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshSharing()});
@@ -2132,7 +2138,7 @@ function colorAttr(root){const ppl=STAFF.flatMap(x=>[[x.full,x.key],[x.name,x.ke
       t.replaceWith(f)})})}
 new MutationObserver(()=>{if(colorAttr._q)return;colorAttr._q=setTimeout(()=>{colorAttr._q=0;try{colorAttr(document.body)}catch(e){}},0)}).observe(document.body,{childList:true,subtree:true,characterData:true});
 /* 칸 제목 옆 작은 ? : 누르면 사용 방법 말풍선 (바깥을 누르면 닫힘) */
-const HELP={"전달사항":"공통으로 전달할 내용이나 필요한 내용이 있으면 적어 주세요.",
+const HELP={"전달사항":"공통으로 전달할 내용이나 필요한 내용이 있으면 적어 주세요. 오른쪽 예약을 누르면 날짜와 시각을 정해 둘 수 있고, 그때 저절로 올라가요.",
   "푸어링체크리스트":"본점에서 오늘 할 일입니다.\n끝나면 체크해 주세요.",
   "메라키체크리스트":"메라키에서 오늘 할 일입니다.\n끝나면 체크해 주세요.",
   "발주 요청":"필요한 물품은 +를 눌러 요청해 주세요. 검색한 뒤 품목을 누르거나, 없는 품목은 직접 적어서 요청해 주세요.",
@@ -2559,7 +2565,7 @@ function vToday(root){setTimeout(sweepToday,800);
   if(can("today:shift"))v.append(el("section",{},el("h2",{},"근무",null),shiftCard(dayDate)));
 
   // 공지
-  if(can("today:notice"))v.append(el("section",{class:"notice-s"},el("h2",{},"전달사항"),noticeCard("","전달사항이 없어요","전달사항 쓰기",{longText:true})));
+  if(can("today:notice"))v.append(el("section",{class:"notice-s"},el("h2",{},"전달사항",schedBtn()),noticeCard("","전달사항이 없어요","전달사항 쓰기",{longText:true})));
   if(dayDate<FULL_FROM)return; // 11/6까지는 근무·전달사항만 (예전 메모장과 섞인 기간). 11/7부터 체크리스트·발주·재고·청소 모두
 
   // 매장 체크리스트 (매장 전달사항 + 체크 항목)
@@ -2671,6 +2677,27 @@ function swipeDel(row,fn,label="삭제"){
   let wh=0;row.addEventListener("wheel",e=>{if(e._sw)return;e._sw=true;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5||Date.now()<wh)return; // 컴퓨터 트랙패드: 두 손가락으로 밀기
     if(e.deltaX>14&&!open){wh=Date.now()+500;show()}else if(e.deltaX<-14&&open){wh=Date.now()+500;close()}},{passive:true});
   return row}
+/* 전달사항 예약(카톡 예약 메시지처럼): notices {schedAt:시각, showAt·remindAt·createdAt도 같은 시각, date:그날}. 시각이 되면 모두의 전달사항에 뜨고 서버 notify(tick)가 remindAt을 보고 알림을 보냄.
+   쓴 사람만 예약 창에서 보고 고치고 지움 */
+const schedMine=()=>S.notices.filter(n=>n.by===me&&schedWait(n)).sort((a,b)=>a.schedAt.localeCompare(b.schedAt));
+const schedTxt=t=>{const d=storeDay(Date.parse(t)),x=new Date(Date.parse(t)+9*3600e3).toISOString().slice(11,16);return `${d.slice(0,4)!==TODAY.slice(0,4)?d.slice(0,4)+"/":""}${mdw(d)} ${x}`}; // 늘 한국 시각
+function schedBtn(){if(!canWrite||!db||!me)return null;const n=schedMine().length;return el("button",{class:"chktog sc-b",type:"button",onclick:schedSheet},n?`예약 ${n}`:"예약")}
+async function schedSave(text,at,old){const t=new Date(at).toISOString(),v={text,date:storeDay(at),schedAt:t,showAt:t,remindAt:t,createdAt:t,writtenAt:now(),reminded:false},id=old?old.id:newId(),full=old?{...draftStrip(old),...v}:{store:"",by:me,...v};
+  const ok=await W(async()=>{if(old){const r=await col("notices").doc(id).get();if(!r||!r.exists||!schedWait(r.data()||{}))throw {code:"late"};await col("notices").doc(id).update(v)}else await col("notices").doc(id).set(full)},`${schedTxt(t)} 예약됨`);
+  if(ok){localPut("notices",id,full);render()}return ok}
+function schedSheet(){let cur=null,busyS=false;const ta=el("textarea",{class:"sc-ta","aria-label":"예약할 전달사항",rows:"4"}),dt=el("input",{type:"date",class:"hs-time","aria-label":"예약 날짜"}),tm=el("input",{type:"time",class:"hs-time","aria-label":"예약 시각"}),
+    go=el("button",{class:"btn",type:"button",onclick:()=>save()}),no=el("button",{class:"btn ghost",type:"button",style:"margin-top:6px",onclick:()=>reset()},"고치기 취소"),list=el("div",{class:"sc-list"}),err=el("div",{class:"sc-err",role:"alert"});
+  const put=at=>{dt.value=storeDay(at);tm.value=new Date(at+9*3600e3).toISOString().slice(11,16)},
+    reset=()=>{cur=null;ta.value="";put(Math.ceil((Date.now()+6e5)/36e5)*36e5);go.textContent="예약하기";no.hidden=true;err.textContent="";fill()},
+    fill=()=>{const L=schedMine();list.replaceChildren(...(L.length?[el("div",{class:"hs-lab"},"예약된 전달사항"),...L.map(n=>el("div",{class:"sc-row"+(cur&&cur.id===n.id?" on":"")},
+      el("button",{class:"sc-t",type:"button",onclick:()=>{cur=n;ta.value=n.text||"";put(Date.parse(n.schedAt));go.textContent="예약 고치기";no.hidden=false;err.textContent="";fill();ta.focus()}},el("span",{class:"sc-w"},schedTxt(n.schedAt)),el("span",{class:"sc-x"},n.text||"")),
+      el("button",{class:"sc-del",type:"button","aria-label":"예약 지우기",title:"예약 지우기",onclick:()=>confirmBox("이 예약을 지울까요?","삭제",async()=>{let late=false;const ok=await W(async()=>{const r=await col("notices").doc(n.id).get();if(r&&r.exists&&!schedWait(r.data()||{})){late=true;return}await col("notices").doc(n.id).delete()},null);
+        if(late){render();fill();err.textContent="이미 올라간 글이에요. 전달사항에서 밀어서 지워 주세요";return}if(!ok)return;flash("예약 지움");localPut("notices",n.id,null);render();if(cur&&cur.id===n.id)reset();else fill()})},svgI(IC.trash))))]:[]))};
+  const save=async()=>{if(busyS)return;const t=ta.value.trim(),at=Date.parse(`${dt.value}T${tm.value}:00+09:00`);
+    if(!t){err.textContent="내용을 적어 주세요";return}if(!dt.value||!tm.value||!(at>Date.now())){err.textContent="지금보다 뒤 날짜와 시각으로 골라 주세요";return}
+    if(cur&&!schedWait(cur)){err.textContent="이미 올라간 글이에요. 전달사항에서 고쳐 주세요";return}
+    busyS=true;go.disabled=true;const ok=await schedSave(t,at,cur);busyS=false;go.disabled=false;if(ok)reset();else err.textContent="저장하지 못했어요. 이미 올라간 글인지 확인해 주세요"};
+  const ov=hsOv("전달사항 예약",el("h4",{},"전달사항 예약"),ta,el("div",{class:"sc-when"},dt,tm),err,go,no,list,el("button",{class:"btn ghost",type:"button",style:"margin-top:6px",onclick:()=>ov.remove()},"닫기"));reset()}
 function noticeCard(store,emptyText,placeholder,opt={}){
   const outFrom=new Set(),outIds=new Set();S.notices.forEach(o=>{if(o.date!==dayDate)return;const st=o.store||"";if(o.autoFrom)outFrom.add(o.autoFrom+"|"+st);outIds.add(o.id+"|"+st)});
   const hasAutoOutForDay=n=>{const st=n.store||"";return outFrom.has(n.id+"|"+st)||!!n.autoOut&&outIds.has(n.autoOut+"|"+st)};

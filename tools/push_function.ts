@@ -78,16 +78,22 @@ async function tick(only = false) { // only: 사다리 알림만 확인 (앱의 
   const working = await workFilter(sb);
   let sent = 0;
   for (const r of list) {
-    const d = r.data || {};
+    // 최신 글을 다시 읽어 그 사이 고쳤거나 지웠으면 그대로 따르고, 보냄 표시를 먼저 함 (고친 글을 덮어쓰거나 두 번 보내지 않게)
+    const { data: cur } = await sb.from("store").select("data").eq("col", "notices").eq("id", r.id).maybeSingle();
+    const d = cur?.data;
+    if (!d || d.reminded || d.done || d.remindAt !== r.data.remindAt) continue;
+    const { data: got } = await sb.from("store").update({ data: { ...d, reminded: true } })
+      .eq("col", "notices").eq("id", r.id).eq("data->>remindAt", d.remindAt).select("id");
+    if (!got?.length) continue;
     const { data: sc } = await sb.from("store").select("data").eq("col", "schedule").eq("id", d.date).maybeSingle();
     const who = new Set<string>(); (SLOT[d.store] || []).forEach(k => (sc?.data?.[k] || []).forEach((x: string) => who.add(x)));
-    const to = (k: string) => (who.size ? who.has(k) : true) && working(k); // 근무표가 비어 있으면 모두에게(근무 중인 사람만)
+    // 예약한 전달사항(schedAt): 새 전달사항과 같은 문구로, 쓴 사람만 빼고 근무 중인 사람에게
+    const to = (k: string) => d.schedAt ? k !== d.by && working(k) : (who.size ? who.has(k) : true) && working(k); // 근무표가 비어 있으면 모두에게(근무 중인 사람만)
     for (const s of subs || []) {
       const k = s.data?.k; if (!k || !to(k) || !s.data?.sub) continue;
-      try { await webpush.sendNotification(s.data.sub, JSON.stringify({ title: `${STORE[d.store] || ""} ${cut(d.text || "", 40)}`, body: "시간이 됐어요. 체크리스트에서 확인해 주세요", tag: "remind-" + r.id, url: "./" })); sent++; }
+      try { await webpush.sendNotification(s.data.sub, JSON.stringify(d.schedAt ? { title: "전달사항", body: `${NAME[d.by] || ""}: ${cut(d.text || "")}`, tag: "", url: "./" } : { title: `${STORE[d.store] || ""} ${cut(d.text || "", 40)}`, body: "시간이 됐어요. 체크리스트에서 확인해 주세요", tag: "remind-" + r.id, url: "./" })); sent++; }
       catch (e) { const c = (e as { statusCode?: number }).statusCode; if (c === 404 || c === 410) await sb.from("store").delete().eq("col", "pushsubs").eq("id", s.id); }
     }
-    await sb.from("store").update({ data: { ...d, reminded: true } }).eq("col", "notices").eq("id", r.id);
   }
   return json({ due: list.length, sent, hoesik });
 }
